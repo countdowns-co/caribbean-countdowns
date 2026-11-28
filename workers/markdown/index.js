@@ -8,6 +8,7 @@ const MD_MAP = {
   "":                         "/index.md",
   "/blog":                    "/blog/index.md",
   "/blog/top-carnivals-2026": "/blog/top-carnivals-2026.md",
+  "/blog/top-carnivals-year-end-2026": "/blog/top-carnivals-year-end-2026.md",
   "/sustainability":          "/sustainability.md",
   "/ngo":                     "/ngo.md",
   "/security":                "/security.md",
