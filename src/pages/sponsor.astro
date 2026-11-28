@@ -1,23 +1,26 @@
 ---
 import LiveBanner from "../components/LiveBanner.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import PageFooter from "../components/PageFooter.astro";
 ---
 
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
   <title>Support a Cause — countdowns.co</title>
   <meta name="description" content="Sponsor Caribbean cultural events through countdowns.co — transparent partnership tiers supporting festivals, carnivals and marine conservation." />
-  <style>.t-fr,.t-kr,.t-es{display:none}.lang-row{display:flex;align-items:center;gap:16px}.note-warning{font-size:12px;color:#999;margin-bottom:10px}.cta-block.cta-flush{margin-top:0}.cta-lead{color:#ddd}</style>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="/styles/site.css" />
+  <style>.t-fr,.t-kr,.t-es{display:none}.lang-row{display:flex;align-items:center;gap:16px}.note-warning{font-size:12px;color:var(--muted);margin-bottom:10px}.cta-block.cta-flush{margin-top:0}.cta-lead{color:var(--text)}</style>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: #0f0f0f;
-      color: #e0e0e0;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
       font-size: 14px;
       line-height: 1.6;
       min-height: 100vh;
@@ -28,54 +31,16 @@ import PageFooter from "../components/PageFooter.astro";
 
     .page { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
 
-    .header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
 
-    .site-title {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-      color: #fff;
-    }
 
-    .back-link {
-      font-size: 12px;
-      color: #999999;
-      text-decoration: underline;
-    }
-    .back-link:hover { color: #999; }
 
-    .lang-group {
-      display: flex;
-      gap: 4px;
-      flex-shrink: 0;
-    }
 
-    .lang-btn {
-      background: transparent;
-      border: 1px solid #555;
-      border-radius: 3px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      padding: 4px 10px;
-      color: #aaa;
-      font-family: inherit;
-      transition: all 0.15s;
-    }
-    .lang-btn:hover { border-color: #888; color: #eee; }
-    .lang-btn.active { background: #1e3a5f; border-color: #2d6aa0; color: #7ec8e3; }
 
-    .divider { border: none; border-top: 1px solid #2e2e2e; margin: 32px 0; }
+    .divider { border: none; border-top: 1px solid var(--line); margin: 32px 0; }
 
     .gain-box {
-      background: #0a0f1a;
-      border: 1px solid #1e3a5f;
+      background: var(--pg-blue-bg);
+      border: 1px solid var(--pg-blue-bg);
       border-radius: 6px;
       padding: 16px 20px;
       margin: 20px 0 0;
@@ -87,7 +52,7 @@ import PageFooter from "../components/PageFooter.astro";
       font-weight: 700;
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      color: #5a8fad;
+      color: var(--pg-blue-fg);
       margin-bottom: 10px;
     }
 
@@ -103,24 +68,24 @@ import PageFooter from "../components/PageFooter.astro";
       gap: 10px;
       align-items: flex-start;
       font-size: 13px;
-      color: #ccc;
+      color: var(--pg-text2);
     }
 
     .gain-check {
-      color: #5eead4;
+      color: var(--sp-link);
       flex-shrink: 0;
       font-weight: 700;
     }
 
     .tax-note {
       font-size: 12px;
-      color: #5a8fad;
+      color: var(--pg-blue-fg);
       margin-top: 4px;
     }
 
     .warning-box {
-      background: #111;
-      border: 1px solid #2e2e2e;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 6px;
       padding: 16px 20px;
       margin: 20px 0 0;
@@ -132,7 +97,7 @@ import PageFooter from "../components/PageFooter.astro";
       font-weight: 700;
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      color: #d97706;
+      color: var(--pg-am-fg);
       margin-bottom: 10px;
     }
 
@@ -145,21 +110,21 @@ import PageFooter from "../components/PageFooter.astro";
 
     .warning-list li {
       font-size: 12px;
-      color: #999999;
-      background: #1a1a1a;
-      border: 1px solid #333;
+      color: var(--muted);
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 3px;
       padding: 2px 8px;
     }
 
-    h2 {
+    h1, h2 {
       font-size: 18px;
       font-weight: 700;
-      color: #fff;
+      color: var(--text);
       margin-bottom: 12px;
     }
 
-    p { color: #aaa; margin-bottom: 12px; }
+    p { color: var(--muted); margin-bottom: 12px; }
 
     .steps {
       display: flex;
@@ -178,9 +143,9 @@ import PageFooter from "../components/PageFooter.astro";
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: #1e3a5f;
-      border: 1px solid #2d6aa0;
-      color: #7ec8e3;
+      background: var(--pg-blue-bg);
+      border: 1px solid var(--pg-blue-bd);
+      color: var(--pg-blue-fg);
       font-size: 12px;
       font-weight: 700;
       display: flex;
@@ -192,16 +157,16 @@ import PageFooter from "../components/PageFooter.astro";
 
     .step-body strong {
       display: block;
-      color: #eee;
+      color: var(--text);
       margin-bottom: 2px;
       font-size: 13px;
     }
 
-    .step-body span { color: #888; font-size: 12px; }
+    .step-body span { color: var(--muted); font-size: 12px; }
 
     .ngo-card {
-      background: #111;
-      border: 1px solid #2e2e2e;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 6px;
       padding: 20px;
       margin: 24px 0;
@@ -211,12 +176,12 @@ import PageFooter from "../components/PageFooter.astro";
       text-decoration: none;
       transition: border-color 0.15s;
     }
-    .ngo-card:hover { border-color: #444; text-decoration: none; }
+    .ngo-card:hover { border-color: var(--pg-line2); text-decoration: none; }
 
     .ngo-badge {
-      background: #0d2a2a;
-      border: 1px solid #065f46;
-      color: #34d399;
+      background: var(--pg-teal-bg);
+      border: 1px solid var(--eA-bd);
+      color: var(--eA-fg);
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.8px;
@@ -232,11 +197,11 @@ import PageFooter from "../components/PageFooter.astro";
       display: block;
       font-size: 15px;
       font-weight: 700;
-      color: #fff;
+      color: var(--text);
       margin-bottom: 4px;
     }
 
-    .ngo-info p { color: #888; font-size: 12px; margin-bottom: 0; }
+    .ngo-info p { color: var(--muted); font-size: 12px; margin-bottom: 0; }
 
     .tiers {
       display: grid;
@@ -246,16 +211,16 @@ import PageFooter from "../components/PageFooter.astro";
     }
 
     .tier {
-      background: #111;
-      border: 1px solid #2e2e2e;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 6px;
       padding: 18px;
     }
 
     /* Simulator */
     .simulator {
-      background: #111;
-      border: 1px solid #2e2e2e;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 6px;
       padding: 24px;
       margin: 24px 0;
@@ -266,9 +231,9 @@ import PageFooter from "../components/PageFooter.astro";
       align-items: center;
       gap: 6px;
       font-size: 12px;
-      color: #5a8fad;
-      background: #0a0f1a;
-      border: 1px solid #1e3a5f;
+      color: var(--pg-blue-fg);
+      background: var(--pg-blue-bg);
+      border: 1px solid var(--pg-blue-bg);
       border-radius: 4px;
       padding: 4px 10px;
       margin-bottom: 20px;
@@ -279,7 +244,7 @@ import PageFooter from "../components/PageFooter.astro";
       font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      color: #999999;
+      color: var(--muted);
       margin-bottom: 8px;
     }
 
@@ -300,14 +265,14 @@ import PageFooter from "../components/PageFooter.astro";
     .amount-input-row span {
       font-size: 20px;
       font-weight: 700;
-      color: #888;
+      color: var(--muted);
     }
 
     .simulator-input {
-      background: #1a1a1a;
-      border: 1px solid #333;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 4px;
-      color: #fff;
+      color: var(--text);
       font-family: inherit;
       font-size: 20px;
       font-weight: 700;
@@ -316,7 +281,7 @@ import PageFooter from "../components/PageFooter.astro";
       width: 100%;
       transition: border-color 0.15s;
     }
-    .simulator-input:focus { border-color: #2d6aa0; }
+    .simulator-input:focus { border-color: var(--pg-blue-bd); }
 
     .simulator-result {
       display: flex;
@@ -330,35 +295,35 @@ import PageFooter from "../components/PageFooter.astro";
       justify-content: space-between;
       align-items: baseline;
       padding: 8px 0;
-      border-top: 1px solid #1e1e1e;
+      border-top: 1px solid var(--line);
       font-size: 13px;
-      color: #888;
+      color: var(--muted);
     }
     .result-row:first-child { border-top: none; }
 
     .result-row strong {
-      color: #ccc;
+      color: var(--pg-text2);
       font-size: 15px;
     }
 
     .result-row-main {
-      background: #0d2a1a;
-      border: 1px solid #166534;
+      background: var(--eA-bg);
+      border: 1px solid var(--eA-bd);
       border-radius: 4px;
       padding: 10px 12px;
       margin: 4px 0;
     }
     .result-row-main span {
-      color: #999999;
+      color: var(--muted);
     }
     .result-row-main strong {
-      color: #4ade80;
+      color: var(--eA-fg);
       font-size: 18px;
     }
 
     .simulator-tier-panel {
       display: none;
-      border-top: 1px solid #1e1e1e;
+      border-top: 1px solid var(--line);
       padding-top: 16px;
       margin-top: 4px;
     }
@@ -372,48 +337,48 @@ import PageFooter from "../components/PageFooter.astro";
 
     .simulator-tier-panel ul li {
       font-size: 12px;
-      color: #888;
+      color: var(--muted);
       padding: 3px 0;
-      border-top: 1px solid #1e1e1e;
+      border-top: 1px solid var(--line);
     }
     .simulator-tier-panel ul li:first-child { border-top: none; }
 
     .compare-note {
       font-size: 12px;
-      color: #5a8fad;
+      color: var(--pg-blue-fg);
       margin-top: 10px;
       padding-top: 10px;
-      border-top: 1px solid #1e1e1e;
+      border-top: 1px solid var(--line);
     }
 
     .simulator-disclaimer {
       font-size: 12px;
-      color: #999999;
+      color: var(--muted);
       margin-top: 16px;
       margin-bottom: 0;
     }
-    .simulator-disclaimer a { color: #5a8fad; text-decoration: underline; }
+    .simulator-disclaimer a { color: var(--pg-blue-fg); text-decoration: underline; }
 
     .tier-name {
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      color: #7ec8e3;
+      color: var(--pg-blue-fg);
       margin-bottom: 6px;
     }
 
     .tier-amount {
       font-size: 22px;
       font-weight: 700;
-      color: #fff;
+      color: var(--text);
       margin-bottom: 8px;
     }
 
     .tier-amount span {
       font-size: 13px;
       font-weight: 400;
-      color: #999999;
+      color: var(--muted);
     }
 
     .tier ul {
@@ -423,16 +388,16 @@ import PageFooter from "../components/PageFooter.astro";
 
     .tier ul li {
       font-size: 12px;
-      color: #888;
+      color: var(--muted);
       padding: 3px 0;
-      border-top: 1px solid #1e1e1e;
+      border-top: 1px solid var(--line);
     }
 
     .tier ul li:first-child { border-top: none; }
 
     .cta-block {
-      background: #111;
-      border: 1px solid #2e2e2e;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 6px;
       padding: 20px;
       margin-top: 8px;
@@ -443,12 +408,12 @@ import PageFooter from "../components/PageFooter.astro";
       flex-wrap: wrap;
     }
 
-    .cta-block p { margin: 0; color: #888; font-size: 13px; }
+    .cta-block p { margin: 0; color: var(--muted); font-size: 13px; }
 
     .cta-btn {
-      background: #1e3a5f;
-      border: 1px solid #2d6aa0;
-      color: #7ec8e3;
+      background: var(--pg-blue-bg);
+      border: 1px solid var(--pg-blue-bd);
+      color: var(--pg-blue-fg);
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.5px;
@@ -459,7 +424,7 @@ import PageFooter from "../components/PageFooter.astro";
       transition: background 0.15s;
       flex-shrink: 0;
     }
-    .cta-btn:hover { background: #254e7a; text-decoration: none; color: #b3e0f2; }
+    .cta-btn:hover { background: var(--pg-blue-hov); text-decoration: none; color: var(--pg-blue-fg); }
 
     .current-sponsors {
       margin-top: 8px;
@@ -472,14 +437,14 @@ import PageFooter from "../components/PageFooter.astro";
       display: flex;
       align-items: center;
       gap: 20px;
-      background: #111;
-      border: 1px solid #2e2e2e;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 6px;
       padding: 16px 20px;
       text-decoration: none;
       transition: border-color 0.15s;
     }
-    .sponsor-card:hover { border-color: #444; text-decoration: none; }
+    .sponsor-card:hover { border-color: var(--pg-line2); text-decoration: none; }
 
     .sponsor-logo {
       background: #fff;
@@ -492,10 +457,10 @@ import PageFooter from "../components/PageFooter.astro";
     .sponsor-info strong {
       display: block;
       font-size: 13px;
-      color: #eee;
+      color: var(--text);
       margin-bottom: 3px;
     }
-    .sponsor-info p { font-size: 12px; color: #999999; margin: 0; }
+    .sponsor-info p { font-size: 12px; color: var(--muted); margin: 0; }
 
     .sponsor-tier-badge {
       margin-left: auto;
@@ -505,57 +470,39 @@ import PageFooter from "../components/PageFooter.astro";
       text-transform: uppercase;
       padding: 2px 8px;
       border-radius: 3px;
-      background: #1e3a5f;
-      color: #7ec8e3;
-      border: 1px solid #2d6aa0;
+      background: var(--pg-blue-bg);
+      color: var(--pg-blue-fg);
+      border: 1px solid var(--pg-blue-bd);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
     .sponsor-slot-empty {
-      border: 1px dashed #2e2e2e;
+      border: 1px dashed var(--line);
       border-radius: 6px;
       padding: 28px;
       text-align: center;
-      color: #999999;
+      color: var(--muted);
       font-size: 12px;
     }
   </style>
 </head>
 
 <body>
-<LiveBanner />
+<LiveBanner variant="alert" />
+<SiteHeader />
   <main class="page">
 
-    <div class="header-row">
-      <h1 class="site-title">
-        <a href="/">Countdowns</a>
-      </h1>
-      <div class="lang-row">
-        <a class="back-link" href="/">
-          <span class="t-en">← Back</span>
-          <span class="t-fr">← Retour</span>
-          <span class="t-kr">← Retounen</span>
-          <span class="t-es">← Volver</span>
-        </a>
-        <div class="lang-group">
-          <button class="lang-btn" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="fr">FR</button>
-          <button class="lang-btn" data-lang="kr">KR</button>
-          <button class="lang-btn" data-lang="es">ES</button>
-        </div>
-      </div>
-    </div>
 
     <hr class="divider" />
 
     <!-- Intro -->
-    <h2>
+    <h1>
       <span class="t-en">Support a cause, get visibility</span>
       <span class="t-fr">Soutenez une cause, gagnez en visibilité</span>
       <span class="t-kr">Sipote on koz, jwenn vizibilite</span>
       <span class="t-es">Apoya una causa, gana visibilidad</span>
-    </h2>
+    </h1>
 
     <p>
       <span class="t-en">countdowns.co offers visibility to brands and organizations that support causes protecting the Caribbean. No money goes to this site — 100% of donations go directly to the featured NGO.</span>
@@ -693,7 +640,7 @@ import PageFooter from "../components/PageFooter.astro";
       <span class="t-es">Qué ganas</span>
     </h2>
 
-    <div class="gain-box" style="margin-top:0;">
+    <div class="gain-box gain-box--flush">
       <ul class="gain-list">
         <li>
           <span class="gain-check">✓</span>
@@ -1038,6 +985,7 @@ import PageFooter from "../components/PageFooter.astro";
   </main>
 
   <script is:inline src="/scripts/lang.js" defer></script>
+  <script is:inline src="/scripts/theme.js" defer></script>
   <script is:inline src="/scripts/sponsor-simulator.js?v=2" defer></script>
 <PageFooter />
 </body>

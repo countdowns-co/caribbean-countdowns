@@ -1,9 +1,10 @@
 ---
 import LiveBanner from "../../components/LiveBanner.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
 import PageFooter from "../../components/PageFooter.astro";
 ---
 
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,57 +21,48 @@ import PageFooter from "../../components/PageFooter.astro";
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://caribbean.countdowns.co/images/og-eco-emissions.webp" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="/styles/site.css" />
   <style>.t-fr{display:none}.lang-row{display:flex;align-items:center;gap:16px}</style>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: #0f0f0f; color: #e0e0e0; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.6; min-height: 100vh; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; line-height: 1.6; min-height: 100vh; }
     a { color: inherit; text-decoration: none; }
     a:hover { text-decoration: underline; }
     .page { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
-    .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .site-title { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; color: #fff; }
-    .back-link { font-size: 13px; color: #888; }
-    .back-link:hover { color: #ccc; }
-    .lang-group { display: flex; gap: 4px; flex-shrink: 0; }
-    .lang-btn { background: transparent; border: 1px solid #555; border-radius: 3px; cursor: pointer; font-size: 18px; padding: 2px 6px; color: #aaa; font-family: inherit; transition: all 0.15s; opacity: 0.75; }
-    .lang-btn:hover { border-color: #888; opacity: 0.8; }
-    .lang-btn.active { background: #1a1a1a; border-color: #555; opacity: 1; }
-    .divider { border: none; border-top: 1px solid #2a2a2a; margin: 24px 0 32px; }
-    .post-meta { font-size: 12px; color: #999999; margin-bottom: 24px; }
-    .post-meta a { color: #0d9488; text-decoration: underline; }
-    h2 { font-size: 26px; font-weight: 700; color: #fff; line-height: 1.3; margin-bottom: 12px; letter-spacing: -0.3px; }
-    .intro { font-size: 15px; color: #bbb; margin-bottom: 12px; }
-    .crit { scroll-margin-top: 20px; padding: 22px 0; border-top: 1px solid #2a2a2a; }
-    .crit h3 { font-size: 19px; font-weight: 700; color: #fff; margin-bottom: 8px; }
-    .crit h3 .ic { margin-right: 8px; }
-    .why { font-size: 13px; color: #5eead4; background: #0d1a18; border-left: 2px solid #0d9488; padding: 8px 12px; border-radius: 4px; margin-bottom: 12px; }
-    .crit p { color: #aaa; margin-bottom: 12px; }
+    .back-link { font-size: 13px; color: var(--muted); }
+    .back-link:hover { color: var(--pg-text2); }
+    .divider { border: none; border-top: 1px solid var(--line); margin: 24px 0 32px; }
+    .post-meta { font-size: 12px; color: var(--muted); margin-bottom: 24px; }
+    .post-meta a { color: var(--sp-link); text-decoration: underline; }
+    h1, h2 { font-size: 26px; font-weight: 700; color: var(--text); line-height: 1.3; margin-bottom: 12px; letter-spacing: -0.3px; }
+    .intro { font-size: 15px; color: var(--pg-text2); margin-bottom: 12px; }
+    .crit { scroll-margin-top: 20px; padding: 22px 0; border-top: 1px solid var(--line); }
+    .crit h2.sub { font-size: 19px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .crit h2.sub .ic { margin-right: 8px; }
+    .why { font-size: 13px; color: var(--sp-link); background: var(--panel); border-left: 2px solid var(--accent); padding: 8px 12px; border-radius: 4px; margin-bottom: 12px; }
+    .crit p { color: var(--muted); margin-bottom: 12px; }
     .menu { list-style: none; margin: 6px 0 8px; }
-    .menu li { padding: 7px 0; border-bottom: 1px solid #1e1e1e; color: #bbb; }
-    .menu li b { color: #fff; }
-    .menu li em { color: #888; font-style: italic; }
-    .rule { font-size: 13px; color: #5eead4; margin-top: 8px; }
-    .cta { background: #101d1a; border: 1px solid #0d9488; border-radius: 8px; padding: 18px 22px; margin-top: 32px; font-size: 14px; color: #bbb; }
-    .cta a { color: #5eead4; font-weight: 700; }
+    .menu li { padding: 7px 0; border-bottom: 1px solid var(--line); color: var(--pg-text2); }
+    .menu li b { color: var(--text); }
+    .menu li em { color: var(--muted); font-style: italic; }
+    .rule { font-size: 13px; color: var(--sp-link); margin-top: 8px; }
+    .cta { background: var(--panel); border: 1px solid var(--accent); border-radius: 8px; padding: 18px 22px; margin-top: 32px; font-size: 14px; color: var(--pg-text2); }
+    .cta a { color: var(--sp-link); font-weight: 700; }
   </style>
 </head>
 
 <body>
-<LiveBanner />
+<LiveBanner variant="alert" />
+<SiteHeader />
   <main class="page">
 
-    <div class="header-row">
-      <h1 class="site-title"><a href="/">Countdowns</a></h1>
-      <div class="lang-row">
-        <a class="back-link" href="/blog/organize-eco-friendly-event/">
+
+    <div class="back-row">
+      <a class="back-link" href="/blog/organize-eco-friendly-event/">
           <span class="t-en">← Eco guide</span>
           <span class="t-fr">← Guide éco</span>
         </a>
-        <div class="lang-group">
-          <button class="lang-btn" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="fr">FR</button>
-        </div>
-      </div>
     </div>
 
     <hr class="divider" />
@@ -81,17 +73,17 @@ import PageFooter from "../../components/PageFooter.astro";
       <span class="t-fr">Guide éco · dimension 1 sur 5 · <a href="/blog/organize-eco-friendly-event/">retour au sommaire</a></span>
     </div>
 
-    <h2>
+    <h1>
       <span class="t-en">💨 Cutting event emissions in the Caribbean</span>
       <span class="t-fr">💨 Réduire les émissions d'un événement dans la Caraïbe</span>
-    </h2>
+    </h1>
     <p class="intro">
       <span class="t-en">Emissions are the biggest, most visible lever — and the one attendees judge you on. Five things move the needle: how the crowd travels, how you power the site of the event, who headlines, what's on the plates and what you offset. Attendee transport dwarfs the rest.</span>
       <span class="t-fr">Les émissions sont le levier le plus important et le plus visible — celui sur lequel le public vous juge. Cinq éléments font la différence : comment le public se déplace, comment vous alimentez le site de l'évènement, qui est à l'affiche, ce qu'il y a dans les assiettes et ce que vous compensez. Le transport du public écrase tout le reste.</span>
     </p>
 
     <section class="crit" id="attendeeTransport">
-      <h3><span class="ic">🚗</span><span class="t-en">Shared attendee transport</span><span class="t-fr">Transport partagé du public</span></h3>
+      <h2 class="sub"><span class="ic">🚗</span><span class="t-en">Shared attendee transport</span><span class="t-fr">Transport partagé du public</span></h2>
       <div class="why">
         <span class="t-en">Fan travel generates ~38× more CO₂ than artist travel, hotels and gear combined (REVERB, 2024) — the single highest-impact item on the whole list.</span>
         <span class="t-fr">Le transport du public génère ~38× plus de CO₂ que les déplacements des artistes, l'hébergement et le matériel réunis (REVERB, 2024) — l'élément le plus impactant de toute la liste.</span>
@@ -115,7 +107,7 @@ import PageFooter from "../../components/PageFooter.astro";
     </section>
 
     <section class="crit" id="renewableEnergy">
-      <h3><span class="ic">⚡</span><span class="t-en">Renewable or grid energy</span><span class="t-fr">Énergie renouvelable ou réseau</span></h3>
+      <h2 class="sub"><span class="ic">⚡</span><span class="t-en">Renewable or grid energy</span><span class="t-fr">Énergie renouvelable ou réseau</span></h2>
       <div class="why">
         <span class="t-en">Diesel generators are the single biggest on-site emission source at most events.</span>
         <span class="t-fr">Les groupes électrogènes diesel sont la première source d'émissions sur site de la plupart des événements.</span>
@@ -127,7 +119,7 @@ import PageFooter from "../../components/PageFooter.astro";
     </section>
 
     <section class="crit" id="carbonOffset">
-      <h3><span class="ic">🌱</span><span class="t-en">Carbon offset programme</span><span class="t-fr">Programme de compensation carbone</span></h3>
+      <h2 class="sub"><span class="ic">🌱</span><span class="t-en">Carbon offset programme</span><span class="t-fr">Programme de compensation carbone</span></h2>
       <div class="why">
         <span class="t-en">Island isolation makes some emissions unavoidable — artist flights, freight. Offset what you can't cut.</span>
         <span class="t-fr">L'isolement insulaire rend certaines émissions inévitables — vols des artistes, fret. Compensez ce que vous ne pouvez pas éviter.</span>
@@ -139,7 +131,7 @@ import PageFooter from "../../components/PageFooter.astro";
     </section>
 
     <section class="crit" id="localHeadliners">
-      <h3><span class="ic">🎤</span><span class="t-en">Regional headliners</span><span class="t-fr">Têtes d'affiche régionales</span></h3>
+      <h2 class="sub"><span class="ic">🎤</span><span class="t-en">Regional headliners</span><span class="t-fr">Têtes d'affiche régionales</span></h2>
       <div class="why">
         <span class="t-en">A single long-haul intercontinental return flight ≈ 1.2 t CO₂e/person. A transatlantic act + crew (5 people) can equal a 2,000-person festival's entire ground-transport footprint.</span>
         <span class="t-fr">Un aller-retour long-courrier intercontinental ≈ 1,2 t CO₂e/personne. Un artiste transatlantique + équipe (5 personnes) peut égaler l'empreinte transport au sol d'un festival de 2 000 personnes.</span>
@@ -151,7 +143,7 @@ import PageFooter from "../../components/PageFooter.astro";
     </section>
 
     <section class="crit" id="lowCarbonCatering">
-      <h3><span class="ic">🍽️</span><span class="t-en">Low-carbon catering</span><span class="t-fr">Restauration bas-carbone</span></h3>
+      <h2 class="sub"><span class="ic">🍽️</span><span class="t-en">Low-carbon catering</span><span class="t-fr">Restauration bas-carbone</span></h2>
       <div class="why">
         <span class="t-en">Food ≈ 25% of global greenhouse gas (GHG); beef and lamb generate up to 20× more per serving than plant-based dishes.</span>
         <span class="t-fr">L'alimentation ≈ 25% des émissions mondiales de gaz à effet de serre (GES) ; le bœuf et l'agneau génèrent jusqu'à 20× plus par portion que les plats végétaux.</span>
@@ -170,6 +162,7 @@ import PageFooter from "../../components/PageFooter.astro";
   </main>
 
   <script is:inline src="/scripts/lang.js" defer></script>
+  <script is:inline src="/scripts/theme.js" defer></script>
 <PageFooter />
 </body>
 </html>
