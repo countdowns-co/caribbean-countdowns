@@ -13,7 +13,7 @@ const MD_MAP = {
   "/security":                "/security.md",
   "/legal":                   "/legal.md",
   "/impact":                  "/impact.md",
-  "/sponsor":                 "/sponsor.md",
+  "/support":                 "/support.md",
 };
 
 const wantsMarkdown = (accept) =>

@@ -124,6 +124,8 @@ const { ngo } = ngos;
     .action-buttons { display:flex; flex-direction:column; gap: 10px; width: 100%; }
     .btn-action { background: var(--pg-btn); border: none; color: #fff; font-size: 13px; font-weight: 700; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-family: inherit; text-decoration:none; text-align:center; transition: background 0.15s; display:block; }
     .btn-action:hover { background: var(--pg-btn-hov); text-decoration:none; }
+    .apply-note { margin-top: 28px; font-size: 13px; color: var(--muted); text-align: center; }
+    .apply-note a { color: var(--sp-link); text-decoration: underline; }
 
     @media (max-width: 600px) {
       .ngo-hero { flex-direction: column; align-items: flex-start; }
@@ -329,13 +331,13 @@ const { ngo } = ngos;
         <span class="t-es">Quiero apoyar la causa</span>
       </div>
       <div class="action-buttons">
-        <a class="btn-action" href="/ngo-support/?side=community">
+        <a class="btn-action" href="/support/#citizen">
           <span class="t-en">As an engaged citizen</span>
           <span class="t-fr">En tant que citoyen engagé</span>
           <span class="t-kr">Kòm yon sitwayen angaje</span>
           <span class="t-es">Como ciudadano comprometido</span>
         </a>
-        <a class="btn-action" href="/sponsor/">
+        <a class="btn-action" href="/support/#pro">
           <span class="t-en">As an engaged company</span>
           <span class="t-fr">En tant qu'entreprise engagée</span>
           <span class="t-kr">Kòm yon konpayi angaje</span>
@@ -344,6 +346,13 @@ const { ngo } = ngos;
       </div>
     </div>
   </div>
+
+  <p class="apply-note">
+    <span class="t-en">Are you an NGO or nonprofit protecting the Caribbean? <a href="/ngo-apply/">Apply for a free listing</a>.</span>
+    <span class="t-fr">Vous êtes une ONG ou une association qui protège la Caraïbe ? <a href="/ngo-apply/">Demandez un référencement gratuit</a>.</span>
+    <span class="t-kr">Ou se yon ONG oswa asosyasyon ki pwoteje Karayib la ? <a href="/ngo-apply/">Mande yon enskripsyon gratis</a>.</span>
+    <span class="t-es">¿Eres una ONG o asociación que protege el Caribe? <a href="/ngo-apply/">Solicita un listado gratuito</a>.</span>
+  </p>
 
 </main>
 
