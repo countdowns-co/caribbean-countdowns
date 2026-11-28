@@ -36,5 +36,5 @@ pattern = "caribbean.countdowns.co/impact"
 zone_name = "countdowns.co"
 
 [[routes]]
-pattern = "caribbean.countdowns.co/sponsor"
+pattern = "caribbean.countdowns.co/support"
 zone_name = "countdowns.co"

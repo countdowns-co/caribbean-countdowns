@@ -34,7 +34,7 @@ jobs:
             https://caribbean.countdowns.co/ngo/
             https://caribbean.countdowns.co/sustainability/
             https://caribbean.countdowns.co/suggest-event/
-            https://caribbean.countdowns.co/sponsor/
+            https://caribbean.countdowns.co/support/
             https://caribbean.countdowns.co/legal/
           configPath: ./.lighthouserc.json
           runs: 3
