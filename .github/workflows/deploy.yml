@@ -9,7 +9,10 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    - cron: "0 5 * * *"
+    # Tous les jours à 03:07 UTC = 04:07 à Paris en hiver, 05:07 en été. Minute 07 et non 00 : GitHub retarde surtout les
+    # exécutions planifiées sur l'heure ronde (retards mesurés en novembre 2026 avec "0 5 * * *" : 4 à 11 h, médiane 6,8 h).
+    # L'heure est en UTC et ne suit pas l'heure d'été ; l'avance sert aussi de marge au retard de GitHub.
+    - cron: "7 3 * * *"
   workflow_dispatch:
 
 permissions:
