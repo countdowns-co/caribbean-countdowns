@@ -50,12 +50,16 @@ const donateUrl = (ngo as { donateUrl?: string }).donateUrl ?? "https://www.lass
     .out span.k { display: block; font-size: 12px; color: var(--muted); }
     .out strong { font-size: 20px; }
     .warn { background: var(--pg-ye-bg); color: var(--pg-ye-fg); border: 1px solid var(--pg-ye-bd); border-radius: 10px; padding: 8px 12px; font-size: 13px; margin: 10px 0; }
-    .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
     .tier { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--panel); }
     .tier.on { border-color: var(--accent); background: var(--pg-teal-bg); }
-    .tier-amount { font-size: 22px; font-weight: 800; line-height: 1.2; }
+    .tier-amount { font-size: 19px; font-weight: 800; line-height: 1.2; }
     .tier-name { font-size: 13px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin: 2px 0 8px; }
     .tier-dur { font-size: 15px; font-weight: 700; color: var(--sp-link); margin-bottom: 8px; }
+    .tier .net { font-weight: 700; margin: 8px 0 2px; font-size: 13px; }
+    .tier .net b { color: var(--sp-link); font-size: 15px; }
+    .tier .perday { font-size: 13px; color: var(--muted); }
+    .tier .perday b { color: var(--text); }
     .gain-t { display: block; font-size: 15px; }
     .gain-x { display: block; color: var(--muted); }
     .out strong.is-hidden { display: none; }
@@ -209,13 +213,27 @@ const donateUrl = (ngo as { donateUrl?: string }).donateUrl ?? "https://www.lass
       </li>
       <li>
         <div>
-          <span class="t-en">The NGO confirms your support to countdowns.co. We never handle your donation or your company details.</span>
-          <span class="t-fr">L'ONG confirme votre soutien à countdowns.co. Nous ne gérons jamais votre don ni les données de votre entreprise.</span>
-          <span class="t-kr">ONG a konfime sipò ou bay countdowns.co. Nou pa janm trete don ou ni enfòmasyon konpayi ou.</span>
-          <span class="t-es">La ONG confirma tu apoyo a countdowns.co. Nunca gestionamos tu donación ni los datos de tu empresa.</span>
+          <span class="t-en">The NGO confirms your support to our team.</span>
+          <span class="t-fr">L'ONG confirme votre soutien à nos équipes.</span>
+          <span class="t-kr">ONG a konfime sipò ou bay ekip nou yo.</span>
+          <span class="t-es">La ONG confirma tu apoyo a nuestro equipo.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <span class="t-en">We publish your logo and a link to your home page.</span>
+          <span class="t-fr">Nous publions votre logo et un lien vers votre page d'accueil.</span>
+          <span class="t-kr">Nou pibliye logo ou epi yon lyen sou paj dakèy ou.</span>
+          <span class="t-es">Publicamos tu logo y un enlace a tu página de inicio.</span>
         </div>
       </li>
     </ol>
+    <p class="note">
+        <span class="t-en">We never handle sensitive data (related to your donation or your company).</span>
+        <span class="t-fr">Nous ne gérons jamais de données sensibles (liées à votre don ou votre entreprise).</span>
+        <span class="t-kr">Nou pa janm trete done sansib (ki gen rapò ak don ou oswa konpayi ou).</span>
+        <span class="t-es">Nunca gestionamos datos sensibles (relacionados con tu donación o tu empresa).</span>
+    </p>
     <h2>
       <span class="t-en">Estimate your contribution</span>
       <span class="t-fr">Estimez votre contribution</span>
@@ -268,19 +286,31 @@ const donateUrl = (ngo as { donateUrl?: string }).donateUrl ?? "https://www.lass
           <span class="t-kr">Vizibilite ou sou sit la</span>
           <span class="t-es">Tu visibilidad en el sitio</span>
         </span>
-        <strong id="p-vis-1" class="is-hidden">
-          <span class="t-en">1 month · Friend</span>
-          <span class="t-fr">1 mois · Ami</span>
-          <span class="t-kr">1 mwa · Zanmi</span>
-          <span class="t-es">1 mes · Amigo</span>
+        <strong id="p-vis-0" class="is-hidden">
+          <span class="t-en">Starts at €500</span>
+          <span class="t-fr">Dès 500 €</span>
+          <span class="t-kr">Depi 500 €</span>
+          <span class="t-es">Desde 500 €</span>
         </strong>
-        <strong id="p-vis-2">
-          <span class="t-en">3 months · Supporter</span>
-          <span class="t-fr">3 mois · Soutien</span>
-          <span class="t-kr">3 mwa · Sipòtè</span>
-          <span class="t-es">3 meses · Colaborador</span>
+        <strong id="p-vis-1" class="is-hidden">
+          <span class="t-en">15 days · Friend</span>
+          <span class="t-fr">15 jours · Ami</span>
+          <span class="t-kr">15 jou · Zanmi</span>
+          <span class="t-es">15 días · Amigo</span>
+        </strong>
+        <strong id="p-vis-2" class="is-hidden">
+          <span class="t-en">1 month · Supporter</span>
+          <span class="t-fr">1 mois · Soutien</span>
+          <span class="t-kr">1 mwa · Sipòtè</span>
+          <span class="t-es">1 mes · Colaborador</span>
         </strong>
         <strong id="p-vis-3" class="is-hidden">
+          <span class="t-en">3 months · Ally</span>
+          <span class="t-fr">3 mois · Allié</span>
+          <span class="t-kr">3 mwa · Alye</span>
+          <span class="t-es">3 meses · Aliado</span>
+        </strong>
+        <strong id="p-vis-4">
           <span class="t-en">6 months · Partner</span>
           <span class="t-fr">6 mois · Partenaire</span>
           <span class="t-kr">6 mwa · Patnè</span>
@@ -304,16 +334,68 @@ const donateUrl = (ngo as { donateUrl?: string }).donateUrl ?? "https://www.lass
     <div class="tiers" id="tiers">
       <div class="tier" data-t="1">
         <div class="tier-amount">
-          <span class="t-en">Under €5,000</span>
-          <span class="t-fr">Moins de 5 000 €</span>
-          <span class="t-kr">Mwens pase 5 000 €</span>
-          <span class="t-es">Menos de 5.000 €</span>
+          <span class="t-en">€500 to €999</span>
+          <span class="t-fr">500 € à 999 €</span>
+          <span class="t-kr">500 € a 999 €</span>
+          <span class="t-es">500 € a 999 €</span>
         </div>
         <div class="tier-name">
           <span class="t-en">Friend</span>
           <span class="t-fr">Ami</span>
           <span class="t-kr">Zanmi</span>
           <span class="t-es">Amigo</span>
+        </div>
+        <div class="tier-dur">
+          <span class="t-en">15 days of visibility</span>
+          <span class="t-fr">15 jours de visibilité</span>
+          <span class="t-kr">15 jou vizibilite</span>
+          <span class="t-es">15 días de visibilidad</span>
+        </div>
+        <ul>
+          <li>
+            <span class="t-en">Your logo and a link on the home page</span>
+            <span class="t-fr">Votre logo et un lien sur la page principale</span>
+            <span class="t-kr">Logo ou ak yon lyen sou paj prensipal la</span>
+            <span class="t-es">Tu logo y un enlace en la página principal</span>
+          </li>
+          <li>
+            <span class="t-en">Listed as a verified supporter</span>
+            <span class="t-fr">Listé comme soutien vérifié</span>
+            <span class="t-kr">Liste kòm sipòtè verifye</span>
+            <span class="t-es">Listado como colaborador verificado</span>
+          </li>
+        </ul>
+        <div class="net">
+          <span class="t-en">Your net cost from <b data-net="500"></b></span>
+          <span class="t-fr">Votre coût net dès <b data-net="500"></b></span>
+          <span class="t-kr">Kout nèt ou depi <b data-net="500"></b></span>
+          <span class="t-es">Tu costo neto desde <b data-net="500"></b></span>
+        </div>
+        <div class="perday">
+          <span class="t-en">That is about <b data-day="500" data-days="15"></b> a day</span>
+          <span class="t-fr">Soit environ <b data-day="500" data-days="15"></b> par jour</span>
+          <span class="t-kr">Sa fè apeprè <b data-day="500" data-days="15"></b> pa jou</span>
+          <span class="t-es">Unos <b data-day="500" data-days="15"></b> al día</span>
+        </div>
+        <div class="cmp">
+          <span class="t-en">A roadside billboard for the same time: ~€500 (not tax-deductible)</span>
+          <span class="t-fr">Un panneau d'affichage pour la même durée : ~500 € (non déductible)</span>
+          <span class="t-kr">Yon panno afichaj pou menm tan an : ~500 € (pa dediktib)</span>
+          <span class="t-es">Un panel publicitario por el mismo tiempo: ~500 € (no deducible)</span>
+        </div>
+      </div>
+      <div class="tier" data-t="2">
+        <div class="tier-amount">
+          <span class="t-en">€1,000 to €2,499</span>
+          <span class="t-fr">1 000 € à 2 499 €</span>
+          <span class="t-kr">1 000 € a 2 499 €</span>
+          <span class="t-es">1.000 € a 2.499 €</span>
+        </div>
+        <div class="tier-name">
+          <span class="t-en">Supporter</span>
+          <span class="t-fr">Soutien</span>
+          <span class="t-kr">Sipòtè</span>
+          <span class="t-es">Colaborador</span>
         </div>
         <div class="tier-dur">
           <span class="t-en">1 month of visibility</span>
@@ -323,10 +405,10 @@ const donateUrl = (ngo as { donateUrl?: string }).donateUrl ?? "https://www.lass
         </div>
         <ul>
           <li>
-            <span class="t-en">Link from the home page</span>
-            <span class="t-fr">Lien depuis la page principale</span>
-            <span class="t-kr">Lye depi paj prensipal la</span>
-            <span class="t-es">Enlace desde la página principal</span>
+            <span class="t-en">Your logo and a link on the home page</span>
+            <span class="t-fr">Votre logo et un lien sur la page principale</span>
+            <span class="t-kr">Logo ou ak yon lyen sou paj prensipal la</span>
+            <span class="t-es">Tu logo y un enlace en la página principal</span>
           </li>
           <li>
             <span class="t-en">Listed as a verified supporter</span>
@@ -335,25 +417,37 @@ const donateUrl = (ngo as { donateUrl?: string }).donateUrl ?? "https://www.lass
             <span class="t-es">Listado como colaborador verificado</span>
           </li>
         </ul>
+        <div class="net">
+          <span class="t-en">Your net cost from <b data-net="1000"></b></span>
+          <span class="t-fr">Votre coût net dès <b data-net="1000"></b></span>
+          <span class="t-kr">Kout nèt ou depi <b data-net="1000"></b></span>
+          <span class="t-es">Tu costo neto desde <b data-net="1000"></b></span>
+        </div>
+        <div class="perday">
+          <span class="t-en">That is about <b data-day="1000" data-days="30"></b> a day</span>
+          <span class="t-fr">Soit environ <b data-day="1000" data-days="30"></b> par jour</span>
+          <span class="t-kr">Sa fè apeprè <b data-day="1000" data-days="30"></b> pa jou</span>
+          <span class="t-es">Unos <b data-day="1000" data-days="30"></b> al día</span>
+        </div>
         <div class="cmp">
-          <span class="t-en">A roadside billboard for the same time: ~€1,000</span>
-          <span class="t-fr">Un panneau d'affichage pour la même durée : ~1 000 €</span>
-          <span class="t-kr">Yon panno afichaj pou menm tan an : ~1 000 €</span>
-          <span class="t-es">Un panel publicitario por el mismo tiempo: ~1.000 €</span>
+          <span class="t-en">A roadside billboard for the same time: ~€1,000 (not tax-deductible)</span>
+          <span class="t-fr">Un panneau d'affichage pour la même durée : ~1 000 € (non déductible)</span>
+          <span class="t-kr">Yon panno afichaj pou menm tan an : ~1 000 € (pa dediktib)</span>
+          <span class="t-es">Un panel publicitario por el mismo tiempo: ~1.000 € (no deducible)</span>
         </div>
       </div>
-      <div class="tier" data-t="2">
+      <div class="tier" data-t="3">
         <div class="tier-amount">
-          <span class="t-en">€5,000 to €49,999</span>
-          <span class="t-fr">5 000 € à 49 999 €</span>
-          <span class="t-kr">5 000 € a 49 999 €</span>
-          <span class="t-es">5.000 € a 49.999 €</span>
+          <span class="t-en">€2,500 to €3,999</span>
+          <span class="t-fr">2 500 € à 3 999 €</span>
+          <span class="t-kr">2 500 € a 3 999 €</span>
+          <span class="t-es">2.500 € a 3.999 €</span>
         </div>
         <div class="tier-name">
-          <span class="t-en">Supporter</span>
-          <span class="t-fr">Soutien</span>
-          <span class="t-kr">Sipòtè</span>
-          <span class="t-es">Colaborador</span>
+          <span class="t-en">Ally</span>
+          <span class="t-fr">Allié</span>
+          <span class="t-kr">Alye</span>
+          <span class="t-es">Aliado</span>
         </div>
         <div class="tier-dur">
           <span class="t-en">3 months of visibility</span>
@@ -363,10 +457,10 @@ const donateUrl = (ngo as { donateUrl?: string }).donateUrl ?? "https://www.lass
         </div>
         <ul>
           <li>
-            <span class="t-en">Link and logo on the home page</span>
-            <span class="t-fr">Lien et logo sur la page principale</span>
-            <span class="t-kr">Lye ak logo sou paj prensipal la</span>
-            <span class="t-es">Enlace y logo en la página principal</span>
+            <span class="t-en">Your logo and a link on the home page</span>
+            <span class="t-fr">Votre logo et un lien sur la page principale</span>
+            <span class="t-kr">Logo ou ak yon lyen sou paj prensipal la</span>
+            <span class="t-es">Tu logo y un enlace en la página principal</span>
           </li>
           <li>
             <span class="t-en">Listed as a verified supporter</span>
@@ -375,19 +469,31 @@ const donateUrl = (ngo as { donateUrl?: string }).donateUrl ?? "https://www.lass
             <span class="t-es">Listado como colaborador verificado</span>
           </li>
         </ul>
+        <div class="net">
+          <span class="t-en">Your net cost from <b data-net="2500"></b></span>
+          <span class="t-fr">Votre coût net dès <b data-net="2500"></b></span>
+          <span class="t-kr">Kout nèt ou depi <b data-net="2500"></b></span>
+          <span class="t-es">Tu costo neto desde <b data-net="2500"></b></span>
+        </div>
+        <div class="perday">
+          <span class="t-en">That is about <b data-day="2500" data-days="90"></b> a day</span>
+          <span class="t-fr">Soit environ <b data-day="2500" data-days="90"></b> par jour</span>
+          <span class="t-kr">Sa fè apeprè <b data-day="2500" data-days="90"></b> pa jou</span>
+          <span class="t-es">Unos <b data-day="2500" data-days="90"></b> al día</span>
+        </div>
         <div class="cmp">
-          <span class="t-en">A roadside billboard for the same time: €2,999</span>
-          <span class="t-fr">Un panneau d'affichage pour la même durée : 2 999 €</span>
-          <span class="t-kr">Yon panno afichaj pou menm tan an : 2 999 €</span>
-          <span class="t-es">Un panel publicitario por el mismo tiempo: 2.999 €</span>
+          <span class="t-en">A roadside billboard for the same time: €2,999 (not tax-deductible)</span>
+          <span class="t-fr">Un panneau d'affichage pour la même durée : 2 999 € (non déductible)</span>
+          <span class="t-kr">Yon panno afichaj pou menm tan an : 2 999 € (pa dediktib)</span>
+          <span class="t-es">Un panel publicitario por el mismo tiempo: 2.999 € (no deducible)</span>
         </div>
       </div>
-      <div class="tier" data-t="3">
+      <div class="tier" data-t="4">
         <div class="tier-amount">
-          <span class="t-en">€50,000 and more</span>
-          <span class="t-fr">50 000 € et plus</span>
-          <span class="t-kr">50 000 € ak plis</span>
-          <span class="t-es">50.000 € o más</span>
+          <span class="t-en">€4,000 and more</span>
+          <span class="t-fr">4 000 € et plus</span>
+          <span class="t-kr">4 000 € ak plis</span>
+          <span class="t-es">4.000 € o más</span>
         </div>
         <div class="tier-name">
           <span class="t-en">Partner</span>
@@ -403,10 +509,10 @@ const donateUrl = (ngo as { donateUrl?: string }).donateUrl ?? "https://www.lass
         </div>
         <ul>
           <li>
-            <span class="t-en">Prominent logo on the home page</span>
-            <span class="t-fr">Logo en évidence sur la page principale</span>
-            <span class="t-kr">Logo an evidans sou paj prensipal la</span>
-            <span class="t-es">Logo destacado en la página principal</span>
+            <span class="t-en">Prominent logo and a link on the home page</span>
+            <span class="t-fr">Logo en évidence et un lien sur la page principale</span>
+            <span class="t-kr">Logo an evidans ak yon lyen sou paj prensipal la</span>
+            <span class="t-es">Logo destacado y un enlace en la página principal</span>
           </li>
           <li>
             <span class="t-en">Listed as a verified partner</span>
@@ -421,14 +527,32 @@ const donateUrl = (ngo as { donateUrl?: string }).donateUrl ?? "https://www.lass
             <span class="t-es">Breve descripción de la empresa</span>
           </li>
         </ul>
+        <div class="net">
+          <span class="t-en">Your net cost from <b data-net="4000"></b></span>
+          <span class="t-fr">Votre coût net dès <b data-net="4000"></b></span>
+          <span class="t-kr">Kout nèt ou depi <b data-net="4000"></b></span>
+          <span class="t-es">Tu costo neto desde <b data-net="4000"></b></span>
+        </div>
+        <div class="perday">
+          <span class="t-en">That is about <b data-day="4000" data-days="180"></b> a day</span>
+          <span class="t-fr">Soit environ <b data-day="4000" data-days="180"></b> par jour</span>
+          <span class="t-kr">Sa fè apeprè <b data-day="4000" data-days="180"></b> pa jou</span>
+          <span class="t-es">Unos <b data-day="4000" data-days="180"></b> al día</span>
+        </div>
         <div class="cmp">
-          <span class="t-en">A roadside billboard for the same time: €4,299</span>
-          <span class="t-fr">Un panneau d'affichage pour la même durée : 4 299 €</span>
-          <span class="t-kr">Yon panno afichaj pou menm tan an : 4 299 €</span>
-          <span class="t-es">Un panel publicitario por el mismo tiempo: 4.299 €</span>
+          <span class="t-en">A roadside billboard for the same time: €4,299 (not tax-deductible)</span>
+          <span class="t-fr">Un panneau d'affichage pour la même durée : 4 299 € (non déductible)</span>
+          <span class="t-kr">Yon panno afichaj pou menm tan an : 4 299 € (pa dediktib)</span>
+          <span class="t-es">Un panel publicitario por el mismo tiempo: 4.299 € (no deducible)</span>
         </div>
       </div>
     </div>
+    <p class="note">
+        <span class="t-en">Visibility starts at €500; every donation helps. Net cost uses the tax reduction rate set in the calculator (60% by default, French mécénat d'entreprise). Billboard prices are estimates.</span>
+        <span class="t-fr">La visibilité commence à 500 € ; chaque don compte. Le coût net utilise le taux de réduction du calculateur (60 % par défaut, mécénat d'entreprise français). Les prix d'affichage sont des estimations.</span>
+        <span class="t-kr">Vizibilite kòmanse a 500 € ; chak don konte. Kout nèt la itilize to rediksyon kalkilatè a (60 % pa defo, mesena antrepriz fransè). Pri afichaj yo se estimasyon.</span>
+        <span class="t-es">La visibilidad empieza en 500 €; cada donación cuenta. El costo neto usa la tasa de reducción de la calculadora (60% por defecto, mecenazgo empresarial francés). Los precios de vallas son estimaciones.</span>
+    </p>
     <details>
       <summary>
         <span class="t-en">Other countries, sources and billboard prices</span>

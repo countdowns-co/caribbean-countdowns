@@ -23,11 +23,17 @@
     var amount = num("pa"), rate = Math.min(num("pr"), 100);
     var red = amount * rate / 100;
     text("p-red", fmt(red)); text("p-net", fmt(amount - red)); text("p-ngo", fmt(amount));
-    var tier = amount < 5000 ? 1 : amount < 50000 ? 2 : 3;
+    var tier = amount < 500 ? 0 : amount < 1000 ? 1 : amount < 2500 ? 2 : amount < 4000 ? 3 : 4;   // seuils des paliers (une seule table)
     Array.prototype.forEach.call(document.querySelectorAll("#tiers .tier"), function (t) {
       t.classList.toggle("on", Number(t.getAttribute("data-t")) === tier);
     });
-    [1, 2, 3].forEach(function (n) {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-net]"), function (e) {
+      e.textContent = fmt(Number(e.getAttribute("data-net")) * (1 - rate / 100));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-day]"), function (e) {
+      e.textContent = fmt(Number(e.getAttribute("data-day")) * (1 - rate / 100) / Number(e.getAttribute("data-days")));
+    });
+    [0, 1, 2, 3, 4].forEach(function (n) {
       var v = $("p-vis-" + n);
       if (v) v.classList.toggle("is-hidden", n !== tier);
     });
