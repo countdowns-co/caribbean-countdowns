@@ -53,7 +53,12 @@ const donateUrl = (ngo as { donateUrl?: string }).donateUrl ?? "https://www.lass
     .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
     .tier { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--panel); }
     .tier.on { border-color: var(--accent); background: var(--pg-teal-bg); }
-    .tier b { display: block; margin-bottom: 4px; }
+    .tier-amount { font-size: 22px; font-weight: 800; line-height: 1.2; }
+    .tier-name { font-size: 13px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin: 2px 0 8px; }
+    .tier-dur { font-size: 15px; font-weight: 700; color: var(--sp-link); margin-bottom: 8px; }
+    .gain-t { display: block; font-size: 15px; }
+    .gain-x { display: block; color: var(--muted); }
+    .out strong.is-hidden { display: none; }
     .tier ul { list-style: none; padding: 0; font-size: 13px; }
     .tier li { padding: 2px 0; }
     .tier .cmp { font-size: 12px; color: var(--muted); margin-top: 6px; }
@@ -130,239 +135,314 @@ const donateUrl = (ngo as { donateUrl?: string }).donateUrl ?? "https://www.lass
 
   <section class="panel is-hidden" id="p-pro">
     <h2>
-        <span class="t-en">How it works</span>
-        <span class="t-fr">Comment ça marche</span>
-        <span class="t-kr">Kouman sa mache</span>
-        <span class="t-es">Cómo funciona</span>
-    </h2>
-    <ol class="steps">
-      <li>
-        <span class="t-en">Estimate your contribution below, then donate directly to {ngo.name}. Keep your proof of donation.</span>
-        <span class="t-fr">Estimez votre contribution ci-dessous, puis faites votre don directement à {ngo.name}. Gardez votre justificatif.</span>
-        <span class="t-kr">Estime patisipasyon ou anba a, epi fè don ou dirèkteman bay {ngo.name}. Gade prèv don ou.</span>
-        <span class="t-es">Estima tu aportación más abajo y dona directamente a {ngo.name}. Guarda tu comprobante de donación.</span>
-      </li>
-      <li>
-        <span class="t-en">Send the NGO your website address and your logo ({ngo.contact.email}).</span>
-        <span class="t-fr">Envoyez à l'ONG l'adresse de votre site et votre logo ({ngo.contact.email}).</span>
-        <span class="t-kr">Voye bay ONG a adrès sit ou a epi logo ou ({ngo.contact.email}).</span>
-        <span class="t-es">Envía a la ONG la dirección de tu sitio web y tu logo ({ngo.contact.email}).</span>
-      </li>
-      <li>
-        <span class="t-en">The NGO confirms your support to countdowns.co (identification, amount, date). countdowns.co never handles your donation or your company details.</span>
-        <span class="t-fr">L'ONG confirme votre soutien à countdowns.co (identification, montant, date). countdowns.co ne gère jamais votre don ni les données de votre entreprise.</span>
-        <span class="t-kr">ONG a konfime sipò ou bay countdowns.co (idantifikasyon, kantite, dat). countdowns.co pa janm trete don ou ni enfòmasyon konpayi ou.</span>
-        <span class="t-es">La ONG confirma tu apoyo a countdowns.co (identificación, monto, fecha). countdowns.co nunca gestiona tu donación ni los datos de tu empresa.</span>
-      </li>
-    </ol>
-    <h2>
-        <span class="t-en">What you gain</span>
-        <span class="t-fr">Ce que vous y gagnez</span>
-        <span class="t-kr">Sa ou genyen</span>
-        <span class="t-es">Qué ganas</span>
+      <span class="t-en">What you gain</span>
+      <span class="t-fr">Ce que vous y gagnez</span>
+      <span class="t-kr">Sa ou genyen</span>
+      <span class="t-es">Qué ganas</span>
     </h2>
     <div class="gain">
       <div>
-        <span class="t-en">A genuine association, not an ad slot. We list a small, curated group of sponsors tied to a verified donation — not a numbers-driven ad network.</span>
-        <span class="t-fr">Une vraie association, pas un emplacement publicitaire. Nous listons un petit groupe choisi de sponsors, chacun lié à un don vérifié — pas un réseau publicitaire piloté par l'audience.</span>
-        <span class="t-kr">Yon vré asosyasyon, pa yon senp espas piblisite. Nou lis yon ti gwoup sponsor chwazi, chak lye ak yon don verifye — pa yon rezo piblisite ki baze sou odyans.</span>
-        <span class="t-es">Una asociación genuina, no un simple espacio publicitario. Listamos un grupo pequeño y seleccionado de patrocinadores, cada uno vinculado a una donación verificada — no una red publicitaria basada en audiencia.</span>
+        <b class="gain-t">
+          <span class="t-en">A genuine association</span>
+          <span class="t-fr">Une vraie association</span>
+          <span class="t-kr">Yon vré asosyasyon</span>
+          <span class="t-es">Una asociación genuina</span>
+        </b>
+        <span class="gain-x">
+          <span class="t-en">Not an ad slot: a small, curated group of supporters, each tied to a verified donation.</span>
+          <span class="t-fr">Pas un emplacement publicitaire : un petit groupe choisi de soutiens, chacun lié à un don vérifié.</span>
+          <span class="t-kr">Pa yon espas piblisite : yon ti gwoup sipòtè chwazi, chak lye ak yon don verifye.</span>
+          <span class="t-es">No un espacio publicitario: un grupo pequeño y seleccionado de colaboradores, cada uno vinculado a una donación verificada.</span>
+        </span>
       </div>
       <div>
-        <span class="t-en">A possible tax deduction. Corporate donations to eligible nonprofits may reduce your company's tax bill, depending on your country (e.g. France's mécénat d'entreprise regime). Ask for your donation receipt.</span>
-        <span class="t-fr">Une possible déduction fiscale. Les dons des entreprises à des associations éligibles peuvent réduire l'impôt de votre société, selon votre pays (ex. mécénat d'entreprise en France). Demandez votre reçu de don.</span>
-        <span class="t-kr">Yon posib rediksyon taks. Don biznis bay asosyasyon elijib ka redwi taks konpayi ou a, selon peyi ou (rejim mesena antrepriz an Frans). Mande resi don ou.</span>
-        <span class="t-es">Una posible deducción fiscal. Las donaciones corporativas a organizaciones elegibles pueden reducir los impuestos de tu empresa, según tu país (régimen de mecenazgo empresarial en Francia). Pide tu comprobante de donación.</span>
+        <b class="gain-t">
+          <span class="t-en">A possible tax deduction</span>
+          <span class="t-fr">Une possible déduction fiscale</span>
+          <span class="t-kr">Yon posib rediksyon taks</span>
+          <span class="t-es">Una posible deducción fiscal</span>
+        </b>
+        <span class="gain-x">
+          <span class="t-en">Corporate donations to eligible nonprofits may reduce your tax bill (e.g. French mécénat d'entreprise). Ask for your donation receipt.</span>
+          <span class="t-fr">Les dons d'entreprise aux associations éligibles peuvent réduire votre impôt (ex. mécénat d'entreprise en France). Demandez votre reçu de don.</span>
+          <span class="t-kr">Don biznis bay asosyasyon elijib ka redwi taks ou (egz. mesena antrepriz an Frans). Mande resi don ou.</span>
+          <span class="t-es">Las donaciones de empresas a organizaciones elegibles pueden reducir tus impuestos (p. ej. mecenazgo empresarial en Francia). Pide tu comprobante de donación.</span>
+        </span>
       </div>
       <div>
-        <span class="t-en">A dated, public record of commitment. Your support stays listed on the home page for the full duration of your tier — not a one-off social post that disappears from feeds.</span>
-        <span class="t-fr">Une trace datée et publique de votre engagement. Votre soutien reste affiché sur la page principale pendant toute la durée de votre palier — pas un simple message sur les réseaux qui disparaît des fils.</span>
-        <span class="t-kr">Yon prèv piblik ak dat sou angajman ou. Sipò ou rete afiche sou paj prensipal la pandan tout dire nivo ou a — pa yon senp pòs ki disparèt nan fil aktyalite.</span>
-        <span class="t-es">Un registro público y con fecha de tu compromiso. Tu apoyo permanece listado en la página principal durante toda la duración de tu nivel — no una simple publicación que desaparece del feed.</span>
+        <b class="gain-t">
+          <span class="t-en">A public, dated record</span>
+          <span class="t-fr">Une trace publique et datée</span>
+          <span class="t-kr">Yon prèv piblik ak dat</span>
+          <span class="t-es">Un registro público y con fecha</span>
+        </b>
+        <span class="gain-x">
+          <span class="t-en">Your support is listed on the home page for the full length of your level.</span>
+          <span class="t-fr">Votre soutien est affiché sur la page principale pendant toute la durée de votre palier.</span>
+          <span class="t-kr">Sipò ou afiche sou paj prensipal la pandan tout dire nivo ou a.</span>
+          <span class="t-es">Tu apoyo aparece en la página principal durante toda la duración de tu nivel.</span>
+        </span>
       </div>
     </div>
     <h2>
-        <span class="t-en">Estimate your contribution</span>
-        <span class="t-fr">Estimez votre contribution</span>
-        <span class="t-kr">Estime patisipasyon ou</span>
-        <span class="t-es">Estima tu aportación</span>
+      <span class="t-en">How it works</span>
+      <span class="t-fr">Comment ça marche</span>
+      <span class="t-kr">Kouman sa mache</span>
+      <span class="t-es">Cómo funciona</span>
+    </h2>
+    <ol class="steps">
+      <li>
+        <div>
+          <span class="t-en">Estimate your contribution below, then donate directly to {ngo.name}. Keep your proof of donation.</span>
+          <span class="t-fr">Estimez votre contribution ci-dessous, puis faites votre don directement à {ngo.name}. Gardez votre justificatif.</span>
+          <span class="t-kr">Estime patisipasyon ou anba a, epi fè don ou dirèkteman bay {ngo.name}. Gade prèv don ou.</span>
+          <span class="t-es">Estima tu aportación más abajo y dona directamente a {ngo.name}. Guarda tu comprobante de donación.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <span class="t-en">Send the NGO your website address and your logo ({ngo.contact.email}).</span>
+          <span class="t-fr">Envoyez à l'ONG l'adresse de votre site et votre logo ({ngo.contact.email}).</span>
+          <span class="t-kr">Voye bay ONG a adrès sit ou a epi logo ou ({ngo.contact.email}).</span>
+          <span class="t-es">Envía a la ONG la dirección de tu sitio web y tu logo ({ngo.contact.email}).</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <span class="t-en">The NGO confirms your support to countdowns.co. We never handle your donation or your company details.</span>
+          <span class="t-fr">L'ONG confirme votre soutien à countdowns.co. Nous ne gérons jamais votre don ni les données de votre entreprise.</span>
+          <span class="t-kr">ONG a konfime sipò ou bay countdowns.co. Nou pa janm trete don ou ni enfòmasyon konpayi ou.</span>
+          <span class="t-es">La ONG confirma tu apoyo a countdowns.co. Nunca gestionamos tu donación ni los datos de tu empresa.</span>
+        </div>
+      </li>
+    </ol>
+    <h2>
+      <span class="t-en">Estimate your contribution</span>
+      <span class="t-fr">Estimez votre contribution</span>
+      <span class="t-kr">Estime patisipasyon ou</span>
+      <span class="t-es">Estima tu aportación</span>
     </h2>
     <div class="calc">
       <div class="row">
         <div>
           <label for="pa">
-        <span class="t-en">Donation amount (€)</span>
-        <span class="t-fr">Montant du don (€)</span>
-        <span class="t-kr">Kantite don (€)</span>
-        <span class="t-es">Monto de la donación (€)</span>
+            <span class="t-en">Donation amount (€)</span>
+            <span class="t-fr">Montant du don (€)</span>
+            <span class="t-kr">Kantite don (€)</span>
+            <span class="t-es">Monto de la donación (€)</span>
           </label>
           <input id="pa" type="number" min="0" step="100" value="5000" inputmode="numeric" />
         </div>
         <div>
           <label for="pr">
-        <span class="t-en">Tax reduction rate (%)</span>
-        <span class="t-fr">Taux de réduction (%)</span>
-        <span class="t-kr">To rediksyon (%)</span>
-        <span class="t-es">Tasa de reducción (%)</span>
+            <span class="t-en">Tax reduction rate (%)</span>
+            <span class="t-fr">Taux de réduction (%)</span>
+            <span class="t-kr">To rediksyon (%)</span>
+            <span class="t-es">Tasa de reducción (%)</span>
           </label>
           <input id="pr" type="number" min="0" max="100" step="1" value="60" inputmode="numeric" />
         </div>
       </div>
       <div class="out">
         <div><span class="k">
-        <span class="t-en">Tax reduction</span>
-        <span class="t-fr">Réduction d'impôt</span>
-        <span class="t-kr">Rediksyon taks</span>
-        <span class="t-es">Reducción de impuestos</span>
+          <span class="t-en">Tax reduction</span>
+          <span class="t-fr">Réduction d'impôt</span>
+          <span class="t-kr">Rediksyon taks</span>
+          <span class="t-es">Reducción de impuestos</span>
         </span><strong id="p-red">€3,000</strong></div>
         <div><span class="k">
-        <span class="t-en">Net cost to your company</span>
-        <span class="t-fr">Coût net pour l'entreprise</span>
-        <span class="t-kr">Kout nèt pou konpayi ou</span>
-        <span class="t-es">Costo neto para tu empresa</span>
+          <span class="t-en">Net cost to your company</span>
+          <span class="t-fr">Coût net pour l'entreprise</span>
+          <span class="t-kr">Kout nèt pou konpayi ou</span>
+          <span class="t-es">Costo neto para tu empresa</span>
         </span><strong id="p-net">€2,000</strong></div>
         <div><span class="k">
-        <span class="t-en">{ngo.name} receives</span>
-        <span class="t-fr">{ngo.name} reçoit</span>
-        <span class="t-kr">{ngo.name} resevwa</span>
-        <span class="t-es">{ngo.name} recibe</span>
+          <span class="t-en">{ngo.name} receives</span>
+          <span class="t-fr">{ngo.name} reçoit</span>
+          <span class="t-kr">{ngo.name} resevwa</span>
+          <span class="t-es">{ngo.name} recibe</span>
         </span><strong id="p-ngo">€5,000</strong></div>
+        <div><span class="k">
+          <span class="t-en">Your visibility on the site</span>
+          <span class="t-fr">Votre visibilité sur le site</span>
+          <span class="t-kr">Vizibilite ou sou sit la</span>
+          <span class="t-es">Tu visibilidad en el sitio</span>
+        </span>
+        <strong id="p-vis-1" class="is-hidden">
+          <span class="t-en">1 month · Friend</span>
+          <span class="t-fr">1 mois · Ami</span>
+          <span class="t-kr">1 mwa · Zanmi</span>
+          <span class="t-es">1 mes · Amigo</span>
+        </strong>
+        <strong id="p-vis-2">
+          <span class="t-en">3 months · Supporter</span>
+          <span class="t-fr">3 mois · Soutien</span>
+          <span class="t-kr">3 mwa · Sipòtè</span>
+          <span class="t-es">3 meses · Colaborador</span>
+        </strong>
+        <strong id="p-vis-3" class="is-hidden">
+          <span class="t-en">6 months · Partner</span>
+          <span class="t-fr">6 mois · Partenaire</span>
+          <span class="t-kr">6 mwa · Patnè</span>
+          <span class="t-es">6 meses · Socio</span>
+        </strong>
+        </div>
       </div>
       <p class="note">
-        <span class="t-en">Estimate only, not tax advice. Reduction capped at €20,000/year or 0.5% of revenue if higher (excess carries forward 5 years). Confirm with your accountant. The default rate (60%) is French mécénat d'entreprise; tax regimes vary widely elsewhere in the Caribbean — Dominican Republic (donations deductible up to 5% of taxable income), Jamaica (up to 5%), Trinidad & Tobago (up to 15% for a covenanted donation), Barbados (deductible with no fixed cap if the organization is registered), Haiti (no dedicated scheme identified), and no corporate income tax at all in the Bahamas, Cayman Islands or BVI (a deduction doesn't apply there). Adjust the rate above and check with a local tax advisor before committing. Source: economie.gouv.fr. Billboard prices: single 4×3m panel rates, S2Média Caraïbes (2025) — the 1-month figure is estimated from their 3-month rate, not a quoted price; other providers negotiate rates privately.</span>
-        <span class="t-fr">Estimation uniquement, pas un conseil fiscal. Réduction plafonnée à 20 000 €/an ou 0,5 % du chiffre d'affaires si plus élevé (excédent reportable 5 ans). Confirmez avec votre expert-comptable. Le taux par défaut (60 %) correspond au mécénat d'entreprise français ; les régimes fiscaux diffèrent fortement ailleurs dans la Caraïbe — République dominicaine (dons déductibles jusqu'à 5 % du revenu imposable), Jamaïque (jusqu'à 5 %), Trinité-et-Tobago (jusqu'à 15 % pour un don conventionné), Barbade (déductible sans plafond fixe si l'organisme est enregistré), Haïti (aucun régime dédié identifié), et aucun impôt sur les sociétés aux Bahamas, Îles Caïmans ou BVI (la réduction ne s'y applique pas). Ajustez le taux ci-dessus et vérifiez auprès d'un fiscaliste local avant de vous engager. Source : economie.gouv.fr. Tarifs d'affichage : panneau 4x3 unique, S2Média Caraïbes (2025) — le tarif à 1 mois est estimé à partir de leur tarif 3 mois, ce n'est pas un prix affiché ; d'autres prestataires négocient au cas par cas.</span>
-        <span class="t-kr">Se sèlman yon estimasyon, pa yon konsèy fiskal. Rediksyon limite a 20 000 €/an oswa 0,5% chif dafè si pi wo (èksede repòte 5 an). Konfime ak ekspè-kontab ou. To pa defo a (60%) se mesena antrepriz fransè ; rejim fiskal yo diferan anpil lòt kote nan Karayib la — Repiblik Dominiken (don dediktib jiska 5% revni taksab), Jamayik (jiska 5%), Trinidad ak Tobago (jiska 15% pou yon don kovenante), Barbad (dediktib san limit fiks si òganizasyon an anrejistre), Ayiti (pa gen rejim dedye idantifye), epi pa gen taks sosyete ditou nan Bahamas, Zile Kayiman oswa BVI (rediksyon an pa aplikab la). Ajiste to a anwo a epi verifye ak yon fiskalis lokal anvan ou angaje. Sous : economie.gouv.fr. Tarif afichaj : yon sèl panno 4x3, S2Média Caraïbes (2025) — tarif 1 mwa a se yon estimasyon apati tarif 3 mwa yo, se pa yon pri ofisyèl ; lòt founisè negosye pri o ka pa ka.</span>
-        <span class="t-es">Solo una estimación, no es asesoría fiscal. Reducción limitada a 20.000 €/año o el 0,5% de la facturación si es mayor (el exceso se traslada 5 años). Confirma con tu contador. La tasa por defecto (60%) corresponde al mecenazgo empresarial francés; los regímenes fiscales varían mucho en el resto del Caribe — República Dominicana (donaciones deducibles hasta el 5% de la renta imponible), Jamaica (hasta el 5%), Trinidad y Tobago (hasta el 15% para una donación convenida), Barbados (deducible sin límite fijo si la organización está registrada), Haití (sin régimen específico identificado), y sin impuesto de sociedades en Bahamas, Islas Caimán o BVI (la deducción no aplica ahí). Ajusta la tasa arriba y consulta a un asesor fiscal local antes de comprometerte. Fuente: economie.gouv.fr. Precios de vallas: panel 4x3 único, S2Média Caraïbes (2025) — la cifra de 1 mes es una estimación a partir de su tarifa de 3 meses, no un precio publicado; otros proveedores negocian caso por caso.</span>
+        <span class="t-en">Estimate only, not tax advice. Default rate 60% (French mécénat d'entreprise), capped at €20,000 a year or 0.5% of revenue if higher; the excess carries forward 5 years. Confirm with your accountant.</span>
+        <span class="t-fr">Estimation uniquement, pas un conseil fiscal. Taux par défaut 60 % (mécénat d'entreprise français), plafonné à 20 000 € par an ou 0,5 % du chiffre d'affaires si plus élevé ; l'excédent est reportable 5 ans. À confirmer avec votre expert-comptable.</span>
+        <span class="t-kr">Se sèlman yon estimasyon, pa yon konsèy fiskal. To pa defo 60 % (mesena antrepriz fransè), limite a 20 000 € pa ane oswa 0,5 % chif dafè si pi wo ; èksede a repòte 5 an. Konfime ak ekspè-kontab ou.</span>
+        <span class="t-es">Solo una estimación, no es asesoría fiscal. Tasa por defecto 60% (mecenazgo empresarial francés), limitada a 20.000 € al año o al 0,5% de la facturación si es mayor; el exceso se traslada 5 años. Confirma con tu contador.</span>
       </p>
     </div>
     <h2>
-        <span class="t-en">Visibility on the site</span>
-        <span class="t-fr">Visibilité sur le site</span>
-        <span class="t-kr">Vizibilite sou sit la</span>
-        <span class="t-es">Visibilidad en el sitio</span>
+      <span class="t-en">Your level on the site</span>
+      <span class="t-fr">Votre palier sur le site</span>
+      <span class="t-kr">Nivo ou sou sit la</span>
+      <span class="t-es">Tu nivel en el sitio</span>
     </h2>
     <div class="tiers" id="tiers">
       <div class="tier" data-t="1">
-        <b>
-        <span class="t-en">Friend · under €5,000</span>
-        <span class="t-fr">Ami · moins de 5 000 €</span>
-        <span class="t-kr">Zanmi · mwens pase 5 000 €</span>
-        <span class="t-es">Amigo · menos de 5.000 €</span>
-        </b>
+        <div class="tier-amount">
+          <span class="t-en">Under €5,000</span>
+          <span class="t-fr">Moins de 5 000 €</span>
+          <span class="t-kr">Mwens pase 5 000 €</span>
+          <span class="t-es">Menos de 5.000 €</span>
+        </div>
+        <div class="tier-name">
+          <span class="t-en">Friend</span>
+          <span class="t-fr">Ami</span>
+          <span class="t-kr">Zanmi</span>
+          <span class="t-es">Amigo</span>
+        </div>
+        <div class="tier-dur">
+          <span class="t-en">1 month of visibility</span>
+          <span class="t-fr">1 mois de visibilité</span>
+          <span class="t-kr">1 mwa vizibilite</span>
+          <span class="t-es">1 mes de visibilidad</span>
+        </div>
         <ul>
           <li>
-        <span class="t-en">1 month of visibility</span>
-        <span class="t-fr">1 mois de visibilité</span>
-        <span class="t-kr">1 mwa vizibilite</span>
-        <span class="t-es">1 mes de visibilidad</span>
+            <span class="t-en">Link from the home page</span>
+            <span class="t-fr">Lien depuis la page principale</span>
+            <span class="t-kr">Lye depi paj prensipal la</span>
+            <span class="t-es">Enlace desde la página principal</span>
           </li>
           <li>
-        <span class="t-en">Links to your site from the homepage</span>
-        <span class="t-fr">Lien vers votre site depuis la page principale</span>
-        <span class="t-kr">Lye ak sit ou depi paj prensipal la</span>
-        <span class="t-es">Enlaza a tu sitio desde la página principal</span>
-          </li>
-          <li>
-        <span class="t-en">Publicly listed as a verified supporter</span>
-        <span class="t-fr">Listé publiquement comme soutien vérifié</span>
-        <span class="t-kr">Liste piblikman kòm sipòtè verifye</span>
-        <span class="t-es">Listado públicamente como colaborador verificado</span>
+            <span class="t-en">Listed as a verified supporter</span>
+            <span class="t-fr">Listé comme soutien vérifié</span>
+            <span class="t-kr">Liste kòm sipòtè verifye</span>
+            <span class="t-es">Listado como colaborador verificado</span>
           </li>
         </ul>
         <div class="cmp">
-        <span class="t-en">For comparison: a single roadside billboard panel for 1 month costs ~€1,000 in Guadeloupe/Martinique (estimated) — and isn't tax-deductible.</span>
-        <span class="t-fr">Pour comparer : un panneau d'affichage routier pendant 1 mois coûte ~1 000 € en Guadeloupe/Martinique (estimation) — et n'est pas déductible.</span>
-        <span class="t-kr">Konparezon : yon sèl panno afichaj bò wout pou 1 mwa koute ~1 000 € nan Gwadloup/Matinik (estimasyon) — epi li pa dediktib nan taks.</span>
-        <span class="t-es">Para comparar: un solo panel publicitario en carretera durante 1 mes cuesta ~1.000 € en Guadalupe/Martinica (estimado) — y no es deducible de impuestos.</span>
+          <span class="t-en">A roadside billboard for the same time: ~€1,000</span>
+          <span class="t-fr">Un panneau d'affichage pour la même durée : ~1 000 €</span>
+          <span class="t-kr">Yon panno afichaj pou menm tan an : ~1 000 €</span>
+          <span class="t-es">Un panel publicitario por el mismo tiempo: ~1.000 €</span>
         </div>
       </div>
       <div class="tier" data-t="2">
-        <b>
-        <span class="t-en">Supporter · €5,000 to €49,999</span>
-        <span class="t-fr">Soutien · 5 000 € à 49 999 €</span>
-        <span class="t-kr">Sipòtè · 5 000 € a 49 999 €</span>
-        <span class="t-es">Colaborador · 5.000 € a 49.999 €</span>
-        </b>
+        <div class="tier-amount">
+          <span class="t-en">€5,000 to €49,999</span>
+          <span class="t-fr">5 000 € à 49 999 €</span>
+          <span class="t-kr">5 000 € a 49 999 €</span>
+          <span class="t-es">5.000 € a 49.999 €</span>
+        </div>
+        <div class="tier-name">
+          <span class="t-en">Supporter</span>
+          <span class="t-fr">Soutien</span>
+          <span class="t-kr">Sipòtè</span>
+          <span class="t-es">Colaborador</span>
+        </div>
+        <div class="tier-dur">
+          <span class="t-en">3 months of visibility</span>
+          <span class="t-fr">3 mois de visibilité</span>
+          <span class="t-kr">3 mwa vizibilite</span>
+          <span class="t-es">3 meses de visibilidad</span>
+        </div>
         <ul>
           <li>
-        <span class="t-en">3 months of visibility</span>
-        <span class="t-fr">3 mois de visibilité</span>
-        <span class="t-kr">3 mwa vizibilite</span>
-        <span class="t-es">3 meses de visibilidad</span>
+            <span class="t-en">Link and logo on the home page</span>
+            <span class="t-fr">Lien et logo sur la page principale</span>
+            <span class="t-kr">Lye ak logo sou paj prensipal la</span>
+            <span class="t-es">Enlace y logo en la página principal</span>
           </li>
           <li>
-        <span class="t-en">Links to your website from the homepage</span>
-        <span class="t-fr">Lien vers votre site web depuis la page principale</span>
-        <span class="t-kr">Lye ak sit entènèt ou depi paj prensipal la</span>
-        <span class="t-es">Enlaza a tu sitio web desde la página principal</span>
-          </li>
-          <li>
-        <span class="t-en">Your logo shown as a verified supporter</span>
-        <span class="t-fr">Votre logo affiché comme soutien vérifié</span>
-        <span class="t-kr">Logo ou afiche kòm sipòtè verifye</span>
-        <span class="t-es">Tu logo mostrado como colaborador verificado</span>
-          </li>
-          <li>
-        <span class="t-en">Publicly listed as a verified supporter</span>
-        <span class="t-fr">Listé publiquement comme soutien vérifié</span>
-        <span class="t-kr">Liste piblikman kòm sipòtè verifye</span>
-        <span class="t-es">Listado públicamente como colaborador verificado</span>
+            <span class="t-en">Listed as a verified supporter</span>
+            <span class="t-fr">Listé comme soutien vérifié</span>
+            <span class="t-kr">Liste kòm sipòtè verifye</span>
+            <span class="t-es">Listado como colaborador verificado</span>
           </li>
         </ul>
         <div class="cmp">
-        <span class="t-en">For comparison: a single roadside billboard panel for 3 months costs €2,999 in Guadeloupe/Martinique — and isn't tax-deductible.</span>
-        <span class="t-fr">Pour comparer : un panneau d'affichage routier pendant 3 mois coûte 2 999 € en Guadeloupe/Martinique — et n'est pas déductible.</span>
-        <span class="t-kr">Konparezon : yon sèl panno afichaj bò wout pou 3 mwa koute 2 999 € nan Gwadloup/Matinik — epi li pa dediktib nan taks.</span>
-        <span class="t-es">Para comparar: un solo panel publicitario en carretera durante 3 meses cuesta 2.999 € en Guadalupe/Martinica — y no es deducible de impuestos.</span>
+          <span class="t-en">A roadside billboard for the same time: €2,999</span>
+          <span class="t-fr">Un panneau d'affichage pour la même durée : 2 999 €</span>
+          <span class="t-kr">Yon panno afichaj pou menm tan an : 2 999 €</span>
+          <span class="t-es">Un panel publicitario por el mismo tiempo: 2.999 €</span>
         </div>
       </div>
       <div class="tier" data-t="3">
-        <b>
-        <span class="t-en">Partner · €50,000 and more</span>
-        <span class="t-fr">Partenaire · 50 000 € et plus</span>
-        <span class="t-kr">Patnè · 50 000 € ak plis</span>
-        <span class="t-es">Socio · 50.000 € o más</span>
-        </b>
+        <div class="tier-amount">
+          <span class="t-en">€50,000 and more</span>
+          <span class="t-fr">50 000 € et plus</span>
+          <span class="t-kr">50 000 € ak plis</span>
+          <span class="t-es">50.000 € o más</span>
+        </div>
+        <div class="tier-name">
+          <span class="t-en">Partner</span>
+          <span class="t-fr">Partenaire</span>
+          <span class="t-kr">Patnè</span>
+          <span class="t-es">Socio</span>
+        </div>
+        <div class="tier-dur">
+          <span class="t-en">6 months of visibility</span>
+          <span class="t-fr">6 mois de visibilité</span>
+          <span class="t-kr">6 mwa vizibilite</span>
+          <span class="t-es">6 meses de visibilidad</span>
+        </div>
         <ul>
           <li>
-        <span class="t-en">6 months of visibility</span>
-        <span class="t-fr">6 mois de visibilité</span>
-        <span class="t-kr">6 mwa vizibilite</span>
-        <span class="t-es">6 meses de visibilidad</span>
+            <span class="t-en">Prominent logo on the home page</span>
+            <span class="t-fr">Logo en évidence sur la page principale</span>
+            <span class="t-kr">Logo an evidans sou paj prensipal la</span>
+            <span class="t-es">Logo destacado en la página principal</span>
           </li>
           <li>
-        <span class="t-en">Links to your website from the homepage</span>
-        <span class="t-fr">Lien vers votre site web depuis la page principale</span>
-        <span class="t-kr">Lye ak sit entènèt ou depi paj prensipal la</span>
-        <span class="t-es">Enlaza a tu sitio web desde la página principal</span>
+            <span class="t-en">Listed as a verified partner</span>
+            <span class="t-fr">Listé comme partenaire vérifié</span>
+            <span class="t-kr">Liste kòm patnè verifye</span>
+            <span class="t-es">Listado como socio verificado</span>
           </li>
           <li>
-        <span class="t-en">Your logo shown prominently as a verified partner</span>
-        <span class="t-fr">Votre logo en évidence comme partenaire vérifié</span>
-        <span class="t-kr">Logo ou afiche an evidans kòm patnè verifye</span>
-        <span class="t-es">Tu logo destacado como socio verificado</span>
-          </li>
-          <li>
-        <span class="t-en">Publicly listed as a verified partner</span>
-        <span class="t-fr">Listé publiquement comme partenaire vérifié</span>
-        <span class="t-kr">Liste piblikman kòm patnè verifye</span>
-        <span class="t-es">Listado públicamente como socio verificado</span>
-          </li>
-          <li>
-        <span class="t-en">A short description of the company</span>
-        <span class="t-fr">Une courte présentation de l'entreprise</span>
-        <span class="t-kr">Yon ti deskripsyon konpayi a</span>
-        <span class="t-es">Una breve descripción de la empresa</span>
+            <span class="t-en">Short company description</span>
+            <span class="t-fr">Courte présentation de l'entreprise</span>
+            <span class="t-kr">Yon ti deskripsyon konpayi a</span>
+            <span class="t-es">Breve descripción de la empresa</span>
           </li>
         </ul>
         <div class="cmp">
-        <span class="t-en">For comparison: a single roadside billboard panel for 6 months costs €4,299 in Guadeloupe/Martinique — and isn't tax-deductible.</span>
-        <span class="t-fr">Pour comparer : un panneau d'affichage routier pendant 6 mois coûte 4 299 € en Guadeloupe/Martinique — et n'est pas déductible.</span>
-        <span class="t-kr">Konparezon : yon sèl panno afichaj bò wout pou 6 mwa koute 4 299 € nan Gwadloup/Matinik — epi li pa dediktib nan taks.</span>
-        <span class="t-es">Para comparar: un solo panel publicitario en carretera durante 6 meses cuesta 4.299 € en Guadalupe/Martinica — y no es deducible de impuestos.</span>
+          <span class="t-en">A roadside billboard for the same time: €4,299</span>
+          <span class="t-fr">Un panneau d'affichage pour la même durée : 4 299 €</span>
+          <span class="t-kr">Yon panno afichaj pou menm tan an : 4 299 €</span>
+          <span class="t-es">Un panel publicitario por el mismo tiempo: 4.299 €</span>
         </div>
       </div>
     </div>
+    <details>
+      <summary>
+        <span class="t-en">Other countries, sources and billboard prices</span>
+        <span class="t-fr">Autres pays, sources et prix d'affichage</span>
+        <span class="t-kr">Lòt peyi, sous ak pri afichaj</span>
+        <span class="t-es">Otros países, fuentes y precios de vallas</span>
+      </summary>
+      <p class="note">
+        <span class="t-en">Tax regimes vary widely elsewhere in the Caribbean — Dominican Republic (donations deductible up to 5% of taxable income), Jamaica (up to 5%), Trinidad & Tobago (up to 15% for a covenanted donation), Barbados (deductible with no fixed cap if the organization is registered), Haiti (no dedicated scheme identified), and no corporate income tax at all in the Bahamas, Cayman Islands or BVI (a deduction doesn't apply there). Adjust the rate above and check with a local tax advisor before committing. Source: economie.gouv.fr. Billboard prices: single 4×3m panel rates, S2Média Caraïbes (2025) — the 1-month figure is estimated from their 3-month rate, not a quoted price; other providers negotiate rates privately.</span>
+        <span class="t-fr">Les régimes fiscaux diffèrent fortement ailleurs dans la Caraïbe — République dominicaine (dons déductibles jusqu'à 5 % du revenu imposable), Jamaïque (jusqu'à 5 %), Trinité-et-Tobago (jusqu'à 15 % pour un don conventionné), Barbade (déductible sans plafond fixe si l'organisme est enregistré), Haïti (aucun régime dédié identifié), et aucun impôt sur les sociétés aux Bahamas, Îles Caïmans ou BVI (la réduction ne s'y applique pas). Ajustez le taux ci-dessus et vérifiez auprès d'un fiscaliste local avant de vous engager. Source : economie.gouv.fr. Tarifs d'affichage : panneau 4x3 unique, S2Média Caraïbes (2025) — le tarif à 1 mois est estimé à partir de leur tarif 3 mois, ce n'est pas un prix affiché ; d'autres prestataires négocient au cas par cas.</span>
+        <span class="t-kr">Rejim fiskal yo diferan anpil lòt kote nan Karayib la — Repiblik Dominiken (don dediktib jiska 5% revni taksab), Jamayik (jiska 5%), Trinidad ak Tobago (jiska 15% pou yon don kovenante), Barbad (dediktib san limit fiks si òganizasyon an anrejistre), Ayiti (pa gen rejim dedye idantifye), epi pa gen taks sosyete ditou nan Bahamas, Zile Kayiman oswa BVI (rediksyon an pa aplikab la). Ajiste to a anwo a epi verifye ak yon fiskalis lokal anvan ou angaje. Sous : economie.gouv.fr. Tarif afichaj : yon sèl panno 4x3, S2Média Caraïbes (2025) — tarif 1 mwa a se yon estimasyon apati tarif 3 mwa yo, se pa yon pri ofisyèl ; lòt founisè negosye pri o ka pa ka.</span>
+        <span class="t-es">Los regímenes fiscales varían mucho en el resto del Caribe — República Dominicana (donaciones deducibles hasta el 5% de la renta imponible), Jamaica (hasta el 5%), Trinidad y Tobago (hasta el 15% para una donación convenida), Barbados (deducible sin límite fijo si la organización está registrada), Haití (sin régimen específico identificado), y sin impuesto de sociedades en Bahamas, Islas Caimán o BVI (la deducción no aplica ahí). Ajusta la tasa arriba y consulta a un asesor fiscal local antes de comprometerte. Fuente: economie.gouv.fr. Precios de vallas: panel 4x3 único, S2Média Caraïbes (2025) — la cifra de 1 mes es una estimación a partir de su tarifa de 3 meses, no un precio publicado; otros proveedores negocian caso por caso.</span>
+      </p>
+    </details>
     <details>
       <summary>
         <span class="t-en">⚠ High-impact sectors — a note for NGOs and companies</span>

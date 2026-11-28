@@ -27,6 +27,10 @@
     Array.prototype.forEach.call(document.querySelectorAll("#tiers .tier"), function (t) {
       t.classList.toggle("on", Number(t.getAttribute("data-t")) === tier);
     });
+    [1, 2, 3].forEach(function (n) {
+      var v = $("p-vis-" + n);
+      if (v) v.classList.toggle("is-hidden", n !== tier);
+    });
   }
 
   function citizenCalc() {
