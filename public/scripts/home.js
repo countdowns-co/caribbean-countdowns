@@ -328,7 +328,7 @@
     return rows
       .filter(function (r) { return r.state === "live"; })
       .map(function (r) {
-        return { name: r.card.getAttribute("data-name") || "", place: r.card.getAttribute("data-place") || "", country: r.card.getAttribute("data-country") || "" };
+        return { name: r.card.getAttribute("data-name") || "", place: r.card.getAttribute("data-island") || "", country: r.card.getAttribute("data-country") || "" };
       });
   }
   function dotFor(country) {
