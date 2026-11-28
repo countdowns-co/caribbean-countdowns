@@ -1,21 +1,24 @@
 ---
 import LiveBanner from "../components/LiveBanner.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import PageFooter from "../components/PageFooter.astro";
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Environmental impact — caribbean.countdowns.co</title>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="/styles/site.css" />
   <style>.t-fr,.t-kr,.t-es{display:none}.lang-row{display:flex;align-items:center;gap:16px}</style>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: #0a0f0f;
-      color: #e0e0e0;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
       font-size: 14px;
       line-height: 1.6;
       min-height: 100vh;
@@ -26,52 +29,13 @@ import PageFooter from "../components/PageFooter.astro";
     a { color: inherit; text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    .header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
-    }
 
-    .site-title {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-      color: #fff;
-    }
 
-    .back-link {
-      font-size: 12px;
-      color: #999999;
-      text-decoration: none;
-      letter-spacing: 0.3px;
-    }
-    .back-link:hover { color: #888; }
 
-    .lang-group {
-      display: flex;
-      gap: 4px;
-      flex-shrink: 0;
-    }
 
-    .lang-btn {
-      background: transparent;
-      border: 1px solid #555;
-      border-radius: 3px;
-      cursor: pointer;
-      font-size: 18px;
-      letter-spacing: 0;
-      padding: 2px 6px;
-      color: #aaa;
-      font-family: inherit;
-      transition: all 0.15s;
-      opacity: 0.75;
-    }
-    .lang-btn:hover { border-color: #888; opacity: 0.8; }
-    .lang-btn.active { background: #1a1a1a; border-color: #555; opacity: 1; }
 
     .page-title { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
-    .subtitle { font-size: 13px; color: #999999; margin-bottom: 40px; }
+    .subtitle { font-size: 13px; color: var(--muted); margin-bottom: 40px; }
 
     .scores-grid {
       display: grid;
@@ -81,8 +45,8 @@ import PageFooter from "../components/PageFooter.astro";
     }
 
     .score-card {
-      background: #0d1a1a;
-      border: 1px solid #1a3030;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 8px;
       padding: 24px;
       color: inherit;
@@ -101,7 +65,7 @@ import PageFooter from "../components/PageFooter.astro";
     .service-name {
       font-size: 13px;
       font-weight: 700;
-      color: #aaa;
+      color: var(--muted);
       letter-spacing: 0.3px;
     }
 
@@ -113,51 +77,35 @@ import PageFooter from "../components/PageFooter.astro";
       line-height: 1.4;
       flex-shrink: 0;
     }
-    .grade-green  { color: #4ade80; background: #0d2a0d; border: 1px solid #166534; }
-    .grade-Aplus  { color: #4ade80; background: #0d2a0d; border: 1px solid #166534; }
-    .grade-B      { color: #a3e635; background: #1a2a08; border: 1px solid #365314; }
-    .grade-C      { color: #facc15; background: #2a1f00; border: 1px solid #78350f; }
-    .grade-D      { color: #fb923c; background: #2a1200; border: 1px solid #7c2d12; }
-    .grade-F      { color: #f87171; background: #2a0000; border: 1px solid #7f1d1d; }
-    .grade-pending { color: #999999; background: #111; border: 1px solid #333; font-size: 11px; }
+    .grade-green  { color: var(--eA-fg); background: var(--eA-bg); border: 1px solid var(--eA-bd); }
+    .grade-Aplus  { color: var(--eA-fg); background: var(--eA-bg); border: 1px solid var(--eA-bd); }
+    .grade-B      { color: var(--eB-fg); background: var(--eB-bg); border: 1px solid var(--eB-bd); }
+    .grade-C      { color: var(--eC-fg); background: var(--eC-bg); border: 1px solid var(--eC-bd); }
+    .grade-D      { color: var(--eD-fg); background: var(--eD-bg); border: 1px solid var(--eD-bd); }
+    .grade-F      { color: var(--eF-fg); background: var(--eF-bg); border: 1px solid var(--eF-bd); }
+    .grade-pending { color: var(--muted); background: var(--panel); border: 1px solid var(--line); font-size: 11px; }
 
     .card-desc {
       font-size: 12px;
-      color: #999999;
+      color: var(--muted);
       line-height: 1.5;
     }
 
     .card-link {
       font-size: 11px;
-      color: #4caf5a;
+      color: var(--eA-fg);
       letter-spacing: 0.3px;
     }
 
   </style>
 </head>
 <body>
-<LiveBanner />
+<LiveBanner variant="alert" />
+<SiteHeader />
 <main class="page">
 
-  <div class="header-row">
-    <h1 class="site-title"><a href="/">Countdowns</a></h1>
-    <div class="lang-row">
-      <a class="back-link" href="/">
-        <span class="t-en">← Back</span>
-        <span class="t-fr">← Retour</span>
-        <span class="t-kr">← Retounen</span>
-        <span class="t-es">← Volver</span>
-      </a>
-      <div class="lang-group">
-        <button class="lang-btn" data-lang="en" title="English">🇬🇧</button>
-        <button class="lang-btn" data-lang="kr" title="Kréyol">🇭🇹</button>
-        <button class="lang-btn" data-lang="fr" title="Français">🇫🇷</button>
-        <button class="lang-btn" data-lang="es" title="Español">🇪🇸</button>
-      </div>
-    </div>
-  </div>
 
-  <p class="page-title">🌿 <span class="t-en">Environmental impact</span><span class="t-fr">Impact environnemental</span><span class="t-kr">Enpak anviwonnman</span><span class="t-es">Impacto ambiental</span></p>
+  <h1 class="page-title">🌿 <span class="t-en">Environmental impact</span><span class="t-fr">Impact environnemental</span><span class="t-kr">Enpak anviwonnman</span><span class="t-es">Impacto ambiental</span></h1>
   <p class="subtitle">
     <span class="t-en">Third-party assessments of caribbean.countdowns.co's environmental footprint.</span>
     <span class="t-fr">Évaluations tierces de l'empreinte environnementale de caribbean.countdowns.co.</span>
@@ -235,6 +183,7 @@ import PageFooter from "../components/PageFooter.astro";
 
 </main>
 <script is:inline src="/scripts/lang.js" defer></script>
+  <script is:inline src="/scripts/theme.js" defer></script>
 <PageFooter />
 </body>
 </html>

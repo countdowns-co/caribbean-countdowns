@@ -1,5 +1,6 @@
 ---
 import LiveBanner from "../components/LiveBanner.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import PageFooter from "../components/PageFooter.astro";
 import ecoCriteria from "../data/eco-criteria.json";
 import f2024 from "../data/events-2024.json";
@@ -69,21 +70,23 @@ const notEvaluated = allEvents
   .sort((a: any, b: any) => String(b.startDate).localeCompare(String(a.startDate)));
 ---
 
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
   <title>Sustainable Events — countdowns.co</title>
   <meta name="description" content="How Caribbean events earn their eco score — sustainability criteria, A–F grades and practical tips for greener festivals, carnivals and regattas." />
-  <style>.t-fr,.t-kr,.t-es{display:none}.sep{color: #999999;margin:0 4px}.lnk-teal{color:#0d9488;text-decoration:underline}</style>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="/styles/site.css" />
+  <style>.t-fr,.t-kr,.t-es{display:none}.sep{color: var(--muted);margin:0 4px}.lnk-teal{color:var(--sp-link);text-decoration:underline}</style>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: #0a0f0f;
-      color: #e0e0e0;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
       font-size: 14px;
       line-height: 1.6;
       min-height: 100vh;
@@ -94,32 +97,8 @@ const notEvaluated = allEvents
 
     .page { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
 
-    .header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 40px;
-    }
 
-    .back-link { font-size: 12px; color: #999999; text-decoration: underline; }
-    .back-link:hover { color: #999; }
 
-    .lang-group { display: flex; gap: 4px; }
-    .lang-btn {
-      background: transparent;
-      border: 1px solid #555;
-      border-radius: 3px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      padding: 4px 10px;
-      color: #aaa;
-      font-family: inherit;
-      transition: all 0.15s;
-    }
-    .lang-btn:hover { border-color: #888; color: #eee; }
-    .lang-btn.active { background: #0d2a2a; border-color: #0d9488; color: #5eead4; }
 
     /* Hero */
     .page-hero {
@@ -133,7 +112,7 @@ const notEvaluated = allEvents
     }
     .page-subtitle {
       font-size: 14px;
-      color: #888;
+      color: var(--muted);
       margin-bottom: 24px;
     }
 
@@ -151,7 +130,7 @@ const notEvaluated = allEvents
       align-items: center;
       gap: 6px;
       font-size: 12px;
-      color: #888;
+      color: var(--muted);
     }
     .legend-pill {
       display: inline-block;
@@ -164,13 +143,13 @@ const notEvaluated = allEvents
 
     /* Methodology */
     .methodology {
-      background: #0d1a1a;
-      border: 1px solid #1a3030;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 6px;
       padding: 16px 20px;
       margin-bottom: 40px;
       font-size: 12px;
-      color: #999;
+      color: var(--muted);
     }
     .methodology p { margin-bottom: 8px; }
     .methodology p:last-child { margin-bottom: 0; }
@@ -181,14 +160,14 @@ const notEvaluated = allEvents
       font-weight: 700;
       letter-spacing: 1px;
       text-transform: uppercase;
-      color: #999999;
+      color: var(--muted);
       margin-bottom: 16px;
     }
 
     /* Event card */
     .event-card {
-      background: #0d1a1a;
-      border: 1px solid #1a3030;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 8px;
       padding: 20px 24px;
       margin-bottom: 16px;
@@ -205,15 +184,15 @@ const notEvaluated = allEvents
     .event-name-link {
       font-size: 16px;
       font-weight: 700;
-      color: #fff;
+      color: var(--text);
     }
     .event-name-link:hover { text-decoration: underline; }
 
-    .ext-icon { font-size: 11px; color: #999999; margin-left: 4px; }
+    .ext-icon { font-size: 11px; color: var(--muted); margin-left: 4px; }
 
     .event-loc {
       font-size: 12px;
-      color: #999999;
+      color: var(--muted);
       margin-top: 2px;
     }
 
@@ -236,14 +215,14 @@ const notEvaluated = allEvents
       font-size: 9px;
       font-weight: 600;
       letter-spacing: 0;
-      opacity: 0.8;
+      opacity: 1;
       margin-top: 1px;
     }
-    .grade-A { color: #4ade80; background: #0d2a0d; border-color: #166534; }
-    .grade-B { color: #a3e635; background: #1a2a08; border-color: #365314; }
-    .grade-C { color: #facc15; background: #2a1f00; border-color: #78350f; }
-    .grade-D { color: #fb923c; background: #2a1200; border-color: #7c2d12; }
-    .grade-F { color: #f87171; background: #2a0000; border-color: #7f1d1d; }
+    .grade-A { color: var(--eA-fg); background: var(--eA-bg); border-color: var(--eA-bd); }
+    .grade-B { color: var(--eB-fg); background: var(--eB-bg); border-color: var(--eB-bd); }
+    .grade-C { color: var(--eC-fg); background: var(--eC-bg); border-color: var(--eC-bd); }
+    .grade-D { color: var(--eD-fg); background: var(--eD-bg); border-color: var(--eD-bd); }
+    .grade-F { color: var(--eF-fg); background: var(--eF-bg); border-color: var(--eF-bd); }
 
     /* Category breakdown bars */
     .breakdown { margin-bottom: 14px; }
@@ -259,7 +238,7 @@ const notEvaluated = allEvents
 
     .cat-name {
       font-size: 11px;
-      color: #aaa;
+      color: var(--muted);
       width: 110px;
       flex-shrink: 0;
     }
@@ -267,7 +246,7 @@ const notEvaluated = allEvents
     .bar-track {
       flex: 1;
       height: 6px;
-      background: #1a2a2a;
+      background: var(--panel);
       border-radius: 3px;
       overflow: hidden;
     }
@@ -275,7 +254,7 @@ const notEvaluated = allEvents
     .bar-fill {
       width: 0;
       height: 100%;
-      background: #0d9488;
+      background: var(--accent2);
       border-radius: 3px;
       transition: width 0.3s;
     }
@@ -283,7 +262,7 @@ const notEvaluated = allEvents
 
     .cat-fraction {
       font-size: 11px;
-      color: #999999;
+      color: var(--muted);
       width: 24px;
       text-align: right;
       flex-shrink: 0;
@@ -291,14 +270,14 @@ const notEvaluated = allEvents
 
     /* Tips details/summary */
     .tips-details {
-      border-top: 1px solid #1a3030;
+      border-top: 1px solid var(--line);
       padding-top: 12px;
     }
 
     .tips-details summary {
       cursor: pointer;
       font-size: 12px;
-      color: #0d9488;
+      color: var(--sp-link);
       list-style: none;
       display: flex;
       align-items: center;
@@ -312,7 +291,7 @@ const notEvaluated = allEvents
       transition: transform 0.2s;
     }
     .tips-details[open] summary::before { transform: rotate(90deg); }
-    .tips-details summary:hover { color: #5eead4; }
+    .tips-details summary:hover { color: var(--sp-link); }
 
     .tips-body { padding-top: 16px; }
 
@@ -324,7 +303,7 @@ const notEvaluated = allEvents
       font-weight: 700;
       letter-spacing: 0.5px;
       text-transform: uppercase;
-      color: #999999;
+      color: var(--muted);
       margin-bottom: 10px;
       display: flex;
       align-items: center;
@@ -332,8 +311,8 @@ const notEvaluated = allEvents
     }
 
     .tip-item {
-      background: #0a1515;
-      border-left: 2px solid #1a3030;
+      background: var(--panel);
+      border-left: 2px solid var(--line);
       padding: 10px 14px;
       margin-bottom: 8px;
       border-radius: 0 4px 4px 0;
@@ -343,50 +322,42 @@ const notEvaluated = allEvents
     .tip-criterion {
       font-size: 13px;
       font-weight: 600;
-      color: #ccc;
+      color: var(--pg-text2);
       margin-bottom: 4px;
     }
 
     .tip-text {
       font-size: 12px;
-      color: #888;
+      color: var(--muted);
       line-height: 1.5;
     }
 
     /* Progression since the last evaluated edition */
     .progress { font-size: 12px; margin-top: 4px; font-weight: 600; }
-    .progress-up { color: #4ade80; }
-    .progress-down { color: #f87171; }
-    .progress-same { color: #999999; }
+    .progress-up { color: var(--eA-fg); }
+    .progress-down { color: var(--eF-fg); }
+    .progress-same { color: var(--muted); }
 
     /* Events without an assessment yet: compact card, grade F */
     .event-card.pending { padding: 14px 24px; margin-bottom: 10px; }
     .event-card.pending .card-header { margin-bottom: 8px; }
-    .pending-note { font-size: 12px; color: #999999; }
+    .pending-note { font-size: 12px; color: var(--muted); }
 
     /* Empty state */
     .empty-state {
       text-align: center;
       padding: 60px 20px;
-      color: #999999;
+      color: var(--muted);
       font-size: 13px;
     }
     .empty-state .big { font-size: 36px; margin-bottom: 12px; }
   </style>
 </head>
 <body>
-<LiveBanner />
+<LiveBanner variant="alert" />
+<SiteHeader />
   <main class="page">
 
-    <div class="header-row">
-      <a href="/" class="back-link">Countdowns</a>
-      <div class="lang-group">
-        <button class="lang-btn active" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="fr">FR</button>
-        <button class="lang-btn" data-lang="kr">KR</button>
-        <button class="lang-btn" data-lang="es">ES</button>
-      </div>
-    </div>
 
     <div class="page-hero">
       <h1 class="page-title">
@@ -623,6 +594,7 @@ const notEvaluated = allEvents
   </main>
 
   <script is:inline src="/scripts/lang.js" defer></script>
+  <script is:inline src="/scripts/theme.js" defer></script>
 <PageFooter />
 </body>
 </html>
