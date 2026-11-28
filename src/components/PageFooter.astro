@@ -1,5 +1,5 @@
 ---
-// Pied de page des pages secondaires : Accueil, Mentions légales (sauf sur la page des mentions légales), badge d'hébergement vert, crédit.
+// Pied de page des pages secondaires : Accueil, Legal / Mentions légales (sauf sur la page légale), badge d'hébergement vert, crédit.
 const onLegal = Astro.url.pathname.startsWith("/legal");
 ---
 <footer>
@@ -14,7 +14,7 @@ const onLegal = Astro.url.pathname.startsWith("/legal");
     <>
       &nbsp;·&nbsp;
       <a href="/legal/" class="pf-link">
-        <span class="t-en">Legal notice</span>
+        <span class="t-en">Legal</span>
         <span class="t-fr">Mentions légales</span>
         <span class="t-kr">Avi legal</span>
         <span class="t-es">Aviso legal</span>
