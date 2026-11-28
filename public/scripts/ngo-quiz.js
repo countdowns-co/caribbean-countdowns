@@ -35,53 +35,19 @@ applyLang();
 // ─── Config ──────────────────────────────────────────────────────────────────
 
 var STATS_URL = "/api/ngo-stats";
-var QUIZ_TRIGGER_THRESHOLD = 25; // must match workers/ngo-stats' TRIGGER_THRESHOLD
 
-// Fallback value used while the Worker responds or if it fails
-var passingRounds = 0;
-
-// ─── Quiz → ngo-stats bridge ───────────────────────────────────────────────
-// Every passing round (score/total >= 3/5) increments a shared, community-wide
-// counter in ngo-stats — that's what workers/ngo-fight's checkQuizTrigger reads
-// to decide whether to extend or force-close the current fight season (see
-// /ngo-support/'s ngo-support.js). No per-user local tracking anymore: passing is
-// a plain per-round server-side yes/no, nothing to blend with a personal total.
-
-function checkMissionThreshold(rounds) {
-  if (rounds >= QUIZ_TRIGGER_THRESHOLD) {
-    showMissionAccomplished();
-  }
-}
-
-// ─── Worker API ──────────────────────────────────────────────────────────────
-
-function fetchStats() {
-  fetch(STATS_URL)
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-      passingRounds = typeof data.passingRounds === "number" ? data.passingRounds : passingRounds;
-      checkMissionThreshold(passingRounds);
-    })
-    .catch(function() {
-      // Worker unreachable — keep fallback value already displayed
-    });
-}
+// ─── Résultat du tour → Worker ngo-stats ────────────────────────────────────
+// Le résultat de chaque tour terminé est envoyé au compteur communautaire (aucune donnée personnelle).
+// Le quiz est purement éducatif : plus de prolongation d'un décompte, plus de lecture du compteur ici.
 
 function postRoundResult(score, total) {
   return fetch(STATS_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ score: score, total: total })
-  })
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-      passingRounds = typeof data.passingRounds === "number" ? data.passingRounds : passingRounds;
-      return passingRounds;
-    })
-    .catch(function() {
-      // Worker unreachable — local state still updated
-      return passingRounds;
-    });
+  }).catch(function() {
+    // Worker injoignable : le quiz continue sans compteur
+  });
 }
 
 // ─── Quiz data ───────────────────────────────────────────────────────────────
@@ -167,7 +133,6 @@ function startQuiz() {
 
   document.getElementById("quiz-section").classList.add("visible");
   document.getElementById("quiz-result").classList.remove("visible");
-  document.getElementById("mission-accomplished").classList.remove("visible");
   document.getElementById("btn-start-quiz").disabled = true;
 
   buildDots();
@@ -324,16 +289,16 @@ function showResult() {
 
   var resultTexts = {
     en: score >= 4 ? "Excellent! You really know your Caribbean marine ecosystems." :
-        score >= 3 ? "Good job! Every question answered helps the mission." :
+        score >= 3 ? "Good job! You are learning about Caribbean marine ecosystems." :
                      "Thanks for playing — keep learning to do better next time!",
     fr: score >= 4 ? "Excellent ! Vous connaissez vraiment les écosystèmes marins de la Caraïbe." :
-        score >= 3 ? "Bon travail ! Chaque réponse aide la mission." :
+        score >= 3 ? "Bon travail ! Vous apprenez sur les écosystèmes marins de la Caraïbe." :
                      "Merci de jouer — continuez à apprendre pour faire mieux la prochaine fois !",
     kr: score >= 4 ? "Ekselan ! Ou vrèman konnen ekosistèm maren Karayib la." :
-        score >= 3 ? "Bon travay ! Chak repons édé misyon an." :
+        score >= 3 ? "Bon travay ! Ou ka aprann sou ekosistèm maren Karayib la." :
                      "Mèsi pou jwe — kontinye aprann pou fè miyò pwochen fwa !",
     es: score >= 4 ? "¡Excelente! Realmente conoces los ecosistemas marinos del Caribe." :
-        score >= 3 ? "¡Buen trabajo! Cada respuesta ayuda a la misión." :
+        score >= 3 ? "¡Buen trabajo! Estás aprendiendo sobre los ecosistemas marinos del Caribe." :
                      "¡Gracias por jugar — sigue aprendiendo para hacerlo mejor la próxima vez!"
   };
   document.getElementById("result-label").textContent = resultTexts[lang] || resultTexts.en;
@@ -348,10 +313,10 @@ function showResult() {
           es: "Ronda " + sessionsNow + " de " + MAX_SESSIONS + " — " + sessionsLeft + " ronda" + (sessionsLeft > 1 ? "s" : "") + " restante" + (sessionsLeft > 1 ? "s" : "") + "."
         }
       : {
-          en: "You've completed all " + MAX_SESSIONS + " rounds — thank you for supporting L'Asso-Mer! 🌊",
-          fr: "Vous avez terminé les " + MAX_SESSIONS + " manches — merci de soutenir L'Asso-Mer ! 🌊",
-          kr: "Ou fini tout " + MAX_SESSIONS + " manche yo — mèsi pou sipòte L'Asso-Mer ! 🌊",
-          es: "Has completado las " + MAX_SESSIONS + " rondas — ¡gracias por apoyar a L'Asso-Mer! 🌊"
+          en: "You've completed all " + MAX_SESSIONS + " rounds — thank you for learning with us! 🌊",
+          fr: "Vous avez terminé les " + MAX_SESSIONS + " manches — merci d'avoir appris avec nous ! 🌊",
+          kr: "Ou fini tout " + MAX_SESSIONS + " manche yo — mèsi pou aprann ansanm ak nou ! 🌊",
+          es: "Has completado las " + MAX_SESSIONS + " rondas — ¡gracias por aprender con nosotros! 🌊"
         };
     roundLabel.textContent = roundTexts[lang] || roundTexts.en;
   }
@@ -361,40 +326,25 @@ function showResult() {
 
   updateQuizButton();
 
-  postRoundResult(score, total).then(function(newPassingRounds) {
-    var contributionTexts = passed
-      ? {
-          en: "This round counts! " + newPassingRounds + "/" + QUIZ_TRIGGER_THRESHOLD + " rounds toward the next countdown extension.",
-          fr: "Cette manche compte ! " + newPassingRounds + "/" + QUIZ_TRIGGER_THRESHOLD + " manches avant la prochaine extension du décompte.",
-          kr: "Manche sa a konte ! " + newPassingRounds + "/" + QUIZ_TRIGGER_THRESHOLD + " manche anvan pwochen ekstansyon dekont la.",
-          es: "¡Esta ronda cuenta! " + newPassingRounds + "/" + QUIZ_TRIGGER_THRESHOLD + " rondas para la próxima extensión de la cuenta regresiva."
-        }
-      : {
-          en: "Score 3/5 or higher to help extend the countdown.",
-          fr: "Obtenez 3/5 ou plus pour aider à prolonger le décompte.",
-          kr: "Fè 3/5 oswa plis pou ede pwolonje dekont la.",
-          es: "Obtén 3/5 o más para ayudar a extender la cuenta regresiva."
-        };
-    document.getElementById("result-contribution").textContent = contributionTexts[lang] || contributionTexts.en;
-    checkMissionThreshold(newPassingRounds);
-  });
+  postRoundResult(score, total);
+  var contributionTexts = passed
+    ? {
+        en: "Round passed — well done!",
+        fr: "Manche réussie — bravo !",
+        kr: "Manche reyisi — bravo !",
+        es: "¡Ronda aprobada — bravo!"
+      }
+    : {
+        en: "Score 3/5 or higher to pass a round — try again!",
+        fr: "Obtenez 3/5 ou plus pour réussir une manche — réessayez !",
+        kr: "Fè 3/5 oswa plis pou reyisi yon manche — eseye ankò !",
+        es: "Obtén 3/5 o más para aprobar una ronda — ¡inténtalo de nuevo!"
+      };
+  document.getElementById("result-contribution").textContent = contributionTexts[lang] || contributionTexts.en;
 
   applyLang();
 
   document.getElementById("quiz-result").scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-function showMissionAccomplished() {
-  document.getElementById("quiz-result").classList.remove("visible");
-  document.getElementById("quiz-section").classList.remove("visible");
-  document.getElementById("mission-accomplished").classList.add("visible");
-  document.getElementById("btn-start-quiz").disabled = true;
-  document.getElementById("btn-start-quiz").innerHTML =
-    '<span class="t-en">🎉 Mission complete!</span>' +
-    '<span class="t-fr">🎉 Mission accomplie !</span>' +
-    '<span class="t-kr">🎉 Misyon akonpli !</span>' +
-    '<span class="t-es">🎉 ¡Misión cumplida!</span>';
-  applyLang();
 }
 
 // ─── Event listeners ──────────────────────────────────────────────────────────
@@ -414,11 +364,6 @@ document.getElementById("btn-replay").addEventListener("click", function() {
 });
 
 // ─── Init ─────────────────────────────────────────────────────────────────────
-
-setTimeout(function() {
-  checkMissionThreshold(passingRounds);
-  fetchStats();
-}, 400);
 
 updateQuizButton();
 

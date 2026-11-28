@@ -2,6 +2,8 @@
 import LiveBanner from "../components/LiveBanner.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import PageFooter from "../components/PageFooter.astro";
+import ngos from "../data/ngos.json";
+const { ngo } = ngos;
 import quizQuestions from "../data/quiz-questions.json";
 ---
 
@@ -10,8 +12,8 @@ import quizQuestions from "../data/quiz-questions.json";
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <title>Marine Ecology Quiz — L'Asso-Mer — countdowns.co</title>
-  <meta name="description" content="Test your knowledge of Caribbean marine ecosystems with L'Asso-Mer's quiz — no financial contribution needed." />
+  <title>Marine Ecology Quiz — {ngo.name} — countdowns.co</title>
+  <meta name="description" content={`Test your knowledge of Caribbean marine ecosystems with the ${ngo.name} quiz — 5 questions per round, no donation needed.`} />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin />
   <link rel="stylesheet" href="/styles/site.css" />
   <style>.t-fr,.t-kr,.t-es{display:none}</style>
@@ -209,22 +211,6 @@ import quizQuestions from "../data/quiz-questions.json";
     }
     .btn-replay:hover { border-color: var(--pg-line2); color: var(--text); }
 
-    #mission-accomplished { display: none; }
-    #mission-accomplished.visible { display: block; }
-
-    .mission-box {
-      background: var(--eA-bg);
-      border: 1px solid var(--eA-bd);
-      border-radius: 8px;
-      padding: 32px;
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .mission-icon { font-size: 40px; margin-bottom: 12px; }
-    .mission-title { font-size: 20px; font-weight: 700; color: var(--eA-fg); margin-bottom: 8px; }
-    .mission-text { font-size: 13px; color: var(--sp-link); }
-    .mission-text a { color: var(--sp-link); text-decoration: underline; }
   </style>
   <style is:global>
     /* Quiz elements created dynamically by ngo-quiz.js — must be global to receive styles */
@@ -288,10 +274,10 @@ import quizQuestions from "../data/quiz-questions.json";
 
   <div class="back-row">
     <a class="back-link" href="/ngo/">
-      <span class="t-en">← Back to L'Asso-Mer</span>
-      <span class="t-fr">← Retour à L'Asso-Mer</span>
-      <span class="t-kr">← Retounen nan L'Asso-Mer</span>
-      <span class="t-es">← Volver a L'Asso-Mer</span>
+      <span class="t-en">← Back</span>
+      <span class="t-fr">← Retour</span>
+      <span class="t-kr">← Retounen</span>
+      <span class="t-es">← Volver</span>
     </a>
   </div>
 
@@ -304,10 +290,10 @@ import quizQuestions from "../data/quiz-questions.json";
     <span class="t-es">🧠 Quiz de ecología marina</span>
   </h1>
   <div class="quiz-page-sub">
-    <span class="t-en">No financial contribution needed. Every time the community plays 25 passing rounds before the fight ends, the countdown is extended 7 days (up to twice) — more time for both sides.</span>
-    <span class="t-fr">Aucune contribution financière requise. Chaque fois que la communauté joue 25 manches réussies avant la fin du fight, le décompte est prolongé de 7 jours (2 fois maximum) — plus de temps pour les deux camps.</span>
-    <span class="t-kr">Pa gen kontribisyon finansye ki nesesè. Chak fwa kominote a jwe 25 manche reyisi avan konba a fini, dekont la pwolonje 7 jou (2 fwa maksimòm).</span>
-    <span class="t-es">No se necesita contribución financiera. Cada vez que la comunidad juega 25 rondas aprobadas antes de que termine la pelea, la cuenta regresiva se extiende 7 días (hasta dos veces).</span>
+    <span class="t-en">Test what you know about Caribbean marine ecosystems: 5 questions per round, up to 3 rounds.</span>
+    <span class="t-fr">Testez vos connaissances sur les écosystèmes marins de la Caraïbe : 5 questions par manche, jusqu'à 3 manches.</span>
+    <span class="t-kr">Teste sa ou konnen sou ekosistèm maren Karayib la : 5 kèstyon pa manche, jiska 3 manche.</span>
+    <span class="t-es">Pon a prueba lo que sabes sobre los ecosistemas marinos del Caribe: 5 preguntas por ronda, hasta 3 rondas.</span>
   </div>
 
   <div class="quiz-cta">
@@ -358,34 +344,12 @@ import quizQuestions from "../data/quiz-questions.json";
           <span class="t-kr">Jwe ankò</span>
           <span class="t-es">Jugar de nuevo</span>
         </button>
-        <a class="btn-donate" href="https://www.lassomer.fr/" target="_blank" rel="noopener noreferrer">
-          <span class="t-en">Donate to go further →</span>
-          <span class="t-fr">Faire un don pour aller plus loin →</span>
-          <span class="t-kr">Fè on don pou avanse plis →</span>
-          <span class="t-es">Donar para ir más lejos →</span>
+        <a class="btn-donate" href="/support/">
+          <span class="t-en">Support the cause →</span>
+          <span class="t-fr">Soutenir la cause →</span>
+          <span class="t-kr">Sipòte koz la →</span>
+          <span class="t-es">Apoyar la causa →</span>
         </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Mission accomplished — copy updated from ngo.astro's original: that version said
-       "check the countdown above, it may have just changed", which made sense when the
-       Fight countdown lived on the same page. Now it links to /ngo-support/ instead,
-       since the Fight moved to its own page. -->
-  <div id="mission-accomplished">
-    <div class="mission-box">
-      <div class="mission-icon">🎉</div>
-      <div class="mission-title">
-        <span class="t-en">Mission accomplished!</span>
-        <span class="t-fr">Mission accomplie !</span>
-        <span class="t-kr">Misyon akonpli !</span>
-        <span class="t-es">¡Misión cumplida!</span>
-      </div>
-      <div class="mission-text">
-        <span class="t-en">25 rounds have been played this cycle! This pushes the fight forward — see the current standings on the <a href="/ngo-support/">Support page</a>.</span>
-        <span class="t-fr">25 manches ont été jouées ce cycle ! Cela fait avancer le fight — consultez l'état actuel sur la <a href="/ngo-support/">page Soutenir</a>.</span>
-        <span class="t-kr">25 manche jwe pandan sik sa a ! Sa a ede konba a avanse — gade eta aktyèl la sou <a href="/ngo-support/">paj Sipòte a</a>.</span>
-        <span class="t-es">¡Se jugaron 25 rondas en este ciclo! Esto impulsa la pelea — consulta el estado actual en la <a href="/ngo-support/">página Apoyar</a>.</span>
       </div>
     </div>
   </div>

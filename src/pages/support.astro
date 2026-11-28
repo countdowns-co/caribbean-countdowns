@@ -4,7 +4,7 @@ import SiteHeader from "../components/SiteHeader.astro";
 import PageFooter from "../components/PageFooter.astro";
 import ngos from "../data/ngos.json";
 const { ngo } = ngos;
-const donateUrl = "https://www.lassomer.fr/je-donne";
+const donateUrl = (ngo as { donateUrl?: string }).donateUrl ?? "https://www.lassomer.fr/je-donne";   // autre ONG : ajouter donateUrl dans ngos.json
 ---
 <!DOCTYPE html>
 <html lang="en" data-theme="auto">
@@ -12,7 +12,7 @@ const donateUrl = "https://www.lassomer.fr/je-donne";
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Support the cause — countdowns.co</title>
-  <meta name="description" content="Support the cause protecting the Caribbean's marine heritage: as an engaged company or professional, or as an engaged citizen. 100% of your donation goes directly to L'Asso-Mer." />
+  <meta name="description" content={`Support the cause protecting the Caribbean's marine heritage: as an engaged company or professional, or as an engaged citizen. 100% of your donation goes directly to ${ngo.name}.`} />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin />
   <link rel="stylesheet" href="/styles/site.css" />
   <style>.t-fr,.t-kr,.t-es{display:none}</style>
@@ -77,10 +77,10 @@ const donateUrl = "https://www.lassomer.fr/je-donne";
         <span class="t-es">Apoyar la causa</span>
   </h1>
   <p class="lead">
-        <span class="t-en">100% of your donation goes directly to L'Asso-Mer, the marine conservation nonprofit based in Martinique. Nothing goes to this site.</span>
-        <span class="t-fr">100 % de votre don va directement à L'Asso-Mer, l'association de protection marine basée en Martinique. Rien ne va à ce site.</span>
-        <span class="t-kr">100 % don ou a ale dirèkteman bay L'Asso-Mer, asosyasyon konsèvasyon maren ki sitye Matinik. Okenn lajan pa ale nan sit sa a.</span>
-        <span class="t-es">El 100% de tu donación va directamente a L'Asso-Mer, la ONG de conservación marina con sede en Martinica. Nada va a este sitio.</span>
+        <span class="t-en">100% of your donation goes directly to {ngo.name}, the marine conservation nonprofit based in Martinique. Nothing goes to this site.</span>
+        <span class="t-fr">100 % de votre don va directement à {ngo.name}, l'association de protection marine basée en Martinique. Rien ne va à ce site.</span>
+        <span class="t-kr">100 % don ou a ale dirèkteman bay {ngo.name}, asosyasyon konsèvasyon maren ki sitye Matinik. Okenn lajan pa ale nan sit sa a.</span>
+        <span class="t-es">El 100% de tu donación va directamente a {ngo.name}, la ONG de conservación marina con sede en Martinica. Nada va a este sitio.</span>
   </p>
 
     <h2>
@@ -137,10 +137,10 @@ const donateUrl = "https://www.lassomer.fr/je-donne";
     </h2>
     <ol class="steps">
       <li>
-        <span class="t-en">Estimate your contribution below, then donate directly to L'Asso-Mer. Keep your proof of donation.</span>
-        <span class="t-fr">Estimez votre contribution ci-dessous, puis faites votre don directement à L'Asso-Mer. Gardez votre justificatif.</span>
-        <span class="t-kr">Estime patisipasyon ou anba a, epi fè don ou dirèkteman bay L'Asso-Mer. Gade prèv don ou.</span>
-        <span class="t-es">Estima tu aportación más abajo y dona directamente a L'Asso-Mer. Guarda tu comprobante de donación.</span>
+        <span class="t-en">Estimate your contribution below, then donate directly to {ngo.name}. Keep your proof of donation.</span>
+        <span class="t-fr">Estimez votre contribution ci-dessous, puis faites votre don directement à {ngo.name}. Gardez votre justificatif.</span>
+        <span class="t-kr">Estime patisipasyon ou anba a, epi fè don ou dirèkteman bay {ngo.name}. Gade prèv don ou.</span>
+        <span class="t-es">Estima tu aportación más abajo y dona directamente a {ngo.name}. Guarda tu comprobante de donación.</span>
       </li>
       <li>
         <span class="t-en">Send the NGO your website address and your logo ({ngo.contact.email}).</span>
@@ -222,10 +222,10 @@ const donateUrl = "https://www.lassomer.fr/je-donne";
         <span class="t-es">Costo neto para tu empresa</span>
         </span><strong id="p-net">€2,000</strong></div>
         <div><span class="k">
-        <span class="t-en">L'Asso-Mer receives</span>
-        <span class="t-fr">L'Asso-Mer reçoit</span>
-        <span class="t-kr">L'Asso-Mer resevwa</span>
-        <span class="t-es">L'Asso-Mer recibe</span>
+        <span class="t-en">{ngo.name} receives</span>
+        <span class="t-fr">{ngo.name} reçoit</span>
+        <span class="t-kr">{ngo.name} resevwa</span>
+        <span class="t-es">{ngo.name} recibe</span>
         </span><strong id="p-ngo">€5,000</strong></div>
       </div>
       <p class="note">
@@ -431,10 +431,10 @@ const donateUrl = "https://www.lassomer.fr/je-donne";
         <span class="t-es">Por qué importa tu donación</span>
     </h2>
     <p>
-        <span class="t-en">L'Asso-Mer protects coral reefs, sea turtles and Caribbean marine heritage through science, restoration and education. A donation of any size helps, and you can often recover part of it on your income tax.</span>
-        <span class="t-fr">L'Asso-Mer protège les récifs coralliens, les tortues marines et le patrimoine marin caribéen par la science, la restauration et l'éducation. Un don, quelle que soit sa taille, aide, et vous pouvez souvent en récupérer une partie sur votre impôt sur le revenu.</span>
-        <span class="t-kr">L'Asso-Mer ka pwoteje koray, tòti maren epi patrimwàn maren Karayib la atravè siyans, restòrasyon epi edikasyon. Yon don, kèlkeswa gwosè li, ede, epi souvan ou ka rekipere yon pati ladan sou taks sou revni ou.</span>
-        <span class="t-es">L'Asso-Mer protege los arrecifes de coral, las tortugas marinas y el patrimonio marino caribeño mediante la ciencia, la restauración y la educación. Una donación de cualquier tamaño ayuda, y a menudo puedes recuperar una parte en tu impuesto sobre la renta.</span>
+        <span class="t-en">{ngo.name} protects coral reefs, sea turtles and Caribbean marine heritage through science, restoration and education. A donation of any size helps, and you can often recover part of it on your income tax.</span>
+        <span class="t-fr">{ngo.name} protège les récifs coralliens, les tortues marines et le patrimoine marin caribéen par la science, la restauration et l'éducation. Un don, quelle que soit sa taille, aide, et vous pouvez souvent en récupérer une partie sur votre impôt sur le revenu.</span>
+        <span class="t-kr">{ngo.name} ka pwoteje koray, tòti maren epi patrimwàn maren Karayib la atravè siyans, restòrasyon epi edikasyon. Yon don, kèlkeswa gwosè li, ede, epi souvan ou ka rekipere yon pati ladan sou taks sou revni ou.</span>
+        <span class="t-es">{ngo.name} protege los arrecifes de coral, las tortugas marinas y el patrimonio marino caribeño mediante la ciencia, la restauración y la educación. Una donación de cualquier tamaño ayuda, y a menudo puedes recuperar una parte en tu impuesto sobre la renta.</span>
     </p>
     <h2>
         <span class="t-en">How it works</span>
@@ -444,10 +444,10 @@ const donateUrl = "https://www.lassomer.fr/je-donne";
     </h2>
     <ol class="steps">
       <li>
-        <span class="t-en">Estimate your donation below, then give directly to L'Asso-Mer.</span>
-        <span class="t-fr">Estimez votre don ci-dessous, puis donnez directement à L'Asso-Mer.</span>
-        <span class="t-kr">Estime don ou anba a, epi bay dirèkteman L'Asso-Mer.</span>
-        <span class="t-es">Estima tu donación más abajo y dona directamente a L'Asso-Mer.</span>
+        <span class="t-en">Estimate your donation below, then give directly to {ngo.name}.</span>
+        <span class="t-fr">Estimez votre don ci-dessous, puis donnez directement à {ngo.name}.</span>
+        <span class="t-kr">Estime don ou anba a, epi bay dirèkteman {ngo.name}.</span>
+        <span class="t-es">Estima tu donación más abajo y dona directamente a {ngo.name}.</span>
       </li>
       <li>
         <span class="t-en">Keep the tax receipt the NGO sends you.</span>
@@ -512,10 +512,10 @@ const donateUrl = "https://www.lassomer.fr/je-donne";
         <span class="t-es">Costo neto para ti</span>
         </span><strong id="c-net">€34</strong></div>
         <div><span class="k">
-        <span class="t-en">L'Asso-Mer receives</span>
-        <span class="t-fr">L'Asso-Mer reçoit</span>
-        <span class="t-kr">L'Asso-Mer resevwa</span>
-        <span class="t-es">L'Asso-Mer recibe</span>
+        <span class="t-en">{ngo.name} receives</span>
+        <span class="t-fr">{ngo.name} reçoit</span>
+        <span class="t-kr">{ngo.name} resevwa</span>
+        <span class="t-es">{ngo.name} recibe</span>
         </span><strong id="c-ngo">€100</strong></div>
       </div>
       <div class="warn is-hidden" id="c-warn">
@@ -525,10 +525,10 @@ const donateUrl = "https://www.lassomer.fr/je-donne";
         <span class="t-es">Por encima del 20% de tu renta imponible (<b data-cap="1"></b>), el exceso (<b data-ex="1"></b>) no da derecho a reducción este año; se traslada 5 años.</span>
       </div>
       <p class="note">
-        <span class="t-en">Estimate only, not tax advice. 66% applies to donations to general-interest organisations in France, within 20% of your taxable income (the excess carries forward 5 years). The 75% rate is for aid to people in need, not for this cause. L'Asso-Mer issues a tax receipt for your donation. Source: economie.gouv.fr. Confirm with your tax office.</span>
-        <span class="t-fr">Estimation uniquement, pas un conseil fiscal. Le taux de 66 % s'applique aux dons aux organismes d'intérêt général en France, dans la limite de 20 % de votre revenu imposable (l'excédent est reportable 5 ans). Le taux de 75 % concerne l'aide aux personnes en difficulté, pas cette cause. L'Asso-Mer délivre un reçu fiscal pour votre don. Source : economie.gouv.fr. À confirmer auprès de votre centre des impôts.</span>
-        <span class="t-kr">Se sèlman yon estimasyon, pa yon konsèy fiskal. To 66 % aplike pou don bay òganis enterè jeneral an Frans, nan limit 20 % revni taksab ou (èksede a repòte 5 an). To 75 % a se pou èd bay moun ki nan difikilte, pa pou koz sa a. L'Asso-Mer bay yon resi fiskal pou don ou. Sous : economie.gouv.fr. Konfime ak sant enpo ou.</span>
-        <span class="t-es">Solo una estimación, no es asesoría fiscal. El 66% se aplica a donaciones a organismos de interés general en Francia, dentro del 20% de tu renta imponible (el exceso se traslada 5 años). El 75% es para la ayuda a personas necesitadas, no para esta causa. L'Asso-Mer emite un recibo fiscal por tu donación. Fuente: economie.gouv.fr. Confírmalo con tu oficina de impuestos.</span>
+        <span class="t-en">Estimate only, not tax advice. 66% applies to donations to general-interest organisations in France, within 20% of your taxable income (the excess carries forward 5 years). The 75% rate is for aid to people in need, not for this cause. {ngo.name} issues a tax receipt for your donation. Source: economie.gouv.fr. Confirm with your tax office.</span>
+        <span class="t-fr">Estimation uniquement, pas un conseil fiscal. Le taux de 66 % s'applique aux dons aux organismes d'intérêt général en France, dans la limite de 20 % de votre revenu imposable (l'excédent est reportable 5 ans). Le taux de 75 % concerne l'aide aux personnes en difficulté, pas cette cause. {ngo.name} délivre un reçu fiscal pour votre don. Source : economie.gouv.fr. À confirmer auprès de votre centre des impôts.</span>
+        <span class="t-kr">Se sèlman yon estimasyon, pa yon konsèy fiskal. To 66 % aplike pou don bay òganis enterè jeneral an Frans, nan limit 20 % revni taksab ou (èksede a repòte 5 an). To 75 % a se pou èd bay moun ki nan difikilte, pa pou koz sa a. {ngo.name} bay yon resi fiskal pou don ou. Sous : economie.gouv.fr. Konfime ak sant enpo ou.</span>
+        <span class="t-es">Solo una estimación, no es asesoría fiscal. El 66% se aplica a donaciones a organismos de interés general en Francia, dentro del 20% de tu renta imponible (el exceso se traslada 5 años). El 75% es para la ayuda a personas necesitadas, no para esta causa. {ngo.name} emite un recibo fiscal por tu donación. Fuente: economie.gouv.fr. Confírmalo con tu oficina de impuestos.</span>
       </p>
     </div>
   </section>
@@ -541,10 +541,10 @@ const donateUrl = "https://www.lassomer.fr/je-donne";
         <span class="t-es">¿Listo? La donación va directamente a la ONG.</span>
     </p>
     <a class="btn-donate" href={donateUrl} target="_blank" rel="noopener noreferrer">
-        <span class="t-en">Donate to L'Asso-Mer ↗</span>
-        <span class="t-fr">Faire un don à L'Asso-Mer ↗</span>
-        <span class="t-kr">Fè yon don bay L'Asso-Mer ↗</span>
-        <span class="t-es">Donar a L'Asso-Mer ↗</span>
+        <span class="t-en">Donate to {ngo.name} ↗</span>
+        <span class="t-fr">Faire un don à {ngo.name} ↗</span>
+        <span class="t-kr">Fè yon don bay {ngo.name} ↗</span>
+        <span class="t-es">Donar a {ngo.name} ↗</span>
     </a>
   </section>
 </main>
