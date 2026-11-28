@@ -137,7 +137,7 @@ import PageFooter from "../components/PageFooter.astro";
       <div class="section">
         <h2>Éditeur</h2>
         <p>
-          Responsable de la publication : R. DELEPINE<br />
+          Responsable de la publication : M. DELEPINE<br />
           Site web : <a href="https://caribbean-countdowns.co" target="_blank" rel="noopener noreferrer">caribbean-countdowns.co</a>
         </p>
       </div>
@@ -162,8 +162,8 @@ import PageFooter from "../components/PageFooter.astro";
         <p><strong>Préférence de langue</strong> — enregistrée localement via <strong>localStorage</strong> (FR, EN, KR, ES). Reste sur votre appareil, jamais transmise à un serveur.</p>
         <p><strong>Compteur de visites</strong> — compteur agrégé première partie, servi par notre propre Cloudflare Worker (<strong>/api/hit</strong>). Aucune adresse IP n'est stockée ni transmise à un tiers : les visites uniques du jour sont estimées via une empreinte anonyme non réversible (hachage salé renouvelé chaque jour, jamais conservé en clair, expirée sous 24 h). Aucun cookie déposé.</p>
         <p><strong>Statistiques NGO</strong> — le compteur de manches réussies du quiz communautaire enregistre un incrément anonyme sur Cloudflare KV (nombre uniquement). Aucun identifiant personnel ni adresse IP n'est associé à cette action.</p>
-        <p><strong>Formulaire de suggestion d'événement</strong> — les données saisies (contenu de l'événement uniquement) sont envoyées à notre Worker Cloudflare et stockées de façon privée le temps de leur examen. Aucune adresse IP, aucun email, aucune donnée personnelle n'est collectée ni stockée.</p>
-        <p>Conformément au RGPD, ce site ne traite aucune donnée personnelle directement et le compteur de visites ne conserve aucun identifiant.</p>
+        <p><strong>Formulaire de suggestion d'événement</strong> — les données saisies (contenu de l'événement) sont envoyées à notre Worker Cloudflare et stockées de façon privée. Aucune adresse IP, aucun email, aucun nom n'est demandé ni enregistré. Un champ de notes en texte libre existe : merci de ne pas y saisir de coordonnées personnelles. Les suggestions traitées (publiées ou refusées) sont supprimées sous 30 jours ; celles qui n'ont pas été traitées, sous 180 jours. La suppression est faite à la main lors d'un examen régulier. Pour faire retirer une suggestion, écrivez à <a href="mailto:legal@countdowns.co">legal@countdowns.co</a> en indiquant le nom ou le site de l'événement.</p>
+        <p>Conformément au RGPD, ce site ne demande aucune donnée personnelle (le champ de notes libre est déconseillé pour cet usage) et le compteur de visites ne conserve aucun identifiant.</p>
       </div>
 
       <hr class="divider" />
@@ -229,8 +229,8 @@ import PageFooter from "../components/PageFooter.astro";
         <p><strong>Language preference</strong> — stored locally via <strong>localStorage</strong> (FR, EN, KR, ES). Stays on your device, never sent to a server.</p>
         <p><strong>Visit counter</strong> — first-party aggregate counter served by our own Cloudflare Worker (<strong>/api/hit</strong>). No IP address is stored or shared with any third party: daily unique visits are estimated from a non-reversible anonymous fingerprint (salted hash rotated daily, never stored raw, expired within 24 h). No cookies are set.</p>
         <p><strong>NGO stats</strong> — the community quiz's passing-round counter records an anonymous increment on Cloudflare KV (a number only). No personal identifier or IP address is associated with this action.</p>
-        <p><strong>Suggest-event form</strong> — the data entered (event content only) is sent to our Cloudflare Worker and stored privately while we review it. No IP address, no email, no personal data is collected or stored.</p>
-        <p>This site does not directly process personal data under GDPR; the visit counter keeps no identifiers.</p>
+        <p><strong>Suggest-event form</strong> — the data entered (event content) is sent to our Cloudflare Worker and stored privately. No IP address, no email and no name is requested or recorded. A free-text notes field exists: please do not enter personal contact details. Handled suggestions (published or declined) are deleted within 30 days; unhandled ones within 180 days. Deletion is done by hand during a regular review. To have a suggestion removed, write to <a href="mailto:legal@countdowns.co">legal@countdowns.co</a> with the event name or its website.</p>
+        <p>Under GDPR, this site does not ask for personal data (the free-text notes field is discouraged for that purpose); the visit counter keeps no identifiers.</p>
       </div>
 
       <hr class="divider" />
@@ -296,8 +296,8 @@ import PageFooter from "../components/PageFooter.astro";
         <p><strong>Preferans lang</strong> — anrejistreye lokalman pa <strong>localStorage</strong> (FR, EN, KR, ES). Rèsté sou aparèy ou, pa janmen transmèt bay on sèvè.</p>
         <p><strong>Konptè vizit</strong> — konptè agreje premye pati, sèvi pa pwòp Cloudflare Worker nou (<strong>/api/hit</strong>). Okenn adrès IP pa estoke ni pataje ak yon tyès : vizit inik chak jou estime ak yon anprent anonim ki pa ka envèse (hash sale ki chanje chak jou, ki pa janm konsève an klè, ki ekspire nan 24 è). Okenn kuki depoze.</p>
         <p><strong>Estatistik NGO</strong> — konteur manche reyisi kwiz kominotè a anrejistreye yon inkreman anonim sou Cloudflare KV (nonb sèlman). Okenn idantifyan pèsonèl ni adrès IP pa asosyé epi aksyon sa a.</p>
-        <p><strong>Fòmilè sijesyon evènman</strong> — done ou antre yo (kontni evènman an sèlman) voye nan Worker Cloudflare nou an epi yo estoke an prive pandan nou ap egzamine yo. Pa gen adrès IP, pa gen imèl, pa gen done pèsonèl ki kolekte ni estoke.</p>
-        <p>Sit la pa trete okenn done pèsonèl dirèkteman ; konptè vizit la pa konsève okenn idantifyan.</p>
+        <p><strong>Fòmilè sijesyon evènman</strong> — done ou antre yo (kontni evènman an) voye nan Worker Cloudflare nou an epi yo estoke an prive. Nou pa mande ni anrejistre okenn adrès IP, imèl oswa non. Gen yon chan nòt ak tèks lib : tanpri pa mete enfòmasyon kontak pèsonèl ladan l. Sijesyon nou fin trete yo (pibliye oswa refize) efase nan 30 jou ; sa nou pa t trete yo, nan 180 jou. Se nou menm ki efase yo alamen pandan yon revizyon regilye. Pou nou retire yon sijesyon, ekri nan <a href="mailto:legal@countdowns.co">legal@countdowns.co</a> epi make non evènman an oswa sit li.</p>
+        <p>Dapre RGPD, sit sa a pa mande okenn done pèsonèl (nou pa konseye itilize chan nòt lib la pou sa) ; konptè vizit la pa konsève okenn idantifyan.</p>
       </div>
 
       <hr class="divider" />
@@ -362,8 +362,8 @@ import PageFooter from "../components/PageFooter.astro";
         <p><strong>Preferencia de idioma</strong> — almacenada localmente mediante <strong>localStorage</strong> (FR, EN, KR, ES). Permanece en su dispositivo, nunca se transmite a un servidor.</p>
         <p><strong>Contador de visitas</strong> — contador agregado de primera parte, servido por nuestro propio Cloudflare Worker (<strong>/api/hit</strong>). No se almacena ni se comparte ninguna dirección IP con terceros: las visitas únicas diarias se estiman mediante una huella anónima no reversible (hash con sal rotada a diario, nunca guardado en claro, expirado en 24 h). No se instalan cookies.</p>
         <p><strong>Estadísticas NGO</strong> — el contador de rondas aprobadas del quiz comunitario registra un incremento anónimo en Cloudflare KV (solo un número). Ningún identificador personal ni dirección IP se asocia a esta acción.</p>
-        <p><strong>Formulario de sugerencia de evento</strong> — los datos introducidos (solo el contenido del evento) se envían a nuestro Worker de Cloudflare y se almacenan de forma privada mientras los revisamos. No se recopila ni almacena ninguna dirección IP, correo o dato personal.</p>
-        <p>Este sitio no trata datos personales directamente bajo el RGPD; el contador de visitas no conserva ningún identificador.</p>
+        <p><strong>Formulario de sugerencia de evento</strong> — los datos introducidos (contenido del evento) se envían a nuestro Worker de Cloudflare y se almacenan de forma privada. No se solicita ni se registra ninguna dirección IP, correo ni nombre. Existe un campo de notas de texto libre: por favor, no introduzca datos de contacto personales. Las sugerencias tramitadas (publicadas o rechazadas) se eliminan en un plazo de 30 días; las no tramitadas, en 180 días. La eliminación se hace manualmente durante una revisión periódica. Para solicitar que se retire una sugerencia, escriba a <a href="mailto:legal@countdowns.co">legal@countdowns.co</a> indicando el nombre del evento o su sitio web.</p>
+        <p>Conforme al RGPD, este sitio no solicita datos personales (se desaconseja usar para ello el campo de notas libre); el contador de visitas no conserva ningún identificador.</p>
       </div>
 
       <hr class="divider" />
