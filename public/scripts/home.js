@@ -72,7 +72,6 @@
       state: "",
     };
   });
-  var tiles = Array.prototype.slice.call(document.querySelectorAll(".tmini[data-start]"));
   var nextCd = document.getElementById("next-cd");
   var nextStart = nextCd ? Number(nextCd.getAttribute("data-start")) : 0;
 
@@ -108,9 +107,6 @@
         if (r.labelDone) r.labelDone.classList.toggle("is-hidden", state !== "ended");
       }
       if (r.value) r.value.textContent = state === "ended" ? "—" : fmt((state === "upcoming" ? r.start : r.end) - now);
-    });
-    tiles.forEach(function (t) {
-      t.textContent = fmt(Number(t.getAttribute("data-start")) - now);
     });
     if (nextCd) nextCd.textContent = fmt(nextStart - now);
     if (changed) {
