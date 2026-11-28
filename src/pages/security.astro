@@ -1,21 +1,24 @@
 ---
 import LiveBanner from "../components/LiveBanner.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import PageFooter from "../components/PageFooter.astro";
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Security — caribbean.countdowns.co</title>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="/styles/site.css" />
   <style>.t-fr,.t-kr,.t-es{display:none}.lang-row{display:flex;align-items:center;gap:16px}</style>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: #0a0f0f;
-      color: #e0e0e0;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
       font-size: 14px;
       line-height: 1.6;
       min-height: 100vh;
@@ -26,52 +29,13 @@ import PageFooter from "../components/PageFooter.astro";
     a { color: inherit; text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    .header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
-    }
 
-    .site-title {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-      color: #fff;
-    }
 
-    .back-link {
-      font-size: 12px;
-      color: #999999;
-      text-decoration: none;
-      letter-spacing: 0.3px;
-    }
-    .back-link:hover { color: #888; }
 
-    .lang-group {
-      display: flex;
-      gap: 4px;
-      flex-shrink: 0;
-    }
 
-    .lang-btn {
-      background: transparent;
-      border: 1px solid #555;
-      border-radius: 3px;
-      cursor: pointer;
-      font-size: 18px;
-      letter-spacing: 0;
-      padding: 2px 6px;
-      color: #aaa;
-      font-family: inherit;
-      transition: all 0.15s;
-      opacity: 0.75;
-    }
-    .lang-btn:hover { border-color: #888; opacity: 0.8; }
-    .lang-btn.active { background: #1a1a1a; border-color: #555; opacity: 1; }
 
     .page-title { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
-    .subtitle { font-size: 13px; color: #999999; margin-bottom: 40px; }
+    .subtitle { font-size: 13px; color: var(--muted); margin-bottom: 40px; }
 
     .scores-grid {
       display: grid;
@@ -81,8 +45,8 @@ import PageFooter from "../components/PageFooter.astro";
     }
 
     .score-card {
-      background: #0d1a1a;
-      border: 1px solid #1a3030;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 8px;
       padding: 24px;
       color: inherit;
@@ -101,7 +65,7 @@ import PageFooter from "../components/PageFooter.astro";
     .service-name {
       font-size: 13px;
       font-weight: 700;
-      color: #aaa;
+      color: var(--muted);
       letter-spacing: 0.3px;
     }
 
@@ -113,39 +77,39 @@ import PageFooter from "../components/PageFooter.astro";
       line-height: 1.4;
       flex-shrink: 0;
     }
-    .grade-Aplus  { color: #4ade80; background: #0d2a0d; border: 1px solid #166534; }
-    .grade-A      { color: #a3e635; background: #1a2a08; border: 1px solid #365314; }
-    .grade-clean  { color: #5eead4; background: #0d2a2a; border: 1px solid #0d9488; }
-    .grade-safe    { color: #5eead4; background: #0d2a2a; border: 1px solid #0d9488; font-size: 13px; }
-    .grade-pending { color: #a78bfa; background: #1a0d2a; border: 1px solid #6d28d9; font-size: 12px; }
-    .grade-score   { color: #fbbf24; background: #1a1000; border: 1px solid #d97706; font-size: 12px; }
-    .grade-silver  { color: #cbd5e1; background: #1a1e26; border: 1px solid #64748b; font-size: 13px; }
-    .grade-gold    { color: #fcd34d; background: #1a1200; border: 1px solid #b45309; font-size: 13px; }
+    .grade-Aplus  { color: var(--eA-fg); background: var(--eA-bg); border: 1px solid var(--eA-bd); }
+    .grade-A      { color: var(--eB-fg); background: var(--eB-bg); border: 1px solid var(--eB-bd); }
+    .grade-clean  { color: var(--sp-link); background: var(--pg-teal-bg); border: 1px solid var(--accent); }
+    .grade-safe    { color: var(--sp-link); background: var(--pg-teal-bg); border: 1px solid var(--accent); font-size: 13px; }
+    .grade-pending { color: var(--pg-vi-fg); background: var(--pg-vi-bg); border: 1px solid var(--pg-vi-bd); font-size: 12px; }
+    .grade-score   { color: var(--pg-am-fg); background: var(--pg-am-bg); border: 1px solid var(--pg-am-bd); font-size: 12px; }
+    .grade-silver  { color: var(--pg-sl-fg); background: var(--pg-sl-bg); border: 1px solid var(--pg-sl-bd); font-size: 13px; }
+    .grade-gold    { color: var(--pg-ye-fg); background: var(--pg-ye-bg); border: 1px solid var(--pg-ye-bd); font-size: 13px; }
 
     .card-desc {
       font-size: 12px;
-      color: #999999;
+      color: var(--muted);
       line-height: 1.5;
     }
 
     .card-link {
       font-size: 11px;
-      color: #0d9488;
+      color: var(--sp-link);
       letter-spacing: 0.3px;
     }
 
     .section-title {
       font-size: 13px;
       font-weight: 700;
-      color: #888;
+      color: var(--muted);
       letter-spacing: 0.8px;
       text-transform: uppercase;
       margin-bottom: 16px;
     }
 
     .contact-box {
-      background: #0d1a1a;
-      border: 1px solid #1a3030;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 8px;
       padding: 20px 24px;
       display: flex;
@@ -154,13 +118,13 @@ import PageFooter from "../components/PageFooter.astro";
       gap: 24px;
       flex-wrap: wrap;
     }
-    .contact-box p { font-size: 13px; color: #aaa; }
+    .contact-box p { font-size: 13px; color: var(--muted); }
     .contact-btn {
       display: inline-block;
-      background: #0d2a2a;
-      border: 1px solid #0d9488;
+      background: var(--pg-teal-bg);
+      border: 1px solid var(--accent);
       border-radius: 5px;
-      color: #5eead4;
+      color: var(--sp-link);
       font-size: 13px;
       font-weight: 600;
       padding: 8px 20px;
@@ -169,11 +133,11 @@ import PageFooter from "../components/PageFooter.astro";
       transition: background 0.15s;
       flex-shrink: 0;
     }
-    .contact-btn:hover { background: #0d3535; }
+    .contact-btn:hover { background: var(--pg-teal-bg); }
 
     .pipeline-card {
-      background: #0d1a1a;
-      border: 1px solid #1a3030;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 8px;
       padding: 24px;
       margin-bottom: 48px;
@@ -192,7 +156,7 @@ import PageFooter from "../components/PageFooter.astro";
     }
 
     .check-icon {
-      color: #4ade80;
+      color: var(--eA-fg);
       font-size: 14px;
       font-weight: 800;
       flex-shrink: 0;
@@ -200,7 +164,7 @@ import PageFooter from "../components/PageFooter.astro";
     }
 
     .check-label strong {
-      color: #e0e0e0;
+      color: var(--text);
       font-size: 12px;
       font-weight: 700;
       display: block;
@@ -209,7 +173,7 @@ import PageFooter from "../components/PageFooter.astro";
 
     .check-label .check-desc {
       font-size: 11px;
-      color: #999999;
+      color: var(--muted);
       line-height: 1.5;
     }
 
@@ -222,7 +186,7 @@ import PageFooter from "../components/PageFooter.astro";
     .pipeline-footer {
       margin-top: 16px;
       padding-top: 14px;
-      border-top: 1px solid #1a3030;
+      border-top: 1px solid var(--line);
       display: flex;
       align-items: center;
       gap: 10px;
@@ -230,34 +194,18 @@ import PageFooter from "../components/PageFooter.astro";
 
     .pipeline-footer-label {
       font-size: 11px;
-      color: #999999;
+      color: var(--muted);
     }
 
   </style>
 </head>
 <body>
-<LiveBanner />
+<LiveBanner variant="alert" />
+<SiteHeader />
 <main class="page">
 
-  <div class="header-row">
-    <h1 class="site-title"><a href="/">Countdowns</a></h1>
-    <div class="lang-row">
-      <a class="back-link" href="/">
-        <span class="t-en">← Back</span>
-        <span class="t-fr">← Retour</span>
-        <span class="t-kr">← Retounen</span>
-        <span class="t-es">← Volver</span>
-      </a>
-      <div class="lang-group">
-        <button class="lang-btn" data-lang="en" title="English">🇬🇧</button>
-        <button class="lang-btn" data-lang="kr" title="Kréyol">🇭🇹</button>
-        <button class="lang-btn" data-lang="fr" title="Français">🇫🇷</button>
-        <button class="lang-btn" data-lang="es" title="Español">🇪🇸</button>
-      </div>
-    </div>
-  </div>
 
-  <p class="page-title">🔒 <span class="t-en">Security</span><span class="t-fr">Sécurité</span><span class="t-kr">Sekirite</span><span class="t-es">Seguridad</span></p>
+  <h1 class="page-title">🔒 <span class="t-en">Security</span><span class="t-fr">Sécurité</span><span class="t-kr">Sekirite</span><span class="t-es">Seguridad</span></h1>
   <p class="subtitle">
     <span class="t-en">Third-party security assessments for caribbean.countdowns.co</span>
     <span class="t-fr">Évaluations de sécurité tierces pour caribbean.countdowns.co</span>
@@ -561,6 +509,7 @@ import PageFooter from "../components/PageFooter.astro";
 
 </main>
 <script is:inline src="/scripts/lang.js" defer></script>
+  <script is:inline src="/scripts/theme.js" defer></script>
 <PageFooter />
 </body>
 </html>

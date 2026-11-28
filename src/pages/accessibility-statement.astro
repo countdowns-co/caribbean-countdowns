@@ -1,87 +1,55 @@
 ---
 import LiveBanner from "../components/LiveBanner.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import PageFooter from "../components/PageFooter.astro";
 ---
 
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
   <title>Accessibility Statement — countdowns.co</title>
   <meta name="description" content="Accessibility statement for countdowns.co — WCAG 2.1 AA conformance status, what has been tested, known limitations, and how to report an issue." />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="/styles/site.css" />
   <style>.t-fr,.t-kr,.t-es{display:none}.lang-row{display:flex;align-items:center;gap:16px}</style>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: #0f0f0f;
-      color: #e0e0e0;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
       font-size: 14px;
       line-height: 1.6;
       min-height: 100vh;
     }
 
     a { color: inherit; text-decoration: underline; }
-    a:hover { color: #4ade80; }
+    a:hover { color: var(--eA-fg); }
 
     .page { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
 
-    .header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
 
-    .site-title {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-      color: #fff;
-    }
-    .site-title a { text-decoration: none; }
 
-    .lang-group {
-      display: flex;
-      gap: 4px;
-      flex-shrink: 0;
-    }
 
-    .lang-btn {
-      background: transparent;
-      border: 1px solid #555;
-      border-radius: 3px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      padding: 4px 10px;
-      color: #aaa;
-      font-family: inherit;
-      transition: all 0.15s;
-    }
-    .lang-btn:hover { border-color: #888; color: #eee; }
-    .lang-btn.active { background: #1e3a5f; border-color: #2d6aa0; color: #7ec8e3; }
 
-    .back-link { font-size: 12px; color: #999999; text-decoration: underline; }
-    .back-link:hover { color: #4ade80; }
 
-    .divider { border: none; border-top: 1px solid #2e2e2e; margin: 28px 0; }
+    .divider { border: none; border-top: 1px solid var(--line); margin: 28px 0; }
 
-    h2 {
+    h1, h2 {
       font-size: 15px;
       font-weight: 700;
-      color: #fff;
+      color: var(--text);
       margin-bottom: 10px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
 
-    p { color: #999999; margin-bottom: 10px; font-size: 13px; }
+    p { color: var(--muted); margin-bottom: 10px; font-size: 13px; }
 
-    li { color: #999999; font-size: 13px; margin-bottom: 6px; }
+    li { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
 
     .section { margin-bottom: 8px; }
 
@@ -95,11 +63,11 @@ import PageFooter from "../components/PageFooter.astro";
       border-radius: 3px;
       margin-bottom: 16px;
     }
-    .badge-info { background: #0a0f1a; color: #7ec8e3; border: 1px solid #1e3a5f; }
+    .badge-info { background: var(--pg-blue-bg); color: var(--pg-blue-fg); border: 1px solid var(--pg-blue-bg); }
 
     .pipeline-card {
-      background: #0d1a1a;
-      border: 1px solid #1a3030;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 8px;
       padding: 24px;
     }
@@ -117,7 +85,7 @@ import PageFooter from "../components/PageFooter.astro";
     }
 
     .check-icon {
-      color: #4ade80;
+      color: var(--eA-fg);
       font-size: 14px;
       font-weight: 800;
       flex-shrink: 0;
@@ -125,7 +93,7 @@ import PageFooter from "../components/PageFooter.astro";
     }
 
     .check-label strong {
-      color: #e0e0e0;
+      color: var(--text);
       font-size: 12px;
       font-weight: 700;
       display: block;
@@ -134,15 +102,15 @@ import PageFooter from "../components/PageFooter.astro";
 
     .check-label .check-desc {
       font-size: 11px;
-      color: #999999;
+      color: var(--muted);
       line-height: 1.5;
     }
 
-    .check-label .check-desc a { color: #4ade80; }
+    .check-label .check-desc a { color: var(--eA-fg); }
 
     .contact-box {
-      background: #0d1a1a;
-      border: 1px solid #1a3030;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 8px;
       padding: 20px 24px;
       display: flex;
@@ -151,13 +119,13 @@ import PageFooter from "../components/PageFooter.astro";
       gap: 24px;
       flex-wrap: wrap;
     }
-    .contact-box p { margin: 0; font-size: 13px; color: #aaa; }
+    .contact-box p { margin: 0; font-size: 13px; color: var(--muted); }
     .contact-btn {
       display: inline-block;
-      background: #0d2a2a;
-      border: 1px solid #0d9488;
+      background: var(--pg-teal-bg);
+      border: 1px solid var(--accent);
       border-radius: 5px;
-      color: #5eead4;
+      color: var(--sp-link);
       font-size: 13px;
       font-weight: 600;
       padding: 8px 20px;
@@ -166,33 +134,15 @@ import PageFooter from "../components/PageFooter.astro";
       transition: background 0.15s;
       flex-shrink: 0;
     }
-    .contact-btn:hover { background: #0d3535; text-decoration: none; }
+    .contact-btn:hover { background: var(--pg-teal-bg); text-decoration: none; }
   </style>
 </head>
 
 <body>
-<LiveBanner />
+<LiveBanner variant="alert" />
+<SiteHeader />
   <main class="page">
 
-    <div class="header-row">
-      <h1 class="site-title">
-        <a href="/">Countdowns</a>
-      </h1>
-      <div class="lang-row">
-        <a class="back-link" href="/">
-          <span class="t-en">← Back</span>
-          <span class="t-fr">← Retour</span>
-          <span class="t-kr">← Retounen</span>
-          <span class="t-es">← Volver</span>
-        </a>
-        <div class="lang-group">
-          <button class="lang-btn" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="fr">FR</button>
-          <button class="lang-btn" data-lang="kr">KR</button>
-          <button class="lang-btn" data-lang="es">ES</button>
-        </div>
-      </div>
-    </div>
 
     <hr class="divider" />
 
@@ -200,7 +150,7 @@ import PageFooter from "../components/PageFooter.astro";
     <div class="t-fr">
 
       <div class="section">
-        <h2>Déclaration d'accessibilité</h2>
+        <h1>Déclaration d'accessibilité</h1>
         <p>countdowns.co s'engage à rendre son site accessible au plus grand nombre. Cette page décrit l'état actuel de conformité, ce qui a été testé, et comment signaler un problème.</p>
       </div>
 
@@ -294,7 +244,7 @@ import PageFooter from "../components/PageFooter.astro";
     <div class="t-en">
 
       <div class="section">
-        <h2>Accessibility statement</h2>
+        <h1>Accessibility statement</h1>
         <p>countdowns.co is committed to making its site accessible to as many people as possible. This page describes the current conformance status, what has been tested, and how to report an issue.</p>
       </div>
 
@@ -388,7 +338,7 @@ import PageFooter from "../components/PageFooter.astro";
     <div class="t-kr">
 
       <div class="section">
-        <h2>Deklarasyon aksesiblite</h2>
+        <h1>Deklarasyon aksesiblite</h1>
         <p>countdowns.co angaje pou fè sit li aksesib pou plis moun posib. Paj sa a dekri estati konfòmite aktyèl la, sa ki te teste, ak kijan pou siyale yon pwoblèm.</p>
       </div>
 
@@ -482,7 +432,7 @@ import PageFooter from "../components/PageFooter.astro";
     <div class="t-es">
 
       <div class="section">
-        <h2>Declaración de accesibilidad</h2>
+        <h1>Declaración de accesibilidad</h1>
         <p>countdowns.co se compromete a hacer su sitio accesible al mayor número de personas posible. Esta página describe el estado actual de conformidad, lo que se ha probado y cómo informar de un problema.</p>
       </div>
 
@@ -575,6 +525,7 @@ import PageFooter from "../components/PageFooter.astro";
   </main>
 
   <script is:inline src="/scripts/lang.js" defer></script>
+  <script is:inline src="/scripts/theme.js" defer></script>
 <PageFooter />
 </body>
 </html>

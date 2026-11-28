@@ -45,3 +45,35 @@ header.site a{color:inherit}
 .lang-btn,.theme-btn{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:6px;padding:4px 8px;cursor:pointer;font:inherit}
 .lang-btn.active{border-color:var(--accent)}
 @media (max-width:560px){.addlink{display:none}}
+/* pages.css : couleurs communes des pages secondaires (lot 2 de l'homogénéisation, palette claire réglée à la main).
+ * S'ajoute à /styles/site.css (variables du thème : --bg, --panel, --line, --text, --muted, --accent, --accent2, --sp-link, --eA-* à --eF-*).
+ * Les valeurs sombres reprennent les couleurs d'origine des pages ; les valeurs claires sont choisies une à une et
+ * vérifiées par calcul de contraste (verifier-contrastes.py : texte ≥ 4,5:1 sur son fond, bordures ≥ 1,2:1). */
+:root{
+  --font:"Plus Jakarta Sans","Plus Jakarta Fallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --pg-line2:#4b5b58;--pg-text2:#c8d6d3;
+  --pg-teal-bg:#0d2a2a;
+  --pg-blue-bg:#1e3a5f;--pg-blue-fg:#7ec8e3;--pg-blue-bd:#2d6aa0;
+  --pg-vi-bg:#1a0d2a;--pg-vi-fg:#a78bfa;--pg-vi-bd:#6d28d9;
+  --pg-am-bg:#1a1000;--pg-am-fg:#fbbf24;--pg-am-bd:#d97706;
+  --pg-sl-bg:#1a1e26;--pg-sl-fg:#cbd5e1;--pg-sl-bd:#64748b;
+  --pg-ye-bg:#1a1200;--pg-ye-fg:#fcd34d;--pg-ye-bd:#b45309;
+}
+:root[data-theme="light"]{
+  --pg-line2:#b3c3bf;--pg-text2:#2c3d39;
+  --pg-teal-bg:#e1f6f2;
+  --pg-blue-bg:#dbeafe;--pg-blue-fg:#1d4f91;--pg-blue-bd:#93b4e0;
+  --pg-vi-bg:#ede9fe;--pg-vi-fg:#5b21b6;--pg-vi-bd:#b9a4f2;
+  --pg-am-bg:#fef3c7;--pg-am-fg:#8a4b08;--pg-am-bd:#e8b44c;
+  --pg-sl-bg:#eef2f6;--pg-sl-fg:#334155;--pg-sl-bd:#9aa9bc;
+  --pg-ye-bg:#fef9c3;--pg-ye-fg:#7a4a07;--pg-ye-bd:#e3c64a;
+}
+@media (prefers-color-scheme: light){:root[data-theme="auto"]{
+  --pg-line2:#b3c3bf;--pg-text2:#2c3d39;
+  --pg-teal-bg:#e1f6f2;
+  --pg-blue-bg:#dbeafe;--pg-blue-fg:#1d4f91;--pg-blue-bd:#93b4e0;
+  --pg-vi-bg:#ede9fe;--pg-vi-fg:#5b21b6;--pg-vi-bd:#b9a4f2;
+  --pg-am-bg:#fef3c7;--pg-am-fg:#8a4b08;--pg-am-bd:#e8b44c;
+  --pg-sl-bg:#eef2f6;--pg-sl-fg:#334155;--pg-sl-bd:#9aa9bc;
+  --pg-ye-bg:#fef9c3;--pg-ye-fg:#7a4a07;--pg-ye-bd:#e3c64a;
+}}
