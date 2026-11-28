@@ -1,23 +1,26 @@
 ---
 import LiveBanner from "../../components/LiveBanner.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
 import PageFooter from "../../components/PageFooter.astro";
 ---
 
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
   <title>Blog — countdowns.co</title>
   <meta name="description" content="Editorial guides to Caribbean festivals, carnivals and regattas — seasonal picks, dates and tickets, from the countdowns.co event dataset." />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="/styles/site.css" />
   <style>.t-fr,.t-kr,.t-es{display:none}.lang-row{display:flex;align-items:center;gap:16px}</style>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: #0a0f0f;
-      color: #e0e0e0;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
       font-size: 14px;
       line-height: 1.6;
       min-height: 100vh;
@@ -27,99 +30,73 @@ import PageFooter from "../../components/PageFooter.astro";
 
     .page { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
 
-    .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .site-title { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; color: #fff; }
 
-    .back-link { font-size: 13px; color: #888; }
-    .back-link:hover { color: #ccc; }
 
-    .lang-group { display: flex; gap: 4px; flex-shrink: 0; }
-    .lang-btn {
-      background: transparent; border: 1px solid #555; border-radius: 3px;
-      cursor: pointer; font-size: 18px; padding: 2px 6px; color: #aaa;
-      font-family: inherit; transition: all 0.15s; opacity: 0.75;
-    }
-    .lang-btn:hover { border-color: #888; opacity: 0.8; }
-    .lang-btn.active { background: #1a1a1a; border-color: #555; opacity: 1; }
 
-    .divider { border: none; border-top: 1px solid #1a3030; margin: 24px 0 32px; }
+    .divider { border: none; border-top: 1px solid var(--line); margin: 24px 0 32px; }
 
-    h2 { font-size: 24px; font-weight: 700; color: #fff; margin-bottom: 8px; letter-spacing: -0.3px; }
-    .blog-sub { font-size: 14px; color: #888; margin-bottom: 28px; }
+    h1, h2 { font-size: 24px; font-weight: 700; color: var(--text); margin-bottom: 8px; letter-spacing: -0.3px; }
+    .blog-sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
 
     .featured {
-      display: block; background: #0d1a1a; border: 1px solid #1a3030;
-      border-left: 4px solid #a3e635; border-radius: 8px; padding: 26px 28px;
+      display: block; background: var(--panel); border: 1px solid var(--line);
+      border-left: 4px solid var(--pg-tone-lime); border-radius: 8px; padding: 26px 28px;
       margin-bottom: 28px; position: relative; overflow: hidden;
       transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
     }
     .featured::before {
       content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: radial-gradient(120% 90% at 0% 0%, #a3e635 0%, transparent 60%);
+      background: radial-gradient(120% 90% at 0% 0%, var(--pg-tone-lime) 0%, transparent 60%);
       opacity: 0.10;
     }
-    .featured:hover { transform: translateY(-2px); border-color: #365314; border-left-color: #a3e635; box-shadow: 0 8px 24px #00000066; }
-    .featured-label { font-size: 10px; font-weight: 800; color: #a3e635; letter-spacing: 1.2px; margin-bottom: 10px; }
+    .featured:hover { transform: translateY(-2px); border-color: var(--eB-bd); border-left-color: var(--pg-tone-lime); box-shadow: 0 8px 24px #00000066; }
+    .featured-label { font-size: 10px; font-weight: 800; color: var(--eB-fg); letter-spacing: 1.2px; margin-bottom: 10px; }
     .featured-icon { position: absolute; right: 24px; top: 22px; font-size: 34px; }
-    .featured-title { font-size: 19px; font-weight: 800; color: #fff; line-height: 1.35; margin-bottom: 8px; padding-right: 56px; }
-    .featured-desc { font-size: 13px; color: #888; line-height: 1.55; margin-bottom: 14px; max-width: 620px; }
-    .featured-meta { display: flex; gap: 18px; font-size: 11px; color: #999999; }
-    .featured-meta .go { color: #0d9488; font-weight: 700; }
-    .featured:hover .go { color: #5eead4; }
+    .featured-title { font-size: 19px; font-weight: 800; color: var(--text); line-height: 1.35; margin-bottom: 8px; padding-right: 56px; }
+    .featured-desc { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 14px; max-width: 620px; }
+    .featured-meta { display: flex; gap: 18px; font-size: 11px; color: var(--muted); }
+    .featured-meta .go { color: var(--sp-link); font-weight: 700; }
+    .featured:hover .go { color: var(--sp-link); }
 
     .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
     .chip {
-      background: transparent; border: 1px solid #1a3030; border-radius: 20px;
-      color: #888; font-size: 12px; font-weight: 600; padding: 6px 16px;
+      background: transparent; border: 1px solid var(--line); border-radius: 20px;
+      color: var(--muted); font-size: 12px; font-weight: 600; padding: 6px 16px;
       cursor: pointer; font-family: inherit; transition: all 0.15s; letter-spacing: 0.3px;
     }
-    .chip:hover { border-color: #0d9488; color: #aaa; }
-    .chip.active { background: #0d2a2a; border-color: #0d9488; color: #5eead4; }
+    .chip:hover { border-color: var(--accent); color: var(--muted); }
+    .chip.active { background: var(--pg-teal-bg); border-color: var(--accent); color: var(--sp-link); }
 
     .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
     .tile {
-      background: #0d1a1a; border: 1px solid #1a3030; border-radius: 8px;
-      border-left: 4px solid var(--accent, #0d9488);
+      background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+      border-left: 4px solid var(--accent, var(--accent));
       padding: 22px 20px; display: flex; flex-direction: column; gap: 12px;
       position: relative; overflow: hidden;
       transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
     }
-    .tile:hover { transform: translateY(-3px); border-color: var(--accent, #0d9488); box-shadow: 0 8px 24px #00000066; }
+    .tile:hover { transform: translateY(-3px); border-color: var(--accent, var(--accent)); box-shadow: 0 8px 24px #00000066; }
     .tile.hidden { display: none; }
     .tile-title .ico { margin-right: 8px; }
     .tag { font-size: 10px; font-weight: 800; padding: 3px 10px; border-radius: 5px; letter-spacing: 0.8px; align-self: flex-start; }
-    .tag-organizers { color: #a3e635; background: #1a2a08; border: 1px solid #365314; }
-    .tag-attendees  { color: #5eead4; background: #0d2a2a; border: 1px solid #0d9488; }
-    .tile-title { font-size: 14px; font-weight: 700; color: #fff; line-height: 1.45; flex-grow: 1; }
-    .tile-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: #999999; }
-    .tile-meta .go { color: #0d9488; white-space: nowrap; }
-    .tile:hover .go { color: #5eead4; }
+    .tag-organizers { color: var(--eB-fg); background: var(--eB-bg); border: 1px solid var(--eB-bd); }
+    .tag-attendees  { color: var(--sp-link); background: var(--pg-teal-bg); border: 1px solid var(--accent); }
+    .tile-title { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.45; flex-grow: 1; }
+    .tile-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); }
+    .tile-meta .go { color: var(--sp-link); white-space: nowrap; }
+    .tile:hover .go { color: var(--sp-link); }
   </style>
 </head>
 
 <body>
-<LiveBanner />
+<LiveBanner variant="alert" />
+<SiteHeader />
   <main class="page">
 
-    <div class="header-row">
-      <h1 class="site-title">
-        <a href="/">Countdowns</a>
-      </h1>
-      <div class="lang-row">
-        <a class="back-link" href="/">
-          <span class="t-en">← Back</span>
-          <span class="t-fr">← Retour</span>
-        </a>
-        <div class="lang-group">
-          <button class="lang-btn" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="fr">FR</button>
-        </div>
-      </div>
-    </div>
 
     <hr class="divider" />
 
-    <h2>Blog</h2>
+    <h1>Blog</h1>
     <p class="blog-sub">
       <span class="t-en">Seasonal guides to Caribbean events — written from our own dataset.</span>
       <span class="t-fr">Guides saisonniers des événements caribéens — écrits à partir de nos propres données.</span>
@@ -168,7 +145,7 @@ import PageFooter from "../../components/PageFooter.astro";
 
     <div class="tiles">
 
-      <a class="tile" data-c="organizers" href="/blog/why-organize-eco-friendly-event/" style="--accent:#a3e635">
+      <a class="tile" data-c="organizers" href="/blog/why-organize-eco-friendly-event/" data-tone="lime">
         <span class="tile-title"><span class="ico">🌱</span>
           <span class="t-en">Eco-Friendly Events in the Caribbean: Why They're Worth It</span>
           <span class="t-fr">Événements éco-responsables dans la Caraïbe : pourquoi ça vaut le coup</span>
@@ -189,7 +166,7 @@ import PageFooter from "../../components/PageFooter.astro";
         </span>
       </a>
 
-      <a class="tile" data-c="attendees" href="/blog/why-choose-sustainable-event/" style="--accent:#5eead4">
+      <a class="tile" data-c="attendees" href="/blog/why-choose-sustainable-event/" data-tone="teal">
         <span class="tile-title"><span class="ico">🎟️</span>
           <span class="t-en">Why Choose a Sustainable Event?</span>
           <span class="t-fr">Pourquoi choisir un événement éco-responsable ?</span>
@@ -210,7 +187,7 @@ import PageFooter from "../../components/PageFooter.astro";
         </span>
       </a>
 
-      <a class="tile" data-c="organizers" href="/blog/organize-eco-friendly-event/" style="--accent:#4ade80">
+      <a class="tile" data-c="organizers" href="/blog/organize-eco-friendly-event/" data-tone="green">
         <span class="tile-title"><span class="ico">🧭</span>
           <span class="t-en">How to organize a REAL eco-friendly event in the Caribbean</span>
           <span class="t-fr">Comment organiser un événement VRAIMENT éco-responsable dans la Caraïbe</span>
@@ -231,7 +208,7 @@ import PageFooter from "../../components/PageFooter.astro";
         </span>
       </a>
 
-      <a class="tile" data-c="organizers" href="/blog/eco-events-emissions/" style="--accent:#4ade80">
+      <a class="tile" data-c="organizers" href="/blog/eco-events-emissions/" data-tone="green">
         <span class="tile-title"><span class="ico">💨</span>
           <span class="t-en">Cutting event emissions in the Caribbean</span>
           <span class="t-fr">Réduire les émissions d'un événement dans la Caraïbe</span>
@@ -252,7 +229,7 @@ import PageFooter from "../../components/PageFooter.astro";
         </span>
       </a>
 
-      <a class="tile" data-c="attendees" href="/blog/top-carnivals-2026/" style="--accent:#fbbf24">
+      <a class="tile" data-c="attendees" href="/blog/top-carnivals-2026/" data-tone="amber">
         <span class="tile-title"><span class="ico">🎭</span>
           <span class="t-en">The 5 Caribbean carnivals to live this summer 2026</span>
           <span class="t-fr">Les 5 carnavals caribéens à vivre cet été 2026</span>
@@ -278,6 +255,7 @@ import PageFooter from "../../components/PageFooter.astro";
   </main>
 
   <script is:inline src="/scripts/lang.js" defer></script>
+  <script is:inline src="/scripts/theme.js" defer></script>
   <script is:inline src="/scripts/blog-filter.js" defer></script>
 <PageFooter />
 </body>

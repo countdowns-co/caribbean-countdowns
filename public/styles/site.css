@@ -77,3 +77,13 @@ header.site a{color:inherit}
   --pg-sl-bg:#eef2f6;--pg-sl-fg:#334155;--pg-sl-bd:#9aa9bc;
   --pg-ye-bg:#fef9c3;--pg-ye-fg:#7a4a07;--pg-ye-bd:#e3c64a;
 }}
+/* pages3.css : jetons ajoutés par le lot 3 (blog, sponsor) à la palette des pages ; s'ajoutent à la fin de /styles/site.css. */
+:root{--pg-blue-hov:#254e7a;--pg-tone-lime:#a3e635;--pg-tone-teal:#5eead4;--pg-tone-green:#4ade80;--pg-tone-amber:#fbbf24}
+:root[data-theme="light"]{--pg-blue-hov:#c7dcf8;--pg-tone-lime:#3f6212;--pg-tone-teal:#0f766e;--pg-tone-green:#166534;--pg-tone-amber:#8a4b08}
+@media (prefers-color-scheme: light){:root[data-theme="auto"]{--pg-blue-hov:#c7dcf8;--pg-tone-lime:#3f6212;--pg-tone-teal:#0f766e;--pg-tone-green:#166534;--pg-tone-amber:#8a4b08}}
+/* tuiles du blog : couleur d'accent par thème (remplace style="--accent:#…" bloqué par la CSP) */
+.tile[data-tone="lime"]{--accent:var(--pg-tone-lime)}.tile[data-tone="teal"]{--accent:var(--pg-tone-teal)}
+.tile[data-tone="green"]{--accent:var(--pg-tone-green)}.tile[data-tone="amber"]{--accent:var(--pg-tone-amber)}
+/* sponsor : remplace style="margin-top:0;" (bloqué par la CSP) ; blog : ligne de retour vers la liste, sous l'en-tête commun */
+.gain-box.gain-box--flush{margin-top:0}
+.back-row{margin:0 0 8px}

@@ -1,9 +1,10 @@
 ---
 import LiveBanner from "../../components/LiveBanner.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
 import PageFooter from "../../components/PageFooter.astro";
 ---
 
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,14 +21,16 @@ import PageFooter from "../../components/PageFooter.astro";
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://caribbean.countdowns.co/images/og-top-carnivals.webp" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="/styles/site.css" />
   <style>.t-fr,.t-kr,.t-es{display:none}.lang-row{display:flex;align-items:center;gap:16px}</style>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: #0f0f0f;
-      color: #e0e0e0;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
       font-size: 14px;
       line-height: 1.6;
       min-height: 100vh;
@@ -38,75 +41,56 @@ import PageFooter from "../../components/PageFooter.astro";
 
     .page { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
 
-    .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .site-title { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; color: #fff; }
 
-    .back-link { font-size: 13px; color: #888; }
-    .back-link:hover { color: #ccc; }
+    .back-link { font-size: 13px; color: var(--muted); }
+    .back-link:hover { color: var(--pg-text2); }
 
-    .lang-group { display: flex; gap: 4px; flex-shrink: 0; }
-    .lang-btn {
-      background: transparent; border: 1px solid #555; border-radius: 3px;
-      cursor: pointer; font-size: 18px; padding: 2px 6px; color: #aaa;
-      font-family: inherit; transition: all 0.15s; opacity: 0.75;
-    }
-    .lang-btn:hover { border-color: #888; opacity: 0.8; }
-    .lang-btn.active { background: #1a1a1a; border-color: #555; opacity: 1; }
 
-    .divider { border: none; border-top: 1px solid #2a2a2a; margin: 24px 0 32px; }
+    .divider { border: none; border-top: 1px solid var(--line); margin: 24px 0 32px; }
 
-    .post-meta { font-size: 12px; color: #999999; margin-bottom: 24px; }
-    .post-meta a { color: #0d9488; text-decoration: underline; }
+    .post-meta { font-size: 12px; color: var(--muted); margin-bottom: 24px; }
+    .post-meta a { color: var(--sp-link); text-decoration: underline; }
 
-    h2 { font-size: 26px; font-weight: 700; color: #fff; line-height: 1.3; margin-bottom: 12px; letter-spacing: -0.3px; }
-    .intro { font-size: 15px; color: #bbb; margin-bottom: 36px; }
+    h1, h2 { font-size: 26px; font-weight: 700; color: var(--text); line-height: 1.3; margin-bottom: 12px; letter-spacing: -0.3px; }
+    .intro { font-size: 15px; color: var(--pg-text2); margin-bottom: 36px; }
 
     .carnival { margin-bottom: 44px; }
     .carnival img {
       width: 100%; height: auto; border-radius: 8px;
-      display: block; margin-bottom: 14px; border: 1px solid #2a2a2a;
+      display: block; margin-bottom: 14px; border: 1px solid var(--line);
     }
-    .carnival h3 { font-size: 19px; font-weight: 700; color: #fff; margin-bottom: 4px; }
-    .carnival-rank { color: #0d9488; font-family: monospace; margin-right: 6px; }
+    .carnival h2.sub { font-size: 19px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .carnival-rank { color: var(--sp-link); font-family: var(--font); margin-right: 6px; }
     .carnival-when {
-      font-size: 12px; color: #5eead4; margin-bottom: 10px;
+      font-size: 12px; color: var(--sp-link); margin-bottom: 10px;
       display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
     }
-    .carnival-loc { color: #888; }
-    .carnival p { color: #aaa; margin-bottom: 10px; }
+    .carnival-loc { color: var(--muted); }
+    .carnival p { color: var(--muted); margin-bottom: 10px; }
     .carnival-links { font-size: 13px; display: flex; gap: 16px; }
-    .carnival-links a { color: #0d9488; font-weight: 600; }
+    .carnival-links a { color: var(--sp-link); font-weight: 600; }
 
     .cta {
-      background: #101d1a; border: 1px solid #0d9488; border-radius: 8px;
-      padding: 20px 24px; margin-top: 40px; font-size: 14px; color: #bbb;
+      background: var(--panel); border: 1px solid var(--accent); border-radius: 8px;
+      padding: 20px 24px; margin-top: 40px; font-size: 14px; color: var(--pg-text2);
     }
-    .cta a { color: #5eead4; font-weight: 700; }
+    .cta a { color: var(--sp-link); font-weight: 700; }
   </style>
 </head>
 
 <body>
-<LiveBanner />
+<LiveBanner variant="alert" />
+<SiteHeader />
   <main class="page">
 
-    <div class="header-row">
-      <h1 class="site-title">
-        <a href="/">Countdowns</a>
-      </h1>
-      <div class="lang-row">
-        <a class="back-link" href="/blog/">
+
+    <div class="back-row">
+      <a class="back-link" href="/blog/">
           <span class="t-en">← Blog</span>
           <span class="t-fr">← Blog</span>
           <span class="t-kr">← Blog</span>
           <span class="t-es">← Blog</span>
         </a>
-        <div class="lang-group">
-          <button class="lang-btn" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="fr">FR</button>
-          <button class="lang-btn" data-lang="kr">KR</button>
-          <button class="lang-btn" data-lang="es">ES</button>
-        </div>
-      </div>
     </div>
 
     <hr class="divider" />
@@ -118,12 +102,12 @@ import PageFooter from "../../components/PageFooter.astro";
       <span class="t-es">Julio de 2026 · editorial countdowns.co</span>
     </div>
 
-    <h2>
+    <h1>
       <span class="t-en">The 5 Caribbean carnivals to live this summer 2026</span>
       <span class="t-fr">Les 5 carnavals caribéens à vivre cet été 2026</span>
       <span class="t-kr">5 kanaval karayibeyen pou viv ete 2026 la</span>
       <span class="t-es">Los 5 carnavales caribeños para vivir este verano 2026</span>
-    </h2>
+    </h1>
 
     <p class="intro">
       <span class="t-en">From late June to mid-August, the Caribbean turns into one long street party. Five islands, five carnivals, each with its own rhythm — soca, calypso, steelpan, J'ouvert mornings and grand parade finales. Here they are in calendar order, with live countdowns on our home page.</span>
@@ -135,7 +119,7 @@ import PageFooter from "../../components/PageFooter.astro";
     <!-- 1 · Vincy Mas -->
     <div class="carnival">
       <img src="/images/vincymas.webp" alt="Vincy Mas — Saint Vincent and the Grenadines" width="860" height="400" loading="eager" />
-      <h3><span class="carnival-rank">01</span>Vincy Mas</h3>
+      <h2 class="sub"><span class="carnival-rank">01</span>Vincy Mas</h2>
       <div class="carnival-when">
         <span class="t-en">June 26 – July 7, 2026</span>
         <span class="t-fr">26 juin – 7 juillet 2026</span>
@@ -163,7 +147,7 @@ import PageFooter from "../../components/PageFooter.astro";
     <!-- 2 · Lucian Carnival -->
     <div class="carnival">
       <img src="/images/carnivalsaintlucia.webp" alt="Lucian Carnival — Saint Lucia" width="860" height="400" loading="lazy" />
-      <h3><span class="carnival-rank">02</span>Lucian Carnival</h3>
+      <h2 class="sub"><span class="carnival-rank">02</span>Lucian Carnival</h2>
       <div class="carnival-when">
         <span class="t-en">July 1 – 22, 2026</span>
         <span class="t-fr">1 – 22 juillet 2026</span>
@@ -194,7 +178,7 @@ import PageFooter from "../../components/PageFooter.astro";
     <!-- 3 · Anguilla Summer Festival -->
     <div class="carnival">
       <img src="/images/anguillasummerfestival.webp" alt="Anguilla Summer Festival" width="860" height="400" loading="lazy" />
-      <h3><span class="carnival-rank">03</span>Anguilla Summer Festival</h3>
+      <h2 class="sub"><span class="carnival-rank">03</span>Anguilla Summer Festival</h2>
       <div class="carnival-when">
         <span class="t-en">July 10 – August 9, 2026</span>
         <span class="t-fr">10 juillet – 9 août 2026</span>
@@ -222,7 +206,7 @@ import PageFooter from "../../components/PageFooter.astro";
     <!-- 4 · Crop Over -->
     <div class="carnival">
       <img src="/images/cropoverfestival.webp" alt="Crop Over Festival — Barbados" width="860" height="400" loading="lazy" />
-      <h3><span class="carnival-rank">04</span>Crop Over Festival</h3>
+      <h2 class="sub"><span class="carnival-rank">04</span>Crop Over Festival</h2>
       <div class="carnival-when">
         <span class="t-en">July 30 – August 4, 2026</span>
         <span class="t-fr">30 juillet – 4 août 2026</span>
@@ -250,7 +234,7 @@ import PageFooter from "../../components/PageFooter.astro";
     <!-- 5 · SpiceMas -->
     <div class="carnival">
       <img src="/images/spicemas.webp" alt="SpiceMas — Grenada Carnival" width="860" height="400" loading="lazy" />
-      <h3><span class="carnival-rank">05</span>Grenada Carnival — SpiceMas</h3>
+      <h2 class="sub"><span class="carnival-rank">05</span>Grenada Carnival — SpiceMas</h2>
       <div class="carnival-when">
         <span class="t-en">August 5 – 12, 2026</span>
         <span class="t-fr">5 – 12 août 2026</span>
@@ -288,6 +272,7 @@ import PageFooter from "../../components/PageFooter.astro";
   </main>
 
   <script is:inline src="/scripts/lang.js" defer></script>
+  <script is:inline src="/scripts/theme.js" defer></script>
 <PageFooter />
 </body>
 </html>
