@@ -1,0 +1,47 @@
+/* site.css : apparence commune des pages (police, thèmes, en-tête). Les variables sont celles de l'accueil (src/pages/index.astro) :
+ * toute modification de palette doit être faite aux deux endroits tant que l'accueil n'importe pas ce fichier.
+ * Thème : attribut data-theme (auto | light | night) sur <html>, posé par /scripts/theme.js. Aucun style en ligne (CSP style-src 'self'). */
+@font-face{font-family:"Plus Jakarta Sans";src:url("/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+/* police de repli ajustée (largeur mesurée : Arial est 2 à 5 % plus étroite) pour limiter le saut de mise en page */
+@font-face{font-family:"Plus Jakarta Fallback";src:local("Arial");size-adjust:104%}
+:root{
+  --bg:#0b0f0e;--panel:#111817;--line:#1f2b29;--text:#e9f1ef;--muted:#8fa6a2;--accent:#2dd4bf;--accent2:#0f766e;
+  --live:#ef4444;--free:#22c55e;--hero-top:#0d948826;--sp-bg:#06201d;--sp-line:#134e4a;--sp-fg:#99f6e4;--sp-link:#5eead4;
+  --islive-line:#7f1d1d;--ring-a:#7f1d1d;--ring-b:#ef4444;--ring-glow:#ef444466;--islive-cd:#fca5a5;--glow:0 0 14px #2dd4bf33;--glow-live:0 0 14px #ef444455;
+  --land:#1c2a28;--land-line:#2b3d3a;--tip-bg:#0b0f0e;--tip-fg:#e9f1ef;
+  --eA-bg:#0d2a0d;--eA-fg:#4ade80;--eA-bd:#166534;--eB-bg:#1a2a08;--eB-fg:#a3e635;--eB-bd:#365314;--eC-bg:#2a1f00;--eC-fg:#facc15;--eC-bd:#78350f;
+  --eD-bg:#2a1200;--eD-fg:#fb923c;--eD-bd:#7c2d12;--eF-bg:#2a0000;--eF-fg:#f87171;--eF-bd:#7f1d1d;color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f6f8f7;--panel:#fff;--line:#dfe7e5;--text:#10201d;--muted:#5b716d;--accent:#0d9488;--accent2:#0f766e;--live:#dc2626;
+  --hero-top:#0d948826;--sp-bg:#ecfdf5;--sp-line:#99f6e4;--sp-fg:#134e4a;--sp-link:#0f766e;--islive-line:#fca5a5;--ring-a:#fca5a5;--ring-b:#dc2626;--ring-glow:#dc262640;
+  --islive-cd:#b91c1c;--glow:none;--glow-live:none;--land:#d3dedb;--land-line:#aebfbb;--tip-bg:#fff;--tip-fg:#10201d;
+  --eA-bg:#dcfce7;--eA-fg:#166534;--eA-bd:#86efac;--eB-bg:#ecfccb;--eB-fg:#3f6212;--eB-bd:#bef264;--eC-bg:#fef9c3;--eC-fg:#854d0e;--eC-bd:#fde047;
+  --eD-bg:#ffedd5;--eD-fg:#9a3412;--eD-bd:#fdba74;--eF-bg:#fee2e2;--eF-fg:#991b1b;--eF-bd:#fca5a5;color-scheme:light;
+}
+@media (prefers-color-scheme: light){
+  :root[data-theme="auto"]{
+    --bg:#f6f8f7;--panel:#fff;--line:#dfe7e5;--text:#10201d;--muted:#5b716d;--accent:#0d9488;--accent2:#0f766e;--live:#dc2626;
+    --hero-top:#0d948826;--sp-bg:#ecfdf5;--sp-line:#99f6e4;--sp-fg:#134e4a;--sp-link:#0f766e;--islive-line:#fca5a5;--ring-a:#fca5a5;--ring-b:#dc2626;--ring-glow:#dc262640;
+    --islive-cd:#b91c1c;--glow:none;--glow-live:none;--land:#d3dedb;--land-line:#aebfbb;--tip-bg:#fff;--tip-fg:#10201d;
+    --eA-bg:#dcfce7;--eA-fg:#166534;--eA-bd:#86efac;--eB-bg:#ecfccb;--eB-fg:#3f6212;--eB-bd:#bef264;--eC-bg:#fef9c3;--eC-fg:#854d0e;--eC-bd:#fde047;
+    --eD-bg:#ffedd5;--eD-fg:#9a3412;--eD-bd:#fdba74;--eF-bg:#fee2e2;--eF-fg:#991b1b;--eF-bd:#fca5a5;color-scheme:light;
+  }
+}
+
+html{color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+@media (prefers-color-scheme: light){:root[data-theme="auto"]{color-scheme:light}}
+*,*::before,*::after{box-sizing:border-box}
+.is-hidden{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:var(--panel);font:15px/1.5 "Plus Jakarta Sans","Plus Jakarta Fallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text)}
+header.site a{color:inherit}
+.site-in{display:flex;align-items:center;gap:12px;padding:12px 20px}
+.brand{font-weight:800;letter-spacing:.02em;font-size:18px;text-decoration:none}
+.sp{flex:1}
+.addlink{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.lang-group{display:flex;gap:4px}
+.lang-btn,.theme-btn{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:6px;padding:4px 8px;cursor:pointer;font:inherit}
+.lang-btn.active{border-color:var(--accent)}
+@media (max-width:560px){.addlink{display:none}}
