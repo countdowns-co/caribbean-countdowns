@@ -11,8 +11,8 @@ const { ngo } = ngos;
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <title>L'Asso-Mer — countdowns.co</title>
-  <meta name="description" content="Meet L'Asso-Mer, the Caribbean marine conservation NGO supported by countdowns.co — its actions, community progress and how to contribute." />
+  <title>{ngo.name} — countdowns.co</title>
+  <meta name="description" content={`Meet ${ngo.name}, the Caribbean marine conservation NGO supported by countdowns.co — its actions and how to support it.`} />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin />
   <link rel="stylesheet" href="/styles/site.css" />
   <style>.t-fr,.t-kr,.t-es{display:none}</style>
@@ -151,7 +151,7 @@ const { ngo } = ngos;
         <span class="t-kr">ONG patnè</span>
         <span class="t-es">ONG destacada</span>
       </div>
-      <h1 class="ngo-name">L'Asso-Mer</h1>
+      <h1 class="ngo-name">{ngo.name}</h1>
       <div class="ngo-tagline">
         <span class="t-en">Protecting Caribbean marine ecosystems</span>
         <span class="t-fr">Protection des écosystèmes marins de la Caraïbe</span>
@@ -331,17 +331,11 @@ const { ngo } = ngos;
         <span class="t-es">Quiero apoyar la causa</span>
       </div>
       <div class="action-buttons">
-        <a class="btn-action" href="/support/#citizen">
-          <span class="t-en">As an engaged citizen</span>
-          <span class="t-fr">En tant que citoyen engagé</span>
-          <span class="t-kr">Kòm yon sitwayen angaje</span>
-          <span class="t-es">Como ciudadano comprometido</span>
-        </a>
-        <a class="btn-action" href="/support/#pro">
-          <span class="t-en">As an engaged company</span>
-          <span class="t-fr">En tant qu'entreprise engagée</span>
-          <span class="t-kr">Kòm yon konpayi angaje</span>
-          <span class="t-es">Como empresa comprometida</span>
+        <a class="btn-action" href="/support/">
+          <span class="t-en">Support the cause</span>
+          <span class="t-fr">Soutenir la cause</span>
+          <span class="t-kr">Sipòte koz la</span>
+          <span class="t-es">Apoyar la causa</span>
         </a>
       </div>
     </div>
