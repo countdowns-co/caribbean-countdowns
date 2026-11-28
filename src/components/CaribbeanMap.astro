@@ -17,6 +17,7 @@ const dots = Object.entries(stats)
 ---
 
 <figure class="cmap" id="cmap">
+  <div class="cmap-live" id="cmap-live" aria-hidden="true"><span class="lv-badge">● LIVE</span> <b class="lv-name"></b><span class="lv-place"></span></div>
   <svg id="mapsvg" viewBox={`0 0 ${M.w} ${M.h}`} role="group" aria-label="Map of the Caribbean: one dot per country">
     <defs>
       <radialGradient id="cmap-fade" cx=".5" cy=".5" r=".5">
@@ -28,16 +29,16 @@ const dots = Object.entries(stats)
     <path class="land" mask="url(#cmap-mask)" d={M.path} />
     {dots.filter((d) => d.live > 0).map((d) => (
       <>
-        <circle class="pulse" cx={d.x} cy={d.y} r={d.r}></circle>
-        <circle class="pulse p2" cx={d.x} cy={d.y} r={d.r}></circle>
+        <circle class="pulse" data-k={d.k} cx={d.x} cy={d.y} r={d.r}></circle>
+        <circle class="pulse p2" data-k={d.k} cx={d.x} cy={d.y} r={d.r}></circle>
       </>
     ))}
     {dots.map((d) => (
       <circle
         class={`dot${d.n ? "" : " hollow"}${d.live ? " live" : ""}`}
-        role="button"
-        tabindex="0"
-        aria-pressed="false"
+        role={d.n ? "button" : "img"}
+        tabindex={d.n ? "0" : undefined}
+        aria-pressed={d.n ? "false" : undefined}
         aria-label={`${d.k}: ${d.n}`}
         data-k={d.k}
         data-short={shortName(d.k)}

@@ -39,10 +39,10 @@
 
   /* ---------- langue (lang.js met à jour document.documentElement.lang) ---------- */
   var WORDS = {
-    en: { one: "event", many: "events", none: "no upcoming event", live: "live now" },
-    fr: { one: "événement", many: "événements", none: "aucun événement à venir", live: "en cours" },
-    kr: { one: "evènman", many: "evènman", none: "pa gen evènman k ap vini", live: "an kou" },
-    es: { one: "evento", many: "eventos", none: "ningún evento próximo", live: "en vivo" },
+    en: { one: "event", many: "events", none: "no upcoming event", live: "live now", remove: "Remove filter" },
+    fr: { one: "événement", many: "événements", none: "aucun événement à venir", live: "en cours", remove: "Retirer le filtre" },
+    kr: { one: "evènman", many: "evènman", none: "pa gen evènman k ap vini", live: "an kou", remove: "Wete filtre a" },
+    es: { one: "evento", many: "eventos", none: "ningún evento próximo", live: "en vivo", remove: "Quitar el filtro" },
   };
   function words() {
     return WORDS[document.documentElement.lang] || WORDS.en;
@@ -112,6 +112,7 @@
     if (changed) {
       setStats(now);
       applyFilters();
+      syncMapLive();
     }
   }
 
@@ -146,11 +147,115 @@
     dots.forEach(function (d) {
       var on = filters.country !== "" && d.getAttribute("data-k") === filters.country;
       d.classList.toggle("sel", on);
-      d.setAttribute("aria-pressed", String(on));
+      if (d.hasAttribute("aria-pressed")) d.setAttribute("aria-pressed", String(on));
     });
     if (countEl) countEl.textContent = String(shown);
+    renderBar(shown);
+    hideTip();   // la bulle du point suit l'état du filtre (plus de bulle périmée après un retrait par la pastille)
     if (emptyEl) emptyEl.classList.toggle("is-hidden", shown !== 0);
   }
+
+  /* ---------- barre des filtres actifs : une pastille (✕) par filtre + « Tout effacer », collante ---------- */
+  var fbar = document.getElementById("fbar");
+  var fbarPills = document.getElementById("fbar-pills");
+  function setLangIn(el) {
+    var l = document.documentElement.lang || "en";
+    Array.prototype.forEach.call(el.querySelectorAll(".t-en,.t-fr,.t-kr,.t-es"), function (s) {
+      s.style.display = s.classList.contains("t-" + l) ? "inline" : "none";
+    });
+  }
+  function clearOne(kind) {
+    if (kind === "type") {
+      filters.type = "";
+      document.querySelectorAll('.chip[data-filter="type"]').forEach(function (c) {
+        c.setAttribute("aria-pressed", String(!c.getAttribute("data-value")));
+      });
+    } else if (kind === "country") {
+      filters.country = "";
+      if (selCountry) selCountry.value = "";
+      if (autoEnded) {
+        filters.ended = false;
+        autoEnded = false;
+        syncChip("ended", false);
+      }
+    } else if (kind === "eco") {
+      filters.eco = "";
+      if (selEco) selEco.value = "";
+    } else if (kind === "q") {
+      filters.q = "";
+      if (input) input.value = "";
+    } else {
+      filters[kind] = false;
+      syncChip(kind, false);
+      if (kind === "ended") autoEnded = false;
+    }
+    applyFilters();
+  }
+  function clearAll() {
+    ["type", "country", "eco", "q", "free", "live", "ended"].forEach(function (k) {
+      if (k === "type" || k === "country" || k === "eco" || k === "q") {
+        if (filters[k]) clearOne(k);
+      } else if (filters[k]) clearOne(k);
+    });
+    applyFilters();
+  }
+  function addPill(kind, content) {
+    var b = document.createElement("button");
+    b.className = "pill";
+    b.type = "button";
+    b.setAttribute("data-clear", kind);
+    var vis = Array.prototype.slice.call(content.querySelectorAll(".t-en,.t-fr,.t-kr,.t-es")).filter(function (n) { return n.style.display !== "none"; });
+    var label = vis.length ? vis.map(function (n) { return n.textContent.trim(); }).join(" ") : content.textContent.trim();
+    b.setAttribute("aria-label", label + " — " + words().remove);   // le texte visible est repris tel quel dans le nom accessible
+    b.title = words().remove;
+    b.appendChild(content);
+    var x = document.createElement("span");
+    x.className = "x";
+    x.setAttribute("aria-hidden", "true");
+    x.textContent = "✕";
+    b.appendChild(x);
+    fbarPills.appendChild(b);
+  }
+  function chipLabel(selector) {
+    var chip = document.querySelector(selector);
+    var wrap = document.createElement("span");
+    if (chip) Array.prototype.forEach.call(chip.children, function (c) { wrap.appendChild(c.cloneNode(true)); });
+    setLangIn(wrap);
+    return wrap;
+  }
+  function textLabel(txt) {
+    var wrap = document.createElement("span");
+    wrap.textContent = txt;
+    return wrap;
+  }
+  function renderBar(shown) {
+    if (!fbar || !fbarPills) return;
+    while (fbarPills.firstChild) fbarPills.removeChild(fbarPills.firstChild);
+    if (filters.type) addPill("type", chipLabel('.chip[data-filter="type"][data-value="' + filters.type + '"]'));
+    if (filters.free) addPill("free", chipLabel('.chip[data-filter="free"]'));
+    if (filters.live) addPill("live", chipLabel('.chip[data-filter="live"]'));
+    if (filters.ended) addPill("ended", chipLabel('.chip[data-filter="ended"]'));
+    if (filters.country) addPill("country", textLabel("📍 " + filters.country));
+    if (filters.eco) addPill("eco", textLabel("♻️ " + filters.eco));
+    if (filters.q) addPill("q", textLabel("“" + filters.q + "”"));
+    var active = fbarPills.children.length > 0;
+    fbar.classList.toggle("is-hidden", !active);
+    var n = document.getElementById("fbar-n");
+    if (n) n.textContent = String(shown);
+  }
+  if (fbarPills) {
+    fbarPills.addEventListener("click", function (e) {
+      var p = e.target.closest(".pill");
+      if (p) clearOne(p.getAttribute("data-clear"));
+    });
+  }
+  var fbarClear = document.getElementById("fbar-clear");
+  if (fbarClear) fbarClear.addEventListener("click", clearAll);
+  /* touche Échap : efface tous les filtres (la recherche comprise) */
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || e.defaultPrevented) return;
+    if (fbar && !fbar.classList.contains("is-hidden")) clearAll();
+  });
 
   function syncChip(name, on) {
     var chip = document.querySelector('.chip[data-filter="' + name + '"]');
@@ -214,6 +319,53 @@
   var tipText = tip ? tip.querySelector("text") : null;
   var viewW = svg ? Number(svg.getAttribute("viewBox").split(" ")[2]) : 0;
 
+  /* ---------- bulle « en direct » : toutes les 5 s, un événement en cours (nom + lieu) près de son point ---------- */
+  var liveEl = document.getElementById("cmap-live");
+  var liveIdx = -1;
+  var tipOpen = false;
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function liveList() {
+    return rows
+      .filter(function (r) { return r.state === "live"; })
+      .map(function (r) {
+        return { name: r.card.getAttribute("data-name") || "", place: r.card.getAttribute("data-place") || "", country: r.card.getAttribute("data-country") || "" };
+      });
+  }
+  function dotFor(country) {
+    for (var i = 0; i < dots.length; i++) if (dots[i].getAttribute("data-k") === country) return dots[i];
+    return null;
+  }
+  function showLive(item) {
+    var fig = document.getElementById("cmap");
+    var dot = dotFor(item.country);
+    if (!liveEl || !fig || !dot) return;
+    liveEl.querySelector(".lv-name").textContent = item.name;
+    liveEl.querySelector(".lv-place").textContent = item.place;
+    var f = fig.getBoundingClientRect();
+    var d = dot.getBoundingClientRect();
+    var w = liveEl.offsetWidth;
+    var h = liveEl.offsetHeight;
+    var left = d.left + d.width / 2 - f.left - w / 2;
+    var top = d.top - f.top - h - 10;
+    if (top < 2) top = d.bottom - f.top + 10;
+    liveEl.style.left = Math.max(2, Math.min(f.width - w - 2, left)) + "px";
+    liveEl.style.top = Math.max(2, top) + "px";
+    liveEl.classList.add("on");
+  }
+  function nextLive() {
+    if (!liveEl || tipOpen || document.hidden) return;
+    var list = liveList();
+    if (list.length === 0) {
+      liveEl.classList.remove("on");
+      return;
+    }
+    liveIdx = (liveIdx + 1) % list.length;
+    showLive(list[liveIdx]);
+  }
+  setTimeout(nextLive, 1200);
+  if (!reduceMotion) setInterval(nextLive, 5000);
+  window.addEventListener("resize", function () { liveIdx -= 1; nextLive(); });
+
   function dotLabel(d) {
     var w = words();
     var n = Number(d.getAttribute("data-n"));
@@ -234,6 +386,8 @@
   }
   function showTip(d) {
     if (!tip || !tipRect || !tipText) return;
+    tipOpen = true;
+    if (liveEl) liveEl.classList.remove("on");
     var cx = Number(d.getAttribute("cx"));
     var cy = Number(d.getAttribute("cy"));
     var r = Number(d.getAttribute("r"));
@@ -254,23 +408,15 @@
     tipText.setAttribute("y", y + ph - 6);
   }
   function hideTip() {
+    tipOpen = false;
     var selected = svg ? svg.querySelector(".dot.sel") : null;
     if (selected) showTip(selected);
     else if (tip) tip.setAttribute("visibility", "hidden");
   }
   function pickCountry(d) {
+    if (Number(d.getAttribute("data-n")) === 0) return;   // aucun événement à venir ou en cours : la carte ne filtre jamais sur les terminés (pour cela : le filtre « Ended »)
     var k = d.getAttribute("data-k");
     filters.country = filters.country === k ? "" : k;
-    if (filters.country && Number(d.getAttribute("data-n")) === 0) {
-      filters.ended = true;
-      filters.live = false;
-      syncChip("live", false);
-      autoEnded = true;
-    } else if (!filters.country && autoEnded) {
-      filters.ended = false;
-      autoEnded = false;
-    }
-    syncChip("ended", filters.ended);
     if (selCountry) selCountry.value = filters.country;
     applyFilters();
     hideTip();
@@ -293,6 +439,7 @@
     svg.addEventListener("click", function (e) {
       var d = e.target.closest(".dot");
       if (d) pickCountry(d);
+      else if (filters.country) clearOne("country");
     });
     svg.addEventListener("keydown", function (e) {
       var d = e.target.closest(".dot");
@@ -306,6 +453,46 @@
     btn.addEventListener("click", refreshLabels);
   });
   refreshLabels();
+
+  /* ---------- carte en temps réel : pulsations rouges, point « en direct » et compteur de chaque pays suivent l'état réel des événements ---------- */
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function syncMapLive() {
+    if (!svg || !dots) return;
+    var count = {};
+    rows.forEach(function (r) {
+      if (r.state !== "live") return;
+      var k = r.card.getAttribute("data-country");
+      count[k] = (count[k] || 0) + 1;
+    });
+    var have = {};
+    Array.prototype.forEach.call(svg.querySelectorAll(".pulse[data-k]"), function (p) {
+      var k = p.getAttribute("data-k");
+      (have[k] = have[k] || []).push(p);
+    });
+    dots.forEach(function (d) {
+      var k = d.getAttribute("data-k");
+      var n = count[k] || 0;
+      d.classList.toggle("live", n > 0);
+      d.setAttribute("data-l", String(n));
+      if (n > 0 && !have[k]) {
+        ["pulse", "pulse p2"].forEach(function (cls) {
+          var c = document.createElementNS(SVGNS, "circle");
+          c.setAttribute("class", cls);
+          c.setAttribute("data-k", k);
+          c.setAttribute("cx", d.getAttribute("cx"));
+          c.setAttribute("cy", d.getAttribute("cy"));
+          c.setAttribute("r", d.getAttribute("r"));
+          svg.insertBefore(c, d);
+        });
+      } else if (n === 0 && have[k]) {
+        have[k].forEach(function (p) {
+          p.parentNode.removeChild(p);
+        });
+      }
+    });
+    refreshLabels();
+  }
+  syncMapLive();
 
   /* ---------- images d'affiches : chargées 300 px avant d'entrer à l'écran (même marge que l'ancien accueil) ---------- */
   var lazyImgs = Array.prototype.slice.call(document.querySelectorAll("img[data-src]"));
