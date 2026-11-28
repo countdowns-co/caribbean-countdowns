@@ -60,6 +60,33 @@ const donateUrl = (ngo as { donateUrl?: string }).donateUrl ?? "https://www.lass
     .tier .net b { color: var(--sp-link); font-size: 15px; }
     .tier .perday { font-size: 13px; color: var(--muted); }
     .tier .perday b { color: var(--text); }
+    .hero { background: var(--pg-teal-bg); border: 1px solid var(--accent); border-radius: 14px; padding: 16px 18px; margin: 8px 0 12px; }
+    .hero-h { font-size: 24px; font-weight: 800; line-height: 1.25; }
+    .hero-h b { color: var(--sp-link); }
+    .hero-s { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .common { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; margin: 0 0 12px; }
+    .common b { color: var(--sp-link); }
+    .tiers { grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 900px) { .tiers { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .tiers { grid-template-columns: 1fr; } .hero-h { font-size: 20px; } }
+    .tier { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 14px; }
+    .tier-name { margin: 0; }
+    .tier.on .tier-name::after { content: " · ✓"; color: var(--sp-link); }
+    .tier-dur { font-size: 34px; font-weight: 800; line-height: 1.05; color: var(--sp-link); margin: 0; }
+    .tier-dur small { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+    .tier-from { font-weight: 700; padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
+    .tier .net { font-weight: 400; margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+    .tier .net b { display: block; font-size: 24px; color: var(--text); }
+    .tier .perday { font-size: 15px; font-weight: 700; color: var(--sp-link); }
+    .tier .perday b { color: inherit; }
+    .tier .cmp { margin-top: 2px; }
+    .tiers + .note { margin-top: 12px; }
+    .bars { display: grid; gap: 3px; }
+    .bar { height: 10px; border-radius: 6px; background: var(--pg-line2); }
+    .bar.me { background: var(--accent); }
+    .save { align-self: flex-start; background: var(--pg-teal-bg); color: var(--sp-link); border: 1px solid var(--accent); border-radius: 999px; padding: 2px 10px; font-weight: 800; font-size: 13px; }
+    .save.is-hidden { display: none; }
+    .chip { align-self: flex-start; background: var(--pg-teal-bg); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: 12px; }
     .gain-t { display: block; font-size: 15px; }
     .gain-x { display: block; color: var(--muted); }
     .out strong.is-hidden { display: none; }
@@ -188,6 +215,226 @@ const donateUrl = (ngo as { donateUrl?: string }).donateUrl ?? "https://www.lass
         </span>
       </div>
     </div>
+    <h2>
+      <span class="t-en">Your level on the site</span>
+      <span class="t-fr">Votre palier sur le site</span>
+      <span class="t-kr">Nivo ou sou sit la</span>
+      <span class="t-es">Tu nivel en el sitio</span>
+    </h2>
+    <div class="hero">
+      <div class="hero-h">
+        <span class="t-en">Your logo on the site for <b data-hero="lo"></b> to <b data-hero="hi"></b> a day, after tax reduction</span>
+        <span class="t-fr">Votre logo sur le site pour <b data-hero="lo"></b> à <b data-hero="hi"></b> par jour, après réduction d'impôt</span>
+        <span class="t-kr">Logo ou sou sit la pou <b data-hero="lo"></b> a <b data-hero="hi"></b> pa jou, apre rediksyon taks</span>
+        <span class="t-es">Tu logo en el sitio por <b data-hero="lo"></b> a <b data-hero="hi"></b> al día, tras la reducción de impuestos</span>
+      </div>
+      <div class="hero-s">
+        <span class="t-en">A roadside billboard: <b data-bbhero="lo"></b> to <b data-bbhero="hi"></b> a day, with no tax deduction.</span>
+        <span class="t-fr">Un panneau d'affichage : <b data-bbhero="lo"></b> à <b data-bbhero="hi"></b> par jour, sans déduction fiscale.</span>
+        <span class="t-kr">Yon panno afichaj : <b data-bbhero="lo"></b> a <b data-bbhero="hi"></b> pa jou, san rediksyon taks.</span>
+        <span class="t-es">Una valla publicitaria: <b data-bbhero="lo"></b> a <b data-bbhero="hi"></b> al día, sin deducción fiscal.</span>
+      </div>
+    </div>
+    <p class="common">
+        <span class="t-en">Every level: <b>your logo and a link on the home page</b>, listed as a verified supporter.</span>
+        <span class="t-fr">Tous les paliers : <b>votre logo et un lien sur la page principale</b>, listé comme soutien vérifié.</span>
+        <span class="t-kr">Tout nivo : <b>logo ou ak yon lyen sou paj prensipal la</b>, liste kòm sipòtè verifye.</span>
+        <span class="t-es">Todos los niveles: <b>tu logo y un enlace en la página principal</b>, listado como colaborador verificado.</span>
+    </p>
+    <div class="tiers" id="tiers">
+      <div class="tier" data-t="1" data-min="500" data-days="15" data-bb="500">
+        <div class="tier-name">
+          <span class="t-en">Friend</span>
+          <span class="t-fr">Ami</span>
+          <span class="t-kr">Zanmi</span>
+          <span class="t-es">Amigo</span>
+        </div>
+        <div class="tier-dur">
+          <span class="t-en">15 days<small>of visibility</small></span>
+          <span class="t-fr">15 jours<small>de visibilité</small></span>
+          <span class="t-kr">15 jou<small>de vizibilite</small></span>
+          <span class="t-es">15 días<small>de visibilidad</small></span>
+        </div>
+        <div class="tier-from">
+          <span class="t-en">From <b data-fmt="500"></b> donation</span>
+          <span class="t-fr">Dès <b data-fmt="500"></b> de don</span>
+          <span class="t-kr">Depi <b data-fmt="500"></b> de don</span>
+          <span class="t-es">Desde <b data-fmt="500"></b> de donación</span>
+        </div>
+        <div class="net">
+          <span class="t-en">Net cost after tax reduction<b data-net="500"></b></span>
+          <span class="t-fr">Coût net après réduction d'impôt<b data-net="500"></b></span>
+          <span class="t-kr">Kout nèt apre rediksyon taks<b data-net="500"></b></span>
+          <span class="t-es">Costo neto tras la reducción de impuestos<b data-net="500"></b></span>
+        </div>
+        <div class="perday">
+          <span class="t-en">About <b data-day="500" data-days="15"></b> a day</span>
+          <span class="t-fr">Soit environ <b data-day="500" data-days="15"></b> par jour</span>
+          <span class="t-kr">Apeprè <b data-day="500" data-days="15"></b> pa jou</span>
+          <span class="t-es">Unos <b data-day="500" data-days="15"></b> al día</span>
+        </div>
+        <div class="cmp">
+          <span class="t-en">Roadside billboard, same time: <b data-fmt="500" data-approx="1"></b></span>
+          <span class="t-fr">Panneau d'affichage, même durée : <b data-fmt="500" data-approx="1"></b></span>
+          <span class="t-kr">Panno afichaj, menm tan an : <b data-fmt="500" data-approx="1"></b></span>
+          <span class="t-es">Panel publicitario, mismo tiempo: <b data-fmt="500" data-approx="1"></b></span>
+        </div>
+        <div class="bars"><div class="bar bb"></div><div class="bar me"></div></div>
+        <div class="save is-hidden">
+          <span class="t-en"><b data-save></b> cheaper</span>
+          <span class="t-fr"><b data-save></b> moins cher</span>
+          <span class="t-kr"><b data-save></b> mwens chè</span>
+          <span class="t-es"><b data-save></b> más barato</span>
+        </div>
+      </div>
+      <div class="tier" data-t="2" data-min="1000" data-days="30" data-bb="1000">
+        <div class="tier-name">
+          <span class="t-en">Supporter</span>
+          <span class="t-fr">Soutien</span>
+          <span class="t-kr">Sipòtè</span>
+          <span class="t-es">Colaborador</span>
+        </div>
+        <div class="tier-dur">
+          <span class="t-en">1 month<small>of visibility</small></span>
+          <span class="t-fr">1 mois<small>de visibilité</small></span>
+          <span class="t-kr">1 mwa<small>de vizibilite</small></span>
+          <span class="t-es">1 mes<small>de visibilidad</small></span>
+        </div>
+        <div class="tier-from">
+          <span class="t-en">From <b data-fmt="1000"></b> donation</span>
+          <span class="t-fr">Dès <b data-fmt="1000"></b> de don</span>
+          <span class="t-kr">Depi <b data-fmt="1000"></b> de don</span>
+          <span class="t-es">Desde <b data-fmt="1000"></b> de donación</span>
+        </div>
+        <div class="net">
+          <span class="t-en">Net cost after tax reduction<b data-net="1000"></b></span>
+          <span class="t-fr">Coût net après réduction d'impôt<b data-net="1000"></b></span>
+          <span class="t-kr">Kout nèt apre rediksyon taks<b data-net="1000"></b></span>
+          <span class="t-es">Costo neto tras la reducción de impuestos<b data-net="1000"></b></span>
+        </div>
+        <div class="perday">
+          <span class="t-en">About <b data-day="1000" data-days="30"></b> a day</span>
+          <span class="t-fr">Soit environ <b data-day="1000" data-days="30"></b> par jour</span>
+          <span class="t-kr">Apeprè <b data-day="1000" data-days="30"></b> pa jou</span>
+          <span class="t-es">Unos <b data-day="1000" data-days="30"></b> al día</span>
+        </div>
+        <div class="cmp">
+          <span class="t-en">Roadside billboard, same time: <b data-fmt="1000" data-approx="1"></b></span>
+          <span class="t-fr">Panneau d'affichage, même durée : <b data-fmt="1000" data-approx="1"></b></span>
+          <span class="t-kr">Panno afichaj, menm tan an : <b data-fmt="1000" data-approx="1"></b></span>
+          <span class="t-es">Panel publicitario, mismo tiempo: <b data-fmt="1000" data-approx="1"></b></span>
+        </div>
+        <div class="bars"><div class="bar bb"></div><div class="bar me"></div></div>
+        <div class="save is-hidden">
+          <span class="t-en"><b data-save></b> cheaper</span>
+          <span class="t-fr"><b data-save></b> moins cher</span>
+          <span class="t-kr"><b data-save></b> mwens chè</span>
+          <span class="t-es"><b data-save></b> más barato</span>
+        </div>
+      </div>
+      <div class="tier" data-t="3" data-min="2500" data-days="90" data-bb="2999">
+        <div class="tier-name">
+          <span class="t-en">Ally</span>
+          <span class="t-fr">Allié</span>
+          <span class="t-kr">Alye</span>
+          <span class="t-es">Aliado</span>
+        </div>
+        <div class="tier-dur">
+          <span class="t-en">3 months<small>of visibility</small></span>
+          <span class="t-fr">3 mois<small>de visibilité</small></span>
+          <span class="t-kr">3 mwa<small>de vizibilite</small></span>
+          <span class="t-es">3 meses<small>de visibilidad</small></span>
+        </div>
+        <div class="tier-from">
+          <span class="t-en">From <b data-fmt="2500"></b> donation</span>
+          <span class="t-fr">Dès <b data-fmt="2500"></b> de don</span>
+          <span class="t-kr">Depi <b data-fmt="2500"></b> de don</span>
+          <span class="t-es">Desde <b data-fmt="2500"></b> de donación</span>
+        </div>
+        <div class="net">
+          <span class="t-en">Net cost after tax reduction<b data-net="2500"></b></span>
+          <span class="t-fr">Coût net après réduction d'impôt<b data-net="2500"></b></span>
+          <span class="t-kr">Kout nèt apre rediksyon taks<b data-net="2500"></b></span>
+          <span class="t-es">Costo neto tras la reducción de impuestos<b data-net="2500"></b></span>
+        </div>
+        <div class="perday">
+          <span class="t-en">About <b data-day="2500" data-days="90"></b> a day</span>
+          <span class="t-fr">Soit environ <b data-day="2500" data-days="90"></b> par jour</span>
+          <span class="t-kr">Apeprè <b data-day="2500" data-days="90"></b> pa jou</span>
+          <span class="t-es">Unos <b data-day="2500" data-days="90"></b> al día</span>
+        </div>
+        <div class="cmp">
+          <span class="t-en">Roadside billboard, same time: <b data-fmt="2999"></b></span>
+          <span class="t-fr">Panneau d'affichage, même durée : <b data-fmt="2999"></b></span>
+          <span class="t-kr">Panno afichaj, menm tan an : <b data-fmt="2999"></b></span>
+          <span class="t-es">Panel publicitario, mismo tiempo: <b data-fmt="2999"></b></span>
+        </div>
+        <div class="bars"><div class="bar bb"></div><div class="bar me"></div></div>
+        <div class="save is-hidden">
+          <span class="t-en"><b data-save></b> cheaper</span>
+          <span class="t-fr"><b data-save></b> moins cher</span>
+          <span class="t-kr"><b data-save></b> mwens chè</span>
+          <span class="t-es"><b data-save></b> más barato</span>
+        </div>
+      </div>
+      <div class="tier" data-t="4" data-min="4000" data-days="180" data-bb="4299">
+        <div class="tier-name">
+          <span class="t-en">Partner</span>
+          <span class="t-fr">Partenaire</span>
+          <span class="t-kr">Patnè</span>
+          <span class="t-es">Socio</span>
+        </div>
+        <div class="tier-dur">
+          <span class="t-en">6 months<small>of visibility</small></span>
+          <span class="t-fr">6 mois<small>de visibilité</small></span>
+          <span class="t-kr">6 mwa<small>de vizibilite</small></span>
+          <span class="t-es">6 meses<small>de visibilidad</small></span>
+        </div>
+        <div class="tier-from">
+          <span class="t-en">From <b data-fmt="4000"></b> donation</span>
+          <span class="t-fr">Dès <b data-fmt="4000"></b> de don</span>
+          <span class="t-kr">Depi <b data-fmt="4000"></b> de don</span>
+          <span class="t-es">Desde <b data-fmt="4000"></b> de donación</span>
+        </div>
+        <div class="net">
+          <span class="t-en">Net cost after tax reduction<b data-net="4000"></b></span>
+          <span class="t-fr">Coût net après réduction d'impôt<b data-net="4000"></b></span>
+          <span class="t-kr">Kout nèt apre rediksyon taks<b data-net="4000"></b></span>
+          <span class="t-es">Costo neto tras la reducción de impuestos<b data-net="4000"></b></span>
+        </div>
+        <div class="perday">
+          <span class="t-en">About <b data-day="4000" data-days="180"></b> a day</span>
+          <span class="t-fr">Soit environ <b data-day="4000" data-days="180"></b> par jour</span>
+          <span class="t-kr">Apeprè <b data-day="4000" data-days="180"></b> pa jou</span>
+          <span class="t-es">Unos <b data-day="4000" data-days="180"></b> al día</span>
+        </div>
+        <div class="cmp">
+          <span class="t-en">Roadside billboard, same time: <b data-fmt="4299"></b></span>
+          <span class="t-fr">Panneau d'affichage, même durée : <b data-fmt="4299"></b></span>
+          <span class="t-kr">Panno afichaj, menm tan an : <b data-fmt="4299"></b></span>
+          <span class="t-es">Panel publicitario, mismo tiempo: <b data-fmt="4299"></b></span>
+        </div>
+        <div class="bars"><div class="bar bb"></div><div class="bar me"></div></div>
+        <div class="save is-hidden">
+          <span class="t-en"><b data-save></b> cheaper</span>
+          <span class="t-fr"><b data-save></b> moins cher</span>
+          <span class="t-kr"><b data-save></b> mwens chè</span>
+          <span class="t-es"><b data-save></b> más barato</span>
+        </div>
+        <div class="chip">
+          <span class="t-en">+ short company description</span>
+          <span class="t-fr">+ courte présentation de l'entreprise</span>
+          <span class="t-kr">+ yon ti deskripsyon konpayi a</span>
+          <span class="t-es">+ breve descripción de la empresa</span>
+        </div>
+      </div>
+    </div>
+    <p class="note">
+        <span class="t-en">Visibility starts at €500; every donation helps. Net cost uses the tax reduction rate set in the calculator (60% by default, French mécénat d'entreprise). Billboard prices are estimates.</span>
+        <span class="t-fr">La visibilité commence à 500 € ; chaque don compte. Le coût net utilise le taux de réduction du calculateur (60 % par défaut, mécénat d'entreprise français). Les prix d'affichage sont des estimations.</span>
+        <span class="t-kr">Vizibilite kòmanse a 500 € ; chak don konte. Kout nèt la itilize to rediksyon kalkilatè a (60 % pa defo, mesena antrepriz fransè). Pri afichaj yo se estimasyon.</span>
+        <span class="t-es">La visibilidad empieza en 500 €; cada donación cuenta. El costo neto usa la tasa de reducción de la calculadora (60% por defecto, mecenazgo empresarial francés). Los precios de vallas son estimaciones.</span>
+    </p>
     <h2>
       <span class="t-en">How it works</span>
       <span class="t-fr">Comment ça marche</span>
@@ -325,234 +572,6 @@ const donateUrl = (ngo as { donateUrl?: string }).donateUrl ?? "https://www.lass
         <span class="t-es">Solo una estimación, no es asesoría fiscal. Tasa por defecto 60% (mecenazgo empresarial francés), limitada a 20.000 € al año o al 0,5% de la facturación si es mayor; el exceso se traslada 5 años. Confirma con tu contador.</span>
       </p>
     </div>
-    <h2>
-      <span class="t-en">Your level on the site</span>
-      <span class="t-fr">Votre palier sur le site</span>
-      <span class="t-kr">Nivo ou sou sit la</span>
-      <span class="t-es">Tu nivel en el sitio</span>
-    </h2>
-    <div class="tiers" id="tiers">
-      <div class="tier" data-t="1">
-        <div class="tier-amount">
-          <span class="t-en">€500 to €999</span>
-          <span class="t-fr">500 € à 999 €</span>
-          <span class="t-kr">500 € a 999 €</span>
-          <span class="t-es">500 € a 999 €</span>
-        </div>
-        <div class="tier-name">
-          <span class="t-en">Friend</span>
-          <span class="t-fr">Ami</span>
-          <span class="t-kr">Zanmi</span>
-          <span class="t-es">Amigo</span>
-        </div>
-        <div class="tier-dur">
-          <span class="t-en">15 days of visibility</span>
-          <span class="t-fr">15 jours de visibilité</span>
-          <span class="t-kr">15 jou vizibilite</span>
-          <span class="t-es">15 días de visibilidad</span>
-        </div>
-        <ul>
-          <li>
-            <span class="t-en">Your logo and a link on the home page</span>
-            <span class="t-fr">Votre logo et un lien sur la page principale</span>
-            <span class="t-kr">Logo ou ak yon lyen sou paj prensipal la</span>
-            <span class="t-es">Tu logo y un enlace en la página principal</span>
-          </li>
-          <li>
-            <span class="t-en">Listed as a verified supporter</span>
-            <span class="t-fr">Listé comme soutien vérifié</span>
-            <span class="t-kr">Liste kòm sipòtè verifye</span>
-            <span class="t-es">Listado como colaborador verificado</span>
-          </li>
-        </ul>
-        <div class="net">
-          <span class="t-en">Your net cost from <b data-net="500"></b></span>
-          <span class="t-fr">Votre coût net dès <b data-net="500"></b></span>
-          <span class="t-kr">Kout nèt ou depi <b data-net="500"></b></span>
-          <span class="t-es">Tu costo neto desde <b data-net="500"></b></span>
-        </div>
-        <div class="perday">
-          <span class="t-en">That is about <b data-day="500" data-days="15"></b> a day</span>
-          <span class="t-fr">Soit environ <b data-day="500" data-days="15"></b> par jour</span>
-          <span class="t-kr">Sa fè apeprè <b data-day="500" data-days="15"></b> pa jou</span>
-          <span class="t-es">Unos <b data-day="500" data-days="15"></b> al día</span>
-        </div>
-        <div class="cmp">
-          <span class="t-en">A roadside billboard for the same time: ~€500 (not tax-deductible)</span>
-          <span class="t-fr">Un panneau d'affichage pour la même durée : ~500 € (non déductible)</span>
-          <span class="t-kr">Yon panno afichaj pou menm tan an : ~500 € (pa dediktib)</span>
-          <span class="t-es">Un panel publicitario por el mismo tiempo: ~500 € (no deducible)</span>
-        </div>
-      </div>
-      <div class="tier" data-t="2">
-        <div class="tier-amount">
-          <span class="t-en">€1,000 to €2,499</span>
-          <span class="t-fr">1 000 € à 2 499 €</span>
-          <span class="t-kr">1 000 € a 2 499 €</span>
-          <span class="t-es">1.000 € a 2.499 €</span>
-        </div>
-        <div class="tier-name">
-          <span class="t-en">Supporter</span>
-          <span class="t-fr">Soutien</span>
-          <span class="t-kr">Sipòtè</span>
-          <span class="t-es">Colaborador</span>
-        </div>
-        <div class="tier-dur">
-          <span class="t-en">1 month of visibility</span>
-          <span class="t-fr">1 mois de visibilité</span>
-          <span class="t-kr">1 mwa vizibilite</span>
-          <span class="t-es">1 mes de visibilidad</span>
-        </div>
-        <ul>
-          <li>
-            <span class="t-en">Your logo and a link on the home page</span>
-            <span class="t-fr">Votre logo et un lien sur la page principale</span>
-            <span class="t-kr">Logo ou ak yon lyen sou paj prensipal la</span>
-            <span class="t-es">Tu logo y un enlace en la página principal</span>
-          </li>
-          <li>
-            <span class="t-en">Listed as a verified supporter</span>
-            <span class="t-fr">Listé comme soutien vérifié</span>
-            <span class="t-kr">Liste kòm sipòtè verifye</span>
-            <span class="t-es">Listado como colaborador verificado</span>
-          </li>
-        </ul>
-        <div class="net">
-          <span class="t-en">Your net cost from <b data-net="1000"></b></span>
-          <span class="t-fr">Votre coût net dès <b data-net="1000"></b></span>
-          <span class="t-kr">Kout nèt ou depi <b data-net="1000"></b></span>
-          <span class="t-es">Tu costo neto desde <b data-net="1000"></b></span>
-        </div>
-        <div class="perday">
-          <span class="t-en">That is about <b data-day="1000" data-days="30"></b> a day</span>
-          <span class="t-fr">Soit environ <b data-day="1000" data-days="30"></b> par jour</span>
-          <span class="t-kr">Sa fè apeprè <b data-day="1000" data-days="30"></b> pa jou</span>
-          <span class="t-es">Unos <b data-day="1000" data-days="30"></b> al día</span>
-        </div>
-        <div class="cmp">
-          <span class="t-en">A roadside billboard for the same time: ~€1,000 (not tax-deductible)</span>
-          <span class="t-fr">Un panneau d'affichage pour la même durée : ~1 000 € (non déductible)</span>
-          <span class="t-kr">Yon panno afichaj pou menm tan an : ~1 000 € (pa dediktib)</span>
-          <span class="t-es">Un panel publicitario por el mismo tiempo: ~1.000 € (no deducible)</span>
-        </div>
-      </div>
-      <div class="tier" data-t="3">
-        <div class="tier-amount">
-          <span class="t-en">€2,500 to €3,999</span>
-          <span class="t-fr">2 500 € à 3 999 €</span>
-          <span class="t-kr">2 500 € a 3 999 €</span>
-          <span class="t-es">2.500 € a 3.999 €</span>
-        </div>
-        <div class="tier-name">
-          <span class="t-en">Ally</span>
-          <span class="t-fr">Allié</span>
-          <span class="t-kr">Alye</span>
-          <span class="t-es">Aliado</span>
-        </div>
-        <div class="tier-dur">
-          <span class="t-en">3 months of visibility</span>
-          <span class="t-fr">3 mois de visibilité</span>
-          <span class="t-kr">3 mwa vizibilite</span>
-          <span class="t-es">3 meses de visibilidad</span>
-        </div>
-        <ul>
-          <li>
-            <span class="t-en">Your logo and a link on the home page</span>
-            <span class="t-fr">Votre logo et un lien sur la page principale</span>
-            <span class="t-kr">Logo ou ak yon lyen sou paj prensipal la</span>
-            <span class="t-es">Tu logo y un enlace en la página principal</span>
-          </li>
-          <li>
-            <span class="t-en">Listed as a verified supporter</span>
-            <span class="t-fr">Listé comme soutien vérifié</span>
-            <span class="t-kr">Liste kòm sipòtè verifye</span>
-            <span class="t-es">Listado como colaborador verificado</span>
-          </li>
-        </ul>
-        <div class="net">
-          <span class="t-en">Your net cost from <b data-net="2500"></b></span>
-          <span class="t-fr">Votre coût net dès <b data-net="2500"></b></span>
-          <span class="t-kr">Kout nèt ou depi <b data-net="2500"></b></span>
-          <span class="t-es">Tu costo neto desde <b data-net="2500"></b></span>
-        </div>
-        <div class="perday">
-          <span class="t-en">That is about <b data-day="2500" data-days="90"></b> a day</span>
-          <span class="t-fr">Soit environ <b data-day="2500" data-days="90"></b> par jour</span>
-          <span class="t-kr">Sa fè apeprè <b data-day="2500" data-days="90"></b> pa jou</span>
-          <span class="t-es">Unos <b data-day="2500" data-days="90"></b> al día</span>
-        </div>
-        <div class="cmp">
-          <span class="t-en">A roadside billboard for the same time: €2,999 (not tax-deductible)</span>
-          <span class="t-fr">Un panneau d'affichage pour la même durée : 2 999 € (non déductible)</span>
-          <span class="t-kr">Yon panno afichaj pou menm tan an : 2 999 € (pa dediktib)</span>
-          <span class="t-es">Un panel publicitario por el mismo tiempo: 2.999 € (no deducible)</span>
-        </div>
-      </div>
-      <div class="tier" data-t="4">
-        <div class="tier-amount">
-          <span class="t-en">€4,000 and more</span>
-          <span class="t-fr">4 000 € et plus</span>
-          <span class="t-kr">4 000 € ak plis</span>
-          <span class="t-es">4.000 € o más</span>
-        </div>
-        <div class="tier-name">
-          <span class="t-en">Partner</span>
-          <span class="t-fr">Partenaire</span>
-          <span class="t-kr">Patnè</span>
-          <span class="t-es">Socio</span>
-        </div>
-        <div class="tier-dur">
-          <span class="t-en">6 months of visibility</span>
-          <span class="t-fr">6 mois de visibilité</span>
-          <span class="t-kr">6 mwa vizibilite</span>
-          <span class="t-es">6 meses de visibilidad</span>
-        </div>
-        <ul>
-          <li>
-            <span class="t-en">Prominent logo and a link on the home page</span>
-            <span class="t-fr">Logo en évidence et un lien sur la page principale</span>
-            <span class="t-kr">Logo an evidans ak yon lyen sou paj prensipal la</span>
-            <span class="t-es">Logo destacado y un enlace en la página principal</span>
-          </li>
-          <li>
-            <span class="t-en">Listed as a verified partner</span>
-            <span class="t-fr">Listé comme partenaire vérifié</span>
-            <span class="t-kr">Liste kòm patnè verifye</span>
-            <span class="t-es">Listado como socio verificado</span>
-          </li>
-          <li>
-            <span class="t-en">Short company description</span>
-            <span class="t-fr">Courte présentation de l'entreprise</span>
-            <span class="t-kr">Yon ti deskripsyon konpayi a</span>
-            <span class="t-es">Breve descripción de la empresa</span>
-          </li>
-        </ul>
-        <div class="net">
-          <span class="t-en">Your net cost from <b data-net="4000"></b></span>
-          <span class="t-fr">Votre coût net dès <b data-net="4000"></b></span>
-          <span class="t-kr">Kout nèt ou depi <b data-net="4000"></b></span>
-          <span class="t-es">Tu costo neto desde <b data-net="4000"></b></span>
-        </div>
-        <div class="perday">
-          <span class="t-en">That is about <b data-day="4000" data-days="180"></b> a day</span>
-          <span class="t-fr">Soit environ <b data-day="4000" data-days="180"></b> par jour</span>
-          <span class="t-kr">Sa fè apeprè <b data-day="4000" data-days="180"></b> pa jou</span>
-          <span class="t-es">Unos <b data-day="4000" data-days="180"></b> al día</span>
-        </div>
-        <div class="cmp">
-          <span class="t-en">A roadside billboard for the same time: €4,299 (not tax-deductible)</span>
-          <span class="t-fr">Un panneau d'affichage pour la même durée : 4 299 € (non déductible)</span>
-          <span class="t-kr">Yon panno afichaj pou menm tan an : 4 299 € (pa dediktib)</span>
-          <span class="t-es">Un panel publicitario por el mismo tiempo: 4.299 € (no deducible)</span>
-        </div>
-      </div>
-    </div>
-    <p class="note">
-        <span class="t-en">Visibility starts at €500; every donation helps. Net cost uses the tax reduction rate set in the calculator (60% by default, French mécénat d'entreprise). Billboard prices are estimates.</span>
-        <span class="t-fr">La visibilité commence à 500 € ; chaque don compte. Le coût net utilise le taux de réduction du calculateur (60 % par défaut, mécénat d'entreprise français). Les prix d'affichage sont des estimations.</span>
-        <span class="t-kr">Vizibilite kòmanse a 500 € ; chak don konte. Kout nèt la itilize to rediksyon kalkilatè a (60 % pa defo, mesena antrepriz fransè). Pri afichaj yo se estimasyon.</span>
-        <span class="t-es">La visibilidad empieza en 500 €; cada donación cuenta. El costo neto usa la tasa de reducción de la calculadora (60% por defecto, mecenazgo empresarial francés). Los precios de vallas son estimaciones.</span>
-    </p>
     <details>
       <summary>
         <span class="t-en">Other countries, sources and billboard prices</span>
