@@ -1,3 +1,7 @@
+---
+// Pied de page des pages secondaires : Accueil, Mentions légales (sauf sur la page des mentions légales), badge d'hébergement vert, crédit.
+const onLegal = Astro.url.pathname.startsWith("/legal");
+---
 <footer>
 <div class="pf-home">
   <a href="/" class="pf-link">
@@ -6,6 +10,17 @@
     <span class="t-kr">← Akèy</span>
     <span class="t-es">← Inicio</span>
   </a>
+  {!onLegal && (
+    <>
+      &nbsp;·&nbsp;
+      <a href="/legal/" class="pf-link">
+        <span class="t-en">Legal notice</span>
+        <span class="t-fr">Mentions légales</span>
+        <span class="t-kr">Avi legal</span>
+        <span class="t-es">Aviso legal</span>
+      </a>
+    </>
+  )}
 </div>
 <div class="pf-badge">
   <a href="/impact/" class="pf-badge-a">
@@ -19,10 +34,10 @@
 
 <style>
   .pf-home{text-align:center;padding:40px 0 10px;font-size:12px}
-  .pf-link{color: #999999;text-decoration:underline}
+  .pf-link{color:var(--muted,#999999);text-decoration:underline}
   .pf-badge{text-align:center;padding:10px 0 6px}
   .pf-badge-a{display:inline-block}
   .pf-badge-img{width:100px;height:auto}
   .pf-credit{text-align:center;padding:0 0 32px;font-size:11px}
-  .pf-credit-a{color: #999999;text-decoration:none}
+  .pf-credit-a{color:var(--muted,#999999);text-decoration:none}
 </style>
