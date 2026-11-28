@@ -1,23 +1,27 @@
 ---
+import LiveBanner from "../components/LiveBanner.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import PageFooter from "../components/PageFooter.astro";
 import quizQuestions from "../data/quiz-questions.json";
 ---
 
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
   <title>Marine Ecology Quiz — L'Asso-Mer — countdowns.co</title>
   <meta name="description" content="Test your knowledge of Caribbean marine ecosystems with L'Asso-Mer's quiz — no financial contribution needed." />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="/styles/site.css" />
   <style>.t-fr,.t-kr,.t-es{display:none}</style>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: #0a0f0f;
-      color: #e0e0e0;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
       font-size: 14px;
       line-height: 1.6;
       min-height: 100vh;
@@ -28,40 +32,18 @@ import quizQuestions from "../data/quiz-questions.json";
 
     .page { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
 
-    .header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 40px;
-    }
 
-    .back-link { font-size: 12px; color: #999999; text-decoration: underline; }
-    .back-link:hover { color: #999; }
+    .back-link { font-size: 12px; color: var(--muted); text-decoration: underline; }
+    .back-link:hover { color: var(--muted); }
 
-    .lang-group { display: flex; gap: 4px; }
-    .lang-btn {
-      background: transparent;
-      border: 1px solid #555;
-      border-radius: 3px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      padding: 4px 10px;
-      color: #aaa;
-      font-family: inherit;
-      transition: all 0.15s;
-    }
-    .lang-btn:hover { border-color: #888; color: #eee; }
-    .lang-btn.active { background: #0d2a2a; border-color: #0d9488; color: #5eead4; }
 
-    .quiz-page-title { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 6px; }
-    .quiz-page-sub { font-size: 12px; color: #7a9a9a; margin-bottom: 24px; max-width: 640px; }
+    .quiz-page-title { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .quiz-page-sub { font-size: 12px; color: var(--muted); margin-bottom: 24px; max-width: 640px; }
 
     .quiz-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; align-items: center; }
 
     .btn-quiz {
-      background: #0c6f66;
+      background: var(--pg-btn);
       border: none;
       color: #fff;
       font-size: 13px;
@@ -72,13 +54,13 @@ import quizQuestions from "../data/quiz-questions.json";
       font-family: inherit;
       transition: background 0.15s;
     }
-    .btn-quiz:hover { background: #0f766e; }
-    .btn-quiz:disabled { background: #1a3a3a; color: #5a9a90; cursor: default; }
+    .btn-quiz:hover { background: var(--pg-btn-hov); }
+    .btn-quiz:disabled { background: var(--pg-track); color: var(--muted); cursor: default; }
 
     .btn-donate {
       background: transparent;
-      border: 1px solid #0d9488;
-      color: #5eead4;
+      border: 1px solid var(--accent);
+      color: var(--sp-link);
       font-size: 12px;
       font-weight: 700;
       padding: 10px 20px;
@@ -89,14 +71,14 @@ import quizQuestions from "../data/quiz-questions.json";
       text-decoration: none;
       display: inline-block;
     }
-    .btn-donate:hover { background: #0a1a1a; text-decoration: none; }
+    .btn-donate:hover { background: var(--panel); text-decoration: none; }
 
     #quiz-section { display: none; }
     #quiz-section.visible { display: block; }
 
     .quiz-box {
-      background: #0f1a1a;
-      border: 1px solid #1a3a3a;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 6px;
       padding: 24px;
       margin-bottom: 20px;
@@ -109,21 +91,21 @@ import quizQuestions from "../data/quiz-questions.json";
       margin-bottom: 20px;
     }
 
-    .quiz-step { font-size: 11px; color: #5a9a90; text-transform: uppercase; letter-spacing: 0.6px; }
+    .quiz-step { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
     .quiz-dots { display: flex; gap: 4px; }
     .quiz-dot {
       width: 6px; height: 6px;
       border-radius: 50%;
-      background: #1a3a3a;
+      background: var(--pg-track);
       transition: background 0.2s;
     }
-    .quiz-dot.active { background: #0d9488; }
-    .quiz-dot.done { background: #34d399; }
+    .quiz-dot.active { background: var(--accent2); }
+    .quiz-dot.done { background: var(--eA-fg); }
 
     .quiz-question {
       font-size: 15px;
       font-weight: 600;
-      color: #fff;
+      color: var(--text);
       margin-bottom: 20px;
       line-height: 1.5;
     }
@@ -133,14 +115,14 @@ import quizQuestions from "../data/quiz-questions.json";
     .quiz-option {
       -webkit-appearance: none;
       appearance: none;
-      background: #0d1f1f;
-      border: 2px solid #1a3a3a;
+      background: var(--panel);
+      border: 2px solid var(--line);
       border-radius: 8px;
       padding: 20px 24px;
       cursor: pointer;
       font-size: 15px;
       line-height: 1.5;
-      color: #ccc;
+      color: var(--pg-text2);
       text-align: left;
       font-family: inherit;
       transition: border-color 0.15s, background 0.15s, color 0.15s;
@@ -150,32 +132,32 @@ import quizQuestions from "../data/quiz-questions.json";
       align-items: center;
       box-shadow: none;
     }
-    .quiz-option:hover:not(:disabled) { border-color: #0d9488; color: #fff; background: #0f2a2a; }
+    .quiz-option:hover:not(:disabled) { border-color: var(--accent); color: var(--text); background: var(--pg-teal-bg); }
     .quiz-option:active:not(:disabled) { transform: scale(0.985); }
-    .quiz-option.correct { background: #052e1a; border-color: #34d399; color: #34d399; border-width: 2px; }
-    .quiz-option.wrong { background: #1f0808; border-color: #f87171; color: #f87171; border-width: 2px; }
+    .quiz-option.correct { background: var(--eA-bg); border-color: var(--eA-fg); color: var(--eA-fg); border-width: 2px; }
+    .quiz-option.wrong { background: var(--eF-bg); border-color: var(--eF-fg); color: var(--eF-fg); border-width: 2px; }
     .quiz-option:disabled { cursor: default; }
     .quiz-option:disabled:not(.correct):not(.wrong) { opacity: 0.5; }
 
     .quiz-feedback {
       margin-top: 14px;
       font-size: 12px;
-      color: #5eead4;
+      color: var(--sp-link);
       display: none;
       padding: 10px 14px;
-      background: #050f0d;
+      background: var(--panel);
       border-radius: 4px;
-      border: 1px solid #065f46;
+      border: 1px solid var(--eA-bd);
     }
-    .quiz-feedback.wrong-fb { color: #f87171; background: #150505; border-color: #5f1a1a; }
+    .quiz-feedback.wrong-fb { color: var(--eF-fg); background: var(--eF-bg); border-color: var(--eF-bd); }
     .quiz-feedback.visible { display: block; }
 
     .quiz-next {
       display: none;
       margin-top: 14px;
       background: transparent;
-      border: 1px solid #0d9488;
-      color: #5eead4;
+      border: 1px solid var(--accent);
+      color: var(--sp-link);
       padding: 8px 20px;
       border-radius: 4px;
       cursor: pointer;
@@ -183,32 +165,32 @@ import quizQuestions from "../data/quiz-questions.json";
       font-family: inherit;
       transition: all 0.15s;
     }
-    .quiz-next:hover { background: #0a1a1a; }
+    .quiz-next:hover { background: var(--panel); }
     .quiz-next.visible { display: inline-block; }
 
     #quiz-result { display: none; }
     #quiz-result.visible { display: block; }
 
     .result-box {
-      background: #050f0d;
-      border: 1px solid #065f46;
+      background: var(--panel);
+      border: 1px solid var(--eA-bd);
       border-radius: 6px;
       padding: 28px;
       text-align: center;
       margin-bottom: 20px;
     }
 
-    .result-score { font-size: 36px; font-weight: 700; color: #34d399; margin-bottom: 8px; }
-    .result-label { font-size: 13px; color: #5eead4; margin-bottom: 8px; }
-    .result-round-label { font-size: 12px; color: #4a7a70; margin-bottom: 20px; }
+    .result-score { font-size: 36px; font-weight: 700; color: var(--eA-fg); margin-bottom: 8px; }
+    .result-label { font-size: 13px; color: var(--sp-link); margin-bottom: 8px; }
+    .result-round-label { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
     .result-contribution {
       display: inline-block;
-      background: #0a1a1a;
-      border: 1px solid #0d9488;
+      background: var(--panel);
+      border: 1px solid var(--accent);
       border-radius: 4px;
       padding: 8px 20px;
       font-size: 13px;
-      color: #5eead4;
+      color: var(--sp-link);
       margin-bottom: 20px;
     }
 
@@ -216,8 +198,8 @@ import quizQuestions from "../data/quiz-questions.json";
 
     .btn-replay {
       background: transparent;
-      border: 1px solid #1a3a3a;
-      color: #aaa;
+      border: 1px solid var(--line);
+      color: var(--muted);
       padding: 8px 20px;
       border-radius: 4px;
       cursor: pointer;
@@ -225,14 +207,14 @@ import quizQuestions from "../data/quiz-questions.json";
       font-family: inherit;
       transition: all 0.15s;
     }
-    .btn-replay:hover { border-color: #555; color: #eee; }
+    .btn-replay:hover { border-color: var(--pg-line2); color: var(--text); }
 
     #mission-accomplished { display: none; }
     #mission-accomplished.visible { display: block; }
 
     .mission-box {
-      background: #052e1a;
-      border: 1px solid #065f46;
+      background: var(--eA-bg);
+      border: 1px solid var(--eA-bd);
       border-radius: 8px;
       padding: 32px;
       text-align: center;
@@ -240,29 +222,29 @@ import quizQuestions from "../data/quiz-questions.json";
     }
 
     .mission-icon { font-size: 40px; margin-bottom: 12px; }
-    .mission-title { font-size: 20px; font-weight: 700; color: #34d399; margin-bottom: 8px; }
-    .mission-text { font-size: 13px; color: #5eead4; }
-    .mission-text a { color: #5eead4; text-decoration: underline; }
+    .mission-title { font-size: 20px; font-weight: 700; color: var(--eA-fg); margin-bottom: 8px; }
+    .mission-text { font-size: 13px; color: var(--sp-link); }
+    .mission-text a { color: var(--sp-link); text-decoration: underline; }
   </style>
   <style is:global>
     /* Quiz elements created dynamically by ngo-quiz.js — must be global to receive styles */
-    .quiz-dot { width: 8px; height: 8px; border-radius: 50%; background: #1a3a3a; transition: background 0.2s; }
-    .quiz-dot.active { background: #0d9488; }
-    .quiz-dot.done { background: #34d399; }
+    .quiz-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pg-track); transition: background 0.2s; }
+    .quiz-dot.active { background: var(--accent2); }
+    .quiz-dot.done { background: var(--eA-fg); }
 
     .quiz-option {
       -webkit-appearance: none;
       appearance: none;
-      background: #0d1f1f;
-      border: 2px solid #1a3a3a;
+      background: var(--panel);
+      border: 2px solid var(--line);
       border-radius: 10px;
       padding: 0;
       cursor: pointer;
       font-size: 15px;
       line-height: 1.4;
-      color: #ccc;
+      color: var(--pg-text2);
       text-align: left;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-family: var(--font);
       transition: border-color 0.15s, background 0.15s, color 0.15s;
       width: 100%;
       display: flex;
@@ -278,8 +260,8 @@ import quizQuestions from "../data/quiz-questions.json";
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.5px;
-      color: #5a9a90;
-      border-right: 1px solid #1a3a3a;
+      color: var(--muted);
+      border-right: 1px solid var(--line);
       transition: color 0.15s, border-color 0.15s;
     }
     .opt-text {
@@ -288,41 +270,39 @@ import quizQuestions from "../data/quiz-questions.json";
       display: flex;
       align-items: center;
     }
-    .quiz-option:hover:not(:disabled) { border-color: #0d9488; background: #0f2a2a; color: #fff; }
-    .quiz-option:hover:not(:disabled) .opt-letter { color: #5eead4; border-right-color: #0d9488; }
+    .quiz-option:hover:not(:disabled) { border-color: var(--accent); background: var(--pg-teal-bg); color: var(--text); }
+    .quiz-option:hover:not(:disabled) .opt-letter { color: var(--sp-link); border-right-color: var(--accent); }
     .quiz-option:active:not(:disabled) { transform: scale(0.99); }
-    .quiz-option.correct { background: #052e1a; border-color: #34d399; color: #34d399; }
-    .quiz-option.correct .opt-letter { color: #34d399; border-right-color: #34d399; }
-    .quiz-option.wrong { background: #1f0808; border-color: #f87171; color: #f87171; }
-    .quiz-option.wrong .opt-letter { color: #f87171; border-right-color: #f87171; }
+    .quiz-option.correct { background: var(--eA-bg); border-color: var(--eA-fg); color: var(--eA-fg); }
+    .quiz-option.correct .opt-letter { color: var(--eA-fg); border-right-color: var(--eA-fg); }
+    .quiz-option.wrong { background: var(--eF-bg); border-color: var(--eF-fg); color: var(--eF-fg); }
+    .quiz-option.wrong .opt-letter { color: var(--eF-fg); border-right-color: var(--eF-fg); }
     .quiz-option:disabled { cursor: default; }
     .quiz-option:disabled:not(.correct):not(.wrong) { opacity: 0.4; }
   </style>
 </head>
 <body>
+<LiveBanner variant="alert" />
+<SiteHeader />
 <main class="page">
 
-  <div class="header-row">
+  <div class="back-row">
     <a class="back-link" href="/ngo/">
       <span class="t-en">← Back to L'Asso-Mer</span>
       <span class="t-fr">← Retour à L'Asso-Mer</span>
       <span class="t-kr">← Retounen nan L'Asso-Mer</span>
       <span class="t-es">← Volver a L'Asso-Mer</span>
     </a>
-    <div class="lang-group">
-      <button class="lang-btn" data-lang="en" title="English">🇬🇧</button>
-      <button class="lang-btn" data-lang="kr" title="Kréyol">🇭🇹</button>
-      <button class="lang-btn" data-lang="fr" title="Français">🇫🇷</button>
-      <button class="lang-btn" data-lang="es" title="Español">🇪🇸</button>
-    </div>
   </div>
 
-  <div class="quiz-page-title">
+
+
+  <h1 class="quiz-page-title">
     <span class="t-en">🧠 Marine ecology quiz</span>
     <span class="t-fr">🧠 Quiz d'écologie marine</span>
     <span class="t-kr">🧠 Kwiz ekoloji maren</span>
     <span class="t-es">🧠 Quiz de ecología marina</span>
-  </div>
+  </h1>
   <div class="quiz-page-sub">
     <span class="t-en">No financial contribution needed. Every time the community plays 25 passing rounds before the fight ends, the countdown is extended 7 days (up to twice) — more time for both sides.</span>
     <span class="t-fr">Aucune contribution financière requise. Chaque fois que la communauté joue 25 manches réussies avant la fin du fight, le décompte est prolongé de 7 jours (2 fois maximum) — plus de temps pour les deux camps.</span>
@@ -414,6 +394,7 @@ import quizQuestions from "../data/quiz-questions.json";
 
 <div id="quiz-data" hidden data-questions={JSON.stringify(quizQuestions)}></div>
 <script is:inline src="/scripts/ngo-quiz.js" defer></script>
+<script is:inline src="/scripts/theme.js" defer></script>
 <PageFooter />
 </body>
 </html>

@@ -87,3 +87,10 @@ header.site a{color:inherit}
 /* sponsor : remplace style="margin-top:0;" (bloqué par la CSP) ; blog : ligne de retour vers la liste, sous l'en-tête commun */
 .gain-box.gain-box--flush{margin-top:0}
 .back-row{margin:0 0 8px}
+/* pages4.css : jetons ajoutés par le lot 4 (suggestion d'événement, évaluateur, pages ONG) ; s'ajoutent à la fin de /styles/site.css. */
+:root{--pg-btn:#0c6f66;--pg-btn-hov:#0f766e;--pg-track:#1a3a3a;--pg-teal-bd:#0d3d35}
+:root[data-theme="light"]{--pg-btn:#0f766e;--pg-btn-hov:#115e59;--pg-track:#e8f0ee;--pg-teal-bd:#a8ddd4}
+@media (prefers-color-scheme: light){:root[data-theme="auto"]{--pg-btn:#0f766e;--pg-btn-hov:#115e59;--pg-track:#e8f0ee;--pg-teal-bd:#a8ddd4}}
+/* titres devenus <h1> (ONG : quiz et Fight) : même rendu qu'avant */
+h1.quiz-page-title{margin-top:0}
+h1.fight-title{font:inherit;margin:0}

@@ -1,4 +1,6 @@
-var lang = "en";
+var lang = (function () {
+  try { return localStorage.getItem("lang") || "en"; } catch { return "en"; }
+})();
 
 var UI = {
   subtitle:   { en: "Tool provided to attendees to assess an event's environmental impact", fr: "Outil mis à disposition des visiteurs pour évaluer l'impact environnemental d'un événement", kr: "Zoutil mèt a dispozision bann viziter pou évalu impact anviwònman an évènement", es: "Herramienta puesta a disposición de los asistentes para evaluar el impacto ambiental de un evento" },
@@ -153,6 +155,11 @@ function t(key) { return UI[key][lang] || UI[key]["en"]; }
 
 function applyLang() {
   document.documentElement.lang = lang;
+  ["en", "fr", "kr", "es"].forEach(function (l) {   // textes .t-xx de l'en-tête commun
+    document.querySelectorAll(".t-" + l).forEach(function (el) {
+      el.style.display = l === lang ? (el.tagName === "DIV" || el.tagName === "P" ? "block" : "inline") : "none";
+    });
+  });
 
   document.getElementById("ui-subtitle").textContent = t("subtitle");
   document.getElementById("ui-score-label").textContent = t("scoreLabel");
@@ -259,6 +266,7 @@ function renderForm() {
 document.querySelectorAll(".lang-btn").forEach(function(btn) {
   btn.addEventListener("click", function() {
     lang = btn.getAttribute("data-lang");
+    try { localStorage.setItem("lang", lang); } catch { /* stockage indisponible */ }
     applyLang();
   });
 });

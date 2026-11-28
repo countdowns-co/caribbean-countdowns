@@ -1,25 +1,28 @@
 ---
 import LiveBanner from "../components/LiveBanner.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import PageFooter from "../components/PageFooter.astro";
 import ngos from "../data/ngos.json";
 const { ngo } = ngos;
 ---
 
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
   <title>L'Asso-Mer — countdowns.co</title>
   <meta name="description" content="Meet L'Asso-Mer, the Caribbean marine conservation NGO supported by countdowns.co — its actions, community progress and how to contribute." />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="/styles/site.css" />
   <style>.t-fr,.t-kr,.t-es{display:none}</style>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: #0a0f0f;
-      color: #e0e0e0;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
       font-size: 14px;
       line-height: 1.6;
       min-height: 100vh;
@@ -30,40 +33,16 @@ const { ngo } = ngos;
 
     .page { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
 
-    .header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 40px;
-    }
 
-    .back-link { font-size: 12px; color: #999999; text-decoration: underline; }
-    .back-link:hover { color: #999; }
 
-    .lang-group { display: flex; gap: 4px; }
-    .lang-btn {
-      background: transparent;
-      border: 1px solid #555;
-      border-radius: 3px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      padding: 4px 10px;
-      color: #aaa;
-      font-family: inherit;
-      transition: all 0.15s;
-    }
-    .lang-btn:hover { border-color: #888; color: #eee; }
-    .lang-btn.active { background: #0d2a2a; border-color: #0d9488; color: #5eead4; }
 
     /* Hero */
     .ngo-hero {
       display: flex;
       align-items: center;
       gap: 24px;
-      background: #0a1a1a;
-      border: 1px solid #0d3d35;
+      background: var(--panel);
+      border: 1px solid var(--pg-teal-bd);
       border-radius: 8px;
       padding: 28px 32px;
       margin-bottom: 32px;
@@ -85,15 +64,15 @@ const { ngo } = ngos;
       text-transform: uppercase;
       padding: 2px 8px;
       border-radius: 3px;
-      background: #0d2a2a;
-      color: #34d399;
-      border: 1px solid #065f46;
+      background: var(--pg-teal-bg);
+      color: var(--eA-fg);
+      border: 1px solid var(--eA-bd);
       margin-bottom: 8px;
     }
 
-    .ngo-name { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .ngo-name { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
 
-    .ngo-tagline { font-size: 13px; color: #5eead4; }
+    .ngo-tagline { font-size: 13px; color: var(--sp-link); }
 
     /* 3 key elements */
     .key-grid {
@@ -104,8 +83,8 @@ const { ngo } = ngos;
     }
 
     .key-card {
-      background: #0f1a1a;
-      border: 1px solid #1a3a3a;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 6px;
       padding: 20px;
       display: flex;
@@ -115,36 +94,36 @@ const { ngo } = ngos;
     }
 
     .key-icon { font-size: 24px; margin-bottom: 10px; }
-    .key-title { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .key-text { font-size: 12px; color: #7a9a9a; line-height: 1.6; }
+    .key-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .key-text { font-size: 12px; color: var(--muted); line-height: 1.6; }
 
     .key-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; text-align: left; }
-    .key-list li { font-size: 12px; color: #7a9a9a; padding-left: 14px; position: relative; }
-    .key-list li::before { content: '—'; position: absolute; left: 0; color: #0d9488; }
+    .key-list li { font-size: 12px; color: var(--muted); padding-left: 14px; position: relative; }
+    .key-list li::before { content: '—'; position: absolute; left: 0; color: var(--sp-link); }
 
     .id-rows { display: flex; flex-direction: column; gap: 10px; width: 100%; }
     .id-row { display: flex; flex-direction: column; gap: 2px; align-items: center; }
-    .id-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.7px; color: #5a9a90; }
-    .id-value { font-size: 13px; color: #c0d8d8; }
-    .id-link { color: #5eead4; text-decoration: none; }
+    .id-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); }
+    .id-value { font-size: 13px; color: var(--text); }
+    .id-link { color: var(--sp-link); text-decoration: none; }
     .id-link:hover { text-decoration: underline; }
     .id-social { display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap; justify-content: center; }
-    .id-social-link { display: flex; align-items: center; gap: 5px; color: #5eead4; border: 1px solid #1a3a3a; border-radius: 4px; padding: 4px 10px; text-decoration: none; font-size: 11px; font-weight: 600; transition: all 0.15s; }
-    .id-social-link:hover { border-color: #0d9488; background: #0a1a1a; text-decoration: none; }
+    .id-social-link { display: flex; align-items: center; gap: 5px; color: var(--sp-link); border: 1px solid var(--line); border-radius: 4px; padding: 4px 10px; text-decoration: none; font-size: 11px; font-weight: 600; transition: all 0.15s; }
+    .id-social-link:hover { border-color: var(--accent); background: var(--panel); text-decoration: none; }
     .id-social-link svg { flex-shrink: 0; }
 
     /* Divider */
-    .divider { border: none; border-top: 1px solid #1a2e2e; margin: 32px 0; }
+    .divider { border: none; border-top: 1px solid var(--line); margin: 32px 0; }
 
     /* Support actions */
     .action-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
     @media (max-width: 480px) { .action-grid { grid-template-columns: 1fr; } }
-    .action-card { background: #0a1a1a; border: 1px solid #1a3a3a; border-radius: 8px; padding: 20px; display:flex; flex-direction:column; align-items:flex-start; gap: 12px; }
+    .action-card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 20px; display:flex; flex-direction:column; align-items:flex-start; gap: 12px; }
     .action-icon { font-size: 22px; }
-    .action-title { font-size: 14px; font-weight: 700; color: #fff; }
+    .action-title { font-size: 14px; font-weight: 700; color: var(--text); }
     .action-buttons { display:flex; flex-direction:column; gap: 10px; width: 100%; }
-    .btn-action { background: #0c6f66; border: none; color: #fff; font-size: 13px; font-weight: 700; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-family: inherit; text-decoration:none; text-align:center; transition: background 0.15s; display:block; }
-    .btn-action:hover { background: #0f766e; text-decoration:none; }
+    .btn-action { background: var(--pg-btn); border: none; color: #fff; font-size: 13px; font-weight: 700; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-family: inherit; text-decoration:none; text-align:center; transition: background 0.15s; display:block; }
+    .btn-action:hover { background: var(--pg-btn-hov); text-decoration:none; }
 
     @media (max-width: 600px) {
       .ngo-hero { flex-direction: column; align-items: flex-start; }
@@ -152,24 +131,11 @@ const { ngo } = ngos;
   </style>
 </head>
 <body>
-<LiveBanner />
+<LiveBanner variant="alert" />
+<SiteHeader />
 <main class="page">
 
   <!-- Header -->
-  <div class="header-row">
-    <a class="back-link" href="/">
-      <span class="t-en">← Back</span>
-      <span class="t-fr">← Retour</span>
-      <span class="t-kr">← Retounen</span>
-      <span class="t-es">← Volver</span>
-    </a>
-    <div class="lang-group">
-      <button class="lang-btn" data-lang="en" title="English">🇬🇧</button>
-      <button class="lang-btn" data-lang="kr" title="Kréyol">🇭🇹</button>
-      <button class="lang-btn" data-lang="fr" title="Français">🇫🇷</button>
-      <button class="lang-btn" data-lang="es" title="Español">🇪🇸</button>
-    </div>
-  </div>
 
   <!-- NGO Hero -->
   <div class="ngo-hero">
@@ -382,6 +348,7 @@ const { ngo } = ngos;
 </main>
 
 <script is:inline src="/scripts/ngo.js" defer></script>
+<script is:inline src="/scripts/theme.js" defer></script>
 <PageFooter />
 </body>
 </html>

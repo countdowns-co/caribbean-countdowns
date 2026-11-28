@@ -1,22 +1,26 @@
 ---
+import LiveBanner from "../components/LiveBanner.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import PageFooter from "../components/PageFooter.astro";
 ---
 
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
   <title>Support the Fight — L'Asso-Mer — countdowns.co</title>
   <meta name="description" content="Companies vs. Community: report your contribution to L'Asso-Mer and push your side forward in this project's Fight." />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="/styles/site.css" />
   <style>.t-fr,.t-kr,.t-es{display:none}</style>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: #0a0f0f;
-      color: #e0e0e0;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
       font-size: 14px;
       line-height: 1.6;
       min-height: 100vh;
@@ -27,92 +31,68 @@ import PageFooter from "../components/PageFooter.astro";
 
     .page { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
 
-    .header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 40px;
-    }
 
-    .back-link { font-size: 12px; color: #999999; text-decoration: underline; }
-    .back-link:hover { color: #999; }
+    .back-link { font-size: 12px; color: var(--muted); text-decoration: underline; }
+    .back-link:hover { color: var(--muted); }
 
-    .lang-group { display: flex; gap: 4px; }
-    .lang-btn {
-      background: transparent;
-      border: 1px solid #555;
-      border-radius: 3px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      padding: 4px 10px;
-      color: #aaa;
-      font-family: inherit;
-      transition: all 0.15s;
-    }
-    .lang-btn:hover { border-color: #888; color: #eee; }
-    .lang-btn.active { background: #0d2a2a; border-color: #0d9488; color: #5eead4; }
 
-    .divider { border: none; border-top: 1px solid #1a2e2e; margin: 32px 0; }
+    .divider { border: none; border-top: 1px solid var(--line); margin: 32px 0; }
 
     .fight-header { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom: 6px; }
-    .fight-sub { font-size: 12px; color: #5a9a90; margin-bottom: 18px; }
-    .fight-countdown-wrap { display:flex; align-items:center; justify-content:center; gap:10px; background: #0a1a1a; border: 1px solid #0d3d35; border-radius: 6px; padding: 12px; margin-bottom: 20px; }
-    .fight-countdown-label { font-size: 11px; color: #5a9a90; text-transform: uppercase; letter-spacing: 0.5px; }
-    .fight-countdown-time { font-size: 18px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+    .fight-sub { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+    .fight-countdown-wrap { display:flex; align-items:center; justify-content:center; gap:10px; background: var(--panel); border: 1px solid var(--pg-teal-bd); border-radius: 6px; padding: 12px; margin-bottom: 20px; }
+    .fight-countdown-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .fight-countdown-time { font-size: 18px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
     .fight-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
     @media (max-width: 480px) { .fight-grid { grid-template-columns: 1fr; } }
-    .fight-card { background: #0a1a1a; border: 1px solid #1a3a3a; border-radius: 8px; padding: 16px; }
-    .fight-card.leading { border-color: #34d399; box-shadow: 0 0 0 1px #34d399 inset; }
-    .fight-side-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #e0e0e0; margin-bottom: 10px; }
-    .fight-amount { font-size: 22px; font-weight: 700; color: #34d399; font-variant-numeric: tabular-nums; }
-    .fight-goal { font-size: 12px; color: #7a9a9a; font-weight: 400; }
-    .fight-gauge-track { background: #0f2a2a; border-radius: 9px; height: 10px; overflow: hidden; margin: 10px 0 8px; }
-    .fight-gauge-fill { height: 100%; border-radius: 9px; background: linear-gradient(90deg, #0d9488, #34d399); width: 0%; transition: width 0.4s ease; }
-    .fight-meta { font-size: 11px; color: #5a9a90; }
-    .fight-report-cta { display:flex; align-items:center; justify-content:space-between; gap: 12px; flex-wrap: wrap; background: #0a1a1a; border: 1px solid #0d3d35; border-radius: 8px; padding: 16px; margin-bottom: 20px; }
-    .fight-report-cta p { margin:0; font-size:13px; color: #7a9a9a; flex:1; min-width:180px; }
+    .fight-card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+    .fight-card.leading { border-color: var(--eA-fg); box-shadow: 0 0 0 1px #34d399 inset; }
+    .fight-side-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text); margin-bottom: 10px; }
+    .fight-amount { font-size: 22px; font-weight: 700; color: var(--eA-fg); font-variant-numeric: tabular-nums; }
+    .fight-goal { font-size: 12px; color: var(--muted); font-weight: 400; }
+    .fight-gauge-track { background: var(--pg-teal-bg); border-radius: 9px; height: 10px; overflow: hidden; margin: 10px 0 8px; }
+    .fight-gauge-fill { height: 100%; border-radius: 9px; background: linear-gradient(90deg, var(--accent2), var(--eA-fg)); width: 0%; transition: width 0.4s ease; }
+    .fight-meta { font-size: 11px; color: var(--muted); }
+    .fight-report-cta { display:flex; align-items:center; justify-content:space-between; gap: 12px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--pg-teal-bd); border-radius: 8px; padding: 16px; margin-bottom: 20px; }
+    .fight-report-cta p { margin:0; font-size:13px; color: var(--muted); flex:1; min-width:180px; }
     .btn-report { background: #0d9488; color: #06201c; font-weight: 700; font-size: 13px; border: none; border-radius: 5px; padding: 10px 18px; cursor: pointer; white-space: nowrap; }
-    #fight-form { display:none; flex-direction:column; gap:10px; background: #0a1a1a; border: 1px solid #0d3d35; border-radius: 8px; padding: 16px; margin-bottom: 20px; }
+    #fight-form { display:none; flex-direction:column; gap:10px; background: var(--panel); border: 1px solid var(--pg-teal-bd); border-radius: 8px; padding: 16px; margin-bottom: 20px; }
     #fight-form.visible { display:flex; }
-    #fight-form label { font-size: 11px; color: #5a9a90; text-transform: uppercase; letter-spacing: 0.5px; }
+    #fight-form label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
     #fight-form > div:not(.fight-side-choice) { display:flex; flex-direction:column; gap: 6px; }
-    #fight-form input, #fight-form textarea { background: #1a1a1a; border: 1px solid #333; border-radius: 4px; color: #fff; font-family: inherit; font-size: 13px; padding: 8px 10px; width: 100%; }
-    #fight-form .fight-side-choice { display:flex; gap: 14px; font-size: 13px; color: #e0e0e0; }
+    #fight-form input, #fight-form textarea { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; color: var(--text); font-family: inherit; font-size: 13px; padding: 8px 10px; width: 100%; }
+    #fight-form .fight-side-choice { display:flex; gap: 14px; font-size: 13px; color: var(--text); }
     #fight-form button[type=submit] { background: #0d9488; color: #06201c; font-weight: 700; border: none; border-radius: 5px; padding: 10px; cursor: pointer; }
     .fight-form-msg { font-size: 12px; }
-    .fight-form-msg.visible { color: #34d399; }
-    .fight-form-msg.visible.error { color: #f0a0a0; }
-    .fight-history-title { font-size: 13px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
-    .fight-history-row { display:flex; align-items:center; justify-content:space-between; gap:10px; background: #0a1a1a; border: 1px solid #1a3a3a; border-radius: 6px; padding: 10px 14px; font-size: 12px; margin-bottom: 8px; }
+    .fight-form-msg.visible { color: var(--eA-fg); }
+    .fight-form-msg.visible.error { color: var(--eF-fg); }
+    .fight-history-title { font-size: 13px; font-weight: 700; color: var(--text); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+    .fight-history-row { display:flex; align-items:center; justify-content:space-between; gap:10px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; font-size: 12px; margin-bottom: 8px; }
   </style>
 </head>
 <body>
+<LiveBanner variant="alert" />
+<SiteHeader />
 <main class="page">
 
-  <div class="header-row">
+  <div class="back-row">
     <a class="back-link" href="/ngo/">
       <span class="t-en">← Back to L'Asso-Mer</span>
       <span class="t-fr">← Retour à L'Asso-Mer</span>
       <span class="t-kr">← Retounen nan L'Asso-Mer</span>
       <span class="t-es">← Volver a L'Asso-Mer</span>
     </a>
-    <div class="lang-group">
-      <button class="lang-btn" data-lang="en" title="English">🇬🇧</button>
-      <button class="lang-btn" data-lang="kr" title="Kréyol">🇭🇹</button>
-      <button class="lang-btn" data-lang="fr" title="Français">🇫🇷</button>
-      <button class="lang-btn" data-lang="es" title="Español">🇪🇸</button>
-    </div>
   </div>
 
+
+
   <div class="fight-header">
-    <span class="fight-title">
+    <h1 class="fight-title">
       <span class="t-en">⚔️ The Fight — Project <span id="fight-season-num">1</span></span>
       <span class="t-fr">⚔️ Le Fight — Projet <span id="fight-season-num-fr">1</span></span>
       <span class="t-kr">⚔️ Konba a — Pwojè <span id="fight-season-num-kr">1</span></span>
       <span class="t-es">⚔️ La Pelea — Proyecto <span id="fight-season-num-es">1</span></span>
-    </span>
+    </h1>
   </div>
   <div class="fight-sub">
     <span class="t-en">Companies vs. Community: who will support L'Asso-Mer the most before the countdown ends?</span>
@@ -240,6 +220,7 @@ import PageFooter from "../components/PageFooter.astro";
 </main>
 
 <script is:inline src="/scripts/ngo-support.js" defer></script>
+<script is:inline src="/scripts/theme.js" defer></script>
 <PageFooter />
 </body>
 </html>

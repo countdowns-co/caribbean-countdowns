@@ -1,20 +1,23 @@
 ---
 import LiveBanner from "../components/LiveBanner.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import PageFooter from "../components/PageFooter.astro";
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eco Evaluator — countdowns.co</title>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="/styles/site.css" />
   <style is:global>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: #0a0f0f;
-      color: #e0e0e0;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
       font-size: 14px;
       line-height: 1.6;
       min-height: 100vh;
@@ -22,15 +25,6 @@ import PageFooter from "../components/PageFooter.astro";
 
     .page { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
 
-    .back-link {
-      display: inline-block;
-      font-size: 12px;
-      color: #999999;
-      text-decoration: none;
-      margin-bottom: 28px;
-      letter-spacing: 0.3px;
-    }
-    .back-link:hover { color: #888; }
 
     .top-row {
       display: flex;
@@ -41,31 +35,15 @@ import PageFooter from "../components/PageFooter.astro";
     }
 
     h1 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
-    .subtitle { font-size: 13px; color: #999999; }
+    .subtitle { font-size: 13px; color: var(--muted); }
 
-    .lang-group { display: flex; gap: 4px; flex-shrink: 0; }
-    .lang-btn {
-      background: transparent;
-      border: 1px solid #333;
-      border-radius: 3px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      padding: 4px 10px;
-      color: #999999;
-      font-family: inherit;
-      transition: all 0.15s;
-    }
-    .lang-btn:hover { border-color: #888; color: #eee; }
-    .lang-btn.active { background: #0d2a2a; border-color: #0d9488; color: #5eead4; }
 
     .score-panel {
       display: flex;
       align-items: center;
       gap: 24px;
-      background: #0d1a1a;
-      border: 1px solid #1a3030;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 8px;
       padding: 20px 24px;
       margin-bottom: 32px;
@@ -86,29 +64,29 @@ import PageFooter from "../components/PageFooter.astro";
       flex-shrink: 0;
       transition: all 0.2s;
     }
-    .grade-score-sub { font-size: 10px; font-weight: 600; margin-top: 2px; opacity: 0.8; }
+    .grade-score-sub { font-size: 10px; font-weight: 600; margin-top: 2px; }
 
-    .grade-A { color: #4ade80; background: #0d2a0d; border-color: #166534; }
-    .grade-B { color: #a3e635; background: #1a2a08; border-color: #365314; }
-    .grade-C { color: #facc15; background: #2a1f00; border-color: #78350f; }
-    .grade-D { color: #fb923c; background: #2a1200; border-color: #7c2d12; }
-    .grade-F { color: #f87171; background: #2a0000; border-color: #7f1d1d; }
+    .grade-A { color: var(--eA-fg); background: var(--eA-bg); border-color: var(--eA-bd); }
+    .grade-B { color: var(--eB-fg); background: var(--eB-bg); border-color: var(--eB-bd); }
+    .grade-C { color: var(--eC-fg); background: var(--eC-bg); border-color: var(--eC-bd); }
+    .grade-D { color: var(--eD-fg); background: var(--eD-bg); border-color: var(--eD-bd); }
+    .grade-F { color: var(--eF-fg); background: var(--eF-bg); border-color: var(--eF-bd); }
 
     .score-details { flex: 1; }
     .score-number { font-size: 32px; font-weight: 700; line-height: 1; }
-    .score-suffix { font-size: 16px; color: #999999; }
-    .score-label { font-size: 12px; color: #999999; margin-top: 2px; }
+    .score-suffix { font-size: 16px; color: var(--muted); }
+    .score-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .score-progress {
       margin-top: 10px;
       height: 6px;
-      background: #1a2a2a;
+      background: var(--panel);
       border-radius: 3px;
       overflow: hidden;
     }
     .score-progress-fill {
       width: 0;
       height: 100%;
-      background: #0d9488;
+      background: var(--accent2);
       border-radius: 3px;
       transition: width 0.3s;
     }
@@ -118,7 +96,7 @@ import PageFooter from "../components/PageFooter.astro";
       flex-direction: column;
       gap: 3px;
       font-size: 11px;
-      color: #999999;
+      color: var(--muted);
     }
     .legend-row { display: flex; gap: 6px; align-items: center; }
     .legend-pip {
@@ -129,11 +107,11 @@ import PageFooter from "../components/PageFooter.astro";
       padding: 1px 4px;
       border-radius: 2px;
     }
-    .pip-A { color: #4ade80; background: #0d2a0d; }
-    .pip-B { color: #a3e635; background: #1a2a08; }
-    .pip-C { color: #facc15; background: #2a1f00; }
-    .pip-D { color: #fb923c; background: #2a1200; }
-    .pip-F { color: #f87171; background: #2a0000; }
+    .pip-A { color: var(--eA-fg); background: var(--eA-bg); }
+    .pip-B { color: var(--eB-fg); background: var(--eB-bg); }
+    .pip-C { color: var(--eC-fg); background: var(--eC-bg); }
+    .pip-D { color: var(--eD-fg); background: var(--eD-bg); }
+    .pip-F { color: var(--eF-fg); background: var(--eF-bg); }
 
     .category { margin-bottom: 28px; }
 
@@ -143,26 +121,26 @@ import PageFooter from "../components/PageFooter.astro";
       gap: 8px;
       margin-bottom: 12px;
       padding-bottom: 8px;
-      border-bottom: 1px solid #1a2a2a;
+      border-bottom: 1px solid var(--line);
     }
     .category-icon { font-size: 16px; }
     .category-name { font-size: 14px; font-weight: 700; flex: 1; }
     .category-tally {
       font-size: 12px;
-      color: #999999;
-      font-family: 'Courier New', monospace;
+      color: var(--muted);
+      font-family: var(--font);
     }
     .cat-bar-track {
       width: 80px;
       height: 4px;
-      background: #1a2a2a;
+      background: var(--panel);
       border-radius: 2px;
       overflow: hidden;
     }
     .cat-bar-fill {
       width: 0;
       height: 100%;
-      background: #0d9488;
+      background: var(--accent2);
       border-radius: 2px;
       transition: width 0.2s;
     }
@@ -172,64 +150,57 @@ import PageFooter from "../components/PageFooter.astro";
       align-items: flex-start;
       gap: 12px;
       padding: 10px 0;
-      border-bottom: 1px solid #0f1e1e;
+      border-bottom: 1px solid var(--line);
       cursor: pointer;
     }
     .criterion:last-child { border-bottom: none; }
-    .criterion:hover { background: #0d1515; margin: 0 -8px; padding-left: 8px; padding-right: 8px; border-radius: 4px; }
+    .criterion:hover { background: var(--panel); margin: 0 -8px; padding-left: 8px; padding-right: 8px; border-radius: 4px; }
 
     .criterion input[type="checkbox"] {
       width: 18px;
       height: 18px;
       flex-shrink: 0;
       margin-top: 2px;
-      accent-color: #0d9488;
+      accent-color: var(--accent2);
       cursor: pointer;
     }
 
     .criterion-body { flex: 1; }
-    .criterion-label { font-size: 13px; color: #ccc; margin-bottom: 2px; }
-    .criterion-tip { font-size: 11px; color: #999999; line-height: 1.4; }
+    .criterion-label { font-size: 13px; color: var(--pg-text2); margin-bottom: 2px; }
+    .criterion-tip { font-size: 11px; color: var(--muted); line-height: 1.4; }
 
-    .criterion.checked .criterion-label { color: #5eead4; }
+    .criterion.checked .criterion-label { color: var(--sp-link); }
 
     .reset-row {
       margin-top: 32px;
       padding-top: 20px;
-      border-top: 1px solid #1a2a2a;
+      border-top: 1px solid var(--line);
       text-align: right;
     }
 
     .reset-btn {
       background: transparent;
-      border: 1px solid #2a1a1a;
+      border: 1px solid var(--line);
       border-radius: 4px;
-      color: #999999;
+      color: var(--muted);
       cursor: pointer;
       font-family: inherit;
       font-size: 12px;
       padding: 5px 14px;
       transition: all 0.15s;
     }
-    .reset-btn:hover { border-color: #555; color: #888; }
+    .reset-btn:hover { border-color: var(--pg-line2); color: var(--muted); }
   </style>
 </head>
 <body>
-<LiveBanner />
+<LiveBanner variant="alert" />
+<SiteHeader />
 <main class="page">
-
-  <a class="back-link" href="/">Countdowns</a>
 
   <div class="top-row">
     <div>
       <h1>♻️ Eco Evaluator</h1>
       <p class="subtitle" id="ui-subtitle"></p>
-    </div>
-    <div class="lang-group">
-      <button class="lang-btn active" data-lang="en">EN</button>
-      <button class="lang-btn" data-lang="fr">FR</button>
-      <button class="lang-btn" data-lang="kr">KR</button>
-      <button class="lang-btn" data-lang="es">ES</button>
     </div>
   </div>
 
@@ -261,6 +232,7 @@ import PageFooter from "../components/PageFooter.astro";
 </main>
 
 <script is:inline src="/scripts/eco-evaluator.js" defer></script>
+<script is:inline src="/scripts/theme.js" defer></script>
 <PageFooter />
 </body>
 </html>
