@@ -40,16 +40,17 @@ import PageFooter from "../../components/PageFooter.astro";
 
     .featured {
       display: block; background: var(--panel); border: 1px solid var(--line);
-      border-left: 4px solid var(--pg-tone-lime); border-radius: 8px; padding: 26px 28px;
+      border-left: 4px solid var(--ft, var(--pg-tone-lime)); border-radius: 8px; padding: 26px 28px;
       margin-bottom: 28px; position: relative; overflow: hidden;
       transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
     }
     .featured::before {
       content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: radial-gradient(120% 90% at 0% 0%, var(--pg-tone-lime) 0%, transparent 60%);
+      background: radial-gradient(120% 90% at 0% 0%, var(--ft, var(--pg-tone-lime)) 0%, transparent 60%);
       opacity: 0.10;
     }
-    .featured:hover { transform: translateY(-2px); border-color: var(--eB-bd); border-left-color: var(--pg-tone-lime); box-shadow: 0 8px 24px #00000066; }
+    .featured:hover { transform: translateY(-2px); border-color: var(--eB-bd); border-left-color: var(--ft, var(--pg-tone-lime)); box-shadow: 0 8px 24px #00000066; }
+    .featured[data-tone="amber"] { --ft: var(--pg-tone-amber); }
     .featured-label { font-size: 10px; font-weight: 800; color: var(--eB-fg); letter-spacing: 1.2px; margin-bottom: 10px; }
     .featured-icon { position: absolute; right: 24px; top: 22px; font-size: 34px; }
     .featured-title { font-size: 19px; font-weight: 800; color: var(--text); line-height: 1.35; margin-bottom: 8px; padding-right: 56px; }
@@ -102,28 +103,28 @@ import PageFooter from "../../components/PageFooter.astro";
       <span class="t-fr">Guides saisonniers des événements caribéens — écrits à partir de nos propres données.</span>
     </p>
 
-    <a class="featured" href="/blog/why-organize-eco-friendly-event/">
+    <a class="featured" data-tone="amber" href="/blog/top-carnivals-year-end-2026/">
       <div class="featured-label">
-        <span class="t-en">LATEST — JULY 2026</span>
-        <span class="t-fr">DERNIER — JUILLET 2026</span>
+        <span class="t-en">LATEST — NOVEMBER 2026</span>
+        <span class="t-fr">DERNIER — NOVEMBRE 2026</span>
       </div>
-      <span class="featured-icon">🌱</span>
+      <span class="featured-icon">🎭</span>
       <div class="featured-title">
-        <span class="t-en">Eco-Friendly Events in the Caribbean: Why They're Worth It</span>
-        <span class="t-fr">Événements éco-responsables dans la Caraïbe : pourquoi ça vaut le coup</span>
+        <span class="t-en">The 4 Caribbean carnivals to end the year 2026 in style</span>
+        <span class="t-fr">Les 4 carnavals caribéens pour finir l'année 2026</span>
       </div>
       <div class="featured-desc">
-        <span class="t-en">Cost, law, sponsors, audience demand, resilience and community — seven reasons Caribbean organisers go green.</span>
-        <span class="t-fr">Coût, loi, sponsors, attentes du public, résilience et communauté — sept raisons pour les organisateurs.</span>
+        <span class="t-en">Sugar Mas, Montserrat, the Crucian Christmas Festival and Junkanoo — dates, highlights and links for the carnivals that close the year.</span>
+        <span class="t-fr">Sugar Mas, Montserrat, le Crucian Christmas Festival et Junkanoo — dates, temps forts et liens des carnavals qui closent l'année.</span>
       </div>
       <div class="featured-meta">
         <span>
-          <span class="t-en">FOR ORGANIZERS</span>
-          <span class="t-fr">POUR ORGANISATEURS</span>
+          <span class="t-en">FOR ATTENDEES</span>
+          <span class="t-fr">POUR PARTICIPANTS</span>
         </span>
         <span>
-          <span class="t-en">5 MIN READ</span>
-          <span class="t-fr">5 MIN DE LECTURE</span>
+          <span class="t-en">4 MIN READ</span>
+          <span class="t-fr">4 MIN DE LECTURE</span>
         </span>
         <span class="go">
           <span class="t-en">READ →</span>
@@ -144,6 +145,27 @@ import PageFooter from "../../components/PageFooter.astro";
     </div>
 
     <div class="tiles">
+
+      <a class="tile" data-c="attendees" href="/blog/top-carnivals-year-end-2026/" data-tone="amber">
+        <span class="tile-title"><span class="ico">🎭</span>
+          <span class="t-en">The 4 Caribbean carnivals to end the year 2026 in style</span>
+          <span class="t-fr">Les 4 carnavals caribéens pour finir l'année 2026</span>
+        </span>
+        <span class="tag tag-attendees">
+          <span class="t-en">FOR ATTENDEES</span>
+          <span class="t-fr">POUR PARTICIPANTS</span>
+        </span>
+        <span class="tile-meta">
+          <span>
+            <span class="t-en">November 2026 · 4 min</span>
+            <span class="t-fr">Novembre 2026 · 4 min</span>
+          </span>
+          <span class="go">
+            <span class="t-en">READ →</span>
+            <span class="t-fr">LIRE →</span>
+          </span>
+        </span>
+      </a>
 
       <a class="tile" data-c="organizers" href="/blog/why-organize-eco-friendly-event/" data-tone="lime">
         <span class="tile-title"><span class="ico">🌱</span>
@@ -221,27 +243,6 @@ import PageFooter from "../../components/PageFooter.astro";
           <span>
             <span class="t-en">July 2026 · 3 min</span>
             <span class="t-fr">Juillet 2026 · 3 min</span>
-          </span>
-          <span class="go">
-            <span class="t-en">READ →</span>
-            <span class="t-fr">LIRE →</span>
-          </span>
-        </span>
-      </a>
-
-      <a class="tile" data-c="attendees" href="/blog/top-carnivals-year-end-2026/" data-tone="amber">
-        <span class="tile-title"><span class="ico">🎭</span>
-          <span class="t-en">The 4 Caribbean carnivals to end the year 2026 in style</span>
-          <span class="t-fr">Les 4 carnavals caribéens pour finir l'année 2026</span>
-        </span>
-        <span class="tag tag-attendees">
-          <span class="t-en">FOR ATTENDEES</span>
-          <span class="t-fr">POUR PARTICIPANTS</span>
-        </span>
-        <span class="tile-meta">
-          <span>
-            <span class="t-en">November 2026 · 4 min</span>
-            <span class="t-fr">Novembre 2026 · 4 min</span>
           </span>
           <span class="go">
             <span class="t-en">READ →</span>
