@@ -1,0 +1,21 @@
+---
+// En-tête commun des pages : marque, proposition d'événement, langues, thème (même rendu que l'accueil).
+// Une page qui l'utilise doit aussi charger /styles/site.css (feuille liée dans <head>), /scripts/lang.js et /scripts/theme.js,
+// et placer <LiveBanner variant="alert" /> juste avant. Les boutons de langue sont pilotés par lang.js (classe .lang-btn, data-lang).
+---
+<header class="site">
+  <div class="wrap site-in">
+    <a class="brand" href="/">Caribbean</a>
+    <div class="sp"></div>
+    <a class="addlink" href="/suggest-event/">
+      <span class="t-en">+ Suggest an event</span><span class="t-fr">+ Proposer un événement</span><span class="t-kr">+ Pwopoze yon evènman</span><span class="t-es">+ Sugerir un evento</span>
+    </a>
+    <div class="lang-group">
+      <button class="lang-btn" data-lang="en" title="English">🇬🇧</button>
+      <button class="lang-btn" data-lang="kr" title="Kréyol">🇭🇹</button>
+      <button class="lang-btn" data-lang="fr" title="Français">🇫🇷</button>
+      <button class="lang-btn" data-lang="es" title="Español">🇪🇸</button>
+    </div>
+    <button id="themeBtn" class="theme-btn" type="button" aria-label="Theme" title="Theme: auto">◐</button>
+  </div>
+</header>
