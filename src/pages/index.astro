@@ -95,7 +95,7 @@ let imageIndex = 0;
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
   <title>countdowns.co — Caribbean</title>
-  <meta name="description" content="Live countdowns to Caribbean festivals, carnivals and regattas — dates, tickets and eco scores for 75+ events across the Caribbean, in 4 languages." />
+  <meta name="description" content="Live countdowns to the Caribbean events worth showing up for: sport, festivals, carnivals, sailing, culture and art. Each one eco-scored to evaluate its care for the islands." />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin />
   <style>.t-fr,.t-kr,.t-es{display:none}</style>
   <style is:global>
@@ -150,6 +150,8 @@ let imageIndex = 0;
     .hero h1{font-size:clamp(28px,3.6vw,52px);line-height:1.05;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
     .hero h1 em{font-style:normal;color:var(--accent)}
     .hero p{color:var(--muted);max-width:640px;margin:0;font-size:17px}
+    .hero .act{color:var(--text);font-size:clamp(18px,2vw,24px);font-weight:700;line-height:1.25;margin:0 0 10px}
+    .hero .act a{color:var(--sp-link);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
     .cmap{margin:0}
     .cmap svg{width:100%;height:auto;display:block}
     .cmap figcaption{font-size:11px;color:var(--muted);text-align:right;margin-top:4px;letter-spacing:.04em}
@@ -264,7 +266,7 @@ let imageIndex = 0;
       .count{margin-left:0}
     }
     @media (max-width:560px){
-      .hero{padding:30px 0 20px}.hero p{font-size:15px}
+      .hero{padding:30px 0 20px}.hero p{font-size:15px}.hero .act{font-size:18px}
       .sponsor .logos{margin-left:0}.addlink{display:none}
     }
     @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}.dcard.islive,.dcard.islive .dcd-v,.dlive{animation:none}.cmap .pulse{animation:none;opacity:.35;transform:scale(2)}.cmap .pulse.p2{display:none}}
@@ -315,16 +317,22 @@ let imageIndex = 0;
             </div>
           </div>
           <h1>
-            <span class="t-en">Every Caribbean event, <em>counting down.</em></span>
-            <span class="t-fr">Tous les événements de la Caraïbe, <em>en compte à rebours.</em></span>
-            <span class="t-kr">Tout evènman Karayib, <em>ap konte a rebò.</em></span>
-            <span class="t-es">Todos los eventos del Caribe, <em>en cuenta regresiva.</em></span>
+            <span class="t-en">The Caribbean events worth showing up for, <em>counting down.</em></span>
+            <span class="t-fr">Les événements caribéens qui valent le déplacement, <em>en compte à rebours.</em></span>
+            <span class="t-kr">Evènman Karayib ki vo deplasman an, <em>ap konte a rebò.</em></span>
+            <span class="t-es">Los eventos del Caribe que valen el viaje, <em>en cuenta regresiva.</em></span>
           </h1>
+          <p class="act">
+            <span class="t-en">Pick one. Show up. <a href="/support/">Give back.</a></span>
+            <span class="t-fr">Choisissez-en un. Venez. <a href="/support/">Rendez un peu.</a></span>
+            <span class="t-kr">Chwazi youn. Vini. <a href="/support/">Bay yon bagay an retou.</a></span>
+            <span class="t-es">Elige uno. Asiste. <a href="/support/">Devuelve algo.</a></span>
+          </p>
           <p>
-            <span class="t-en">Dates, free-to-watch broadcasts and eco scores for music, carnival, sailing and culture across the islands. In four languages.</span>
-            <span class="t-fr">Dates, diffusions gratuites et notes écologiques pour la musique, le carnaval, la voile et la culture à travers les îles. En quatre langues.</span>
-            <span class="t-kr">Dat, difizyon gratis ak nòt ekolojik pou mizik, kanaval, vwal ak kilti atravè tout zile yo. An kat lang.</span>
-            <span class="t-es">Fechas, transmisiones gratuitas y notas ecológicas de música, carnaval, vela y cultura en las islas. En cuatro idiomas.</span>
+            <span class="t-en">Sport, Festival, Carnival, Sailing, Culture, Art and more! Each one eco-scored to evaluate their care for the islands.</span>
+            <span class="t-fr">Sport, festival, carnaval, voile, culture, art et plus encore ! Chacun reçoit une note écologique qui évalue son respect des îles.</span>
+            <span class="t-kr">Espò, festival, kanaval, vwal, kilti, atizay ak plis ankò ! Chak youn resevwa yon nòt ekolojik ki evalye jan li pran swen zile yo.</span>
+            <span class="t-es">Deporte, festival, carnaval, vela, cultura, arte y más. Cada uno con una nota ecológica que evalúa su cuidado de las islas.</span>
           </p>
         </div>
         <CaribbeanMap stats={stats} />

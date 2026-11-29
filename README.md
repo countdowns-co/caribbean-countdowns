@@ -1,6 +1,6 @@
 # 🌴 Caribbean Countdowns
 
-Countdown timers to festival application deadlines across the Caribbean and French Guiana — with NGO support, sustainability scoring and a Caribbean natural ecosystem quiz.
+Live countdowns to the Caribbean events worth showing up for — sport, festivals, carnivals, sailing, culture and art, each one eco-scored — with NGO support and a Caribbean natural ecosystem quiz.
 
 **Live site → [caribbean.countdowns.co](https://caribbean.countdowns.co)**
 
