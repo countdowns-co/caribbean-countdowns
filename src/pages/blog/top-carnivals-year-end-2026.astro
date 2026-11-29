@@ -67,14 +67,15 @@ import PageFooter from "../../components/PageFooter.astro";
     }
     .carnival-loc { color: var(--muted); }
     .carnival p { color: var(--muted); margin-bottom: 10px; }
-    .carnival-links { font-size: 13px; display: flex; gap: 16px; }
-    .carnival-links a { color: var(--sp-link); font-weight: 600; }
+    .carnival-links { font-size: 13px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .carnival-links a { color: var(--sp-link); font-weight: 700; border: 1px solid var(--accent); background: var(--panel); border-radius: 6px; padding: 6px 12px; }
+    .carnival-links a:hover { text-decoration: underline; text-underline-offset: 3px; border-color: var(--sp-link); }
 
     .cta {
       background: var(--panel); border: 1px solid var(--accent); border-radius: 8px;
       padding: 20px 24px; margin-top: 40px; font-size: 14px; color: var(--pg-text2);
     }
-    .cta a { color: var(--sp-link); font-weight: 700; }
+    .cta a { color: var(--sp-link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   </style>
 </head>
 
@@ -128,10 +129,10 @@ import PageFooter from "../../components/PageFooter.astro";
         <span class="carnival-loc">· Basseterre, Saint Kitts &amp; Nevis</span>
       </div>
       <p>
-        <span class="t-en">The 55th Sugar Mas is St. Kitts' Christmas carnival season: calypso and soca competitions, then J'ouvert on Boxing Day and the Grand Parade on New Year's Day. The first of the five to start.</span>
-        <span class="t-fr">La 55e édition du Sugar Mas est la saison carnavalesque de Noël de Saint-Christophe : concours de calypso et de soca, puis J'ouvert le lendemain de Noël et Grande Parade le jour de l'An. La première des cinq à démarrer.</span>
-        <span class="t-kr">55yèm Sugar Mas la se sezon kanaval Nwèl Sen-Kristòf : konkou kalipso ak soca, answit J'ouvert lendemen Nwèl epi Gran Parad jou premye janvye a. Premye nan senk yo ki kòmanse.</span>
-        <span class="t-es">El 55.º Sugar Mas es la temporada de carnaval navideña de San Cristóbal: concursos de calipso y soca, luego el J'ouvert el día de San Esteban y el Gran Desfile el día de Año Nuevo. La primera de las cinco en arrancar.</span>
+        <span class="t-en">The 55th Sugar Mas is St. Kitts' Christmas carnival season: calypso and soca competitions, then J'ouvert on Boxing Day and the Grand Parade on New Year's Day. The first of the four to start.</span>
+        <span class="t-fr">La 55e édition du Sugar Mas est la saison carnavalesque de Noël de Saint-Christophe : concours de calypso et de soca, puis J'ouvert le lendemain de Noël et Grande Parade le jour de l'An. La première des quatre à démarrer.</span>
+        <span class="t-kr">55yèm Sugar Mas la se sezon kanaval Nwèl Sen-Kristòf : konkou kalipso ak soca, answit J'ouvert lendemen Nwèl epi Gran Parad jou premye janvye a. Premye nan kat yo ki kòmanse.</span>
+        <span class="t-es">El 55.º Sugar Mas es la temporada de carnaval navideña de San Cristóbal: concursos de calipso y soca, luego el J'ouvert el día de San Esteban y el Gran Desfile el día de Año Nuevo. La primera de las cuatro en arrancar.</span>
       </p>
       <div class="carnival-links">
         <a href="https://skncarnival.com" target="_blank" rel="noopener noreferrer">skncarnival.com ↗</a>
