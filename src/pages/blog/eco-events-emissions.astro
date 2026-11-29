@@ -39,7 +39,6 @@ import PageFooter from "../../components/PageFooter.astro";
     .intro { font-size: 15px; color: var(--pg-text2); margin-bottom: 12px; }
     .crit { scroll-margin-top: 20px; padding: 22px 0; border-top: 1px solid var(--line); }
     .crit h2.sub { font-size: 19px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
-    .crit h2.sub .ic { margin-right: 8px; }
     .why { font-size: 13px; color: var(--sp-link); background: var(--panel); border-left: 2px solid var(--accent); padding: 8px 12px; border-radius: 4px; margin-bottom: 12px; }
     .crit p { color: var(--muted); margin-bottom: 12px; }
     .menu { list-style: none; margin: 6px 0 8px; }
@@ -48,7 +47,8 @@ import PageFooter from "../../components/PageFooter.astro";
     .menu li em { color: var(--muted); font-style: italic; }
     .rule { font-size: 13px; color: var(--sp-link); margin-top: 8px; }
     .cta { background: var(--panel); border: 1px solid var(--accent); border-radius: 8px; padding: 18px 22px; margin-top: 32px; font-size: 14px; color: var(--pg-text2); }
-    .cta a { color: var(--sp-link); font-weight: 700; }
+    .intro a, .crit a, .menu a { color: var(--sp-link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .cta a { color: var(--sp-link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   </style>
 </head>
 
@@ -74,8 +74,8 @@ import PageFooter from "../../components/PageFooter.astro";
     </div>
 
     <h1>
-      <span class="t-en">💨 Cutting event emissions in the Caribbean</span>
-      <span class="t-fr">💨 Réduire les émissions d'un événement dans la Caraïbe</span>
+      <span class="t-en">Cutting event emissions in the Caribbean</span>
+      <span class="t-fr">Réduire les émissions d'un événement dans la Caraïbe</span>
     </h1>
     <p class="intro">
       <span class="t-en">Emissions are the biggest, most visible lever — and the one attendees judge you on. Five things move the needle: how the crowd travels, how you power the site of the event, who headlines, what's on the plates and what you offset. Attendee transport dwarfs the rest.</span>
@@ -83,7 +83,7 @@ import PageFooter from "../../components/PageFooter.astro";
     </p>
 
     <section class="crit" id="attendeeTransport">
-      <h2 class="sub"><span class="ic">🚗</span><span class="t-en">Shared attendee transport</span><span class="t-fr">Transport partagé du public</span></h2>
+      <h2 class="sub"><span class="t-en">Shared attendee transport</span><span class="t-fr">Transport partagé du public</span></h2>
       <div class="why">
         <span class="t-en">Fan travel generates ~38× more CO₂ than artist travel, hotels and gear combined (REVERB, 2024) — the single highest-impact item on the whole list.</span>
         <span class="t-fr">Le transport du public génère ~38× plus de CO₂ que les déplacements des artistes, l'hébergement et le matériel réunis (REVERB, 2024) — l'élément le plus impactant de toute la liste.</span>
@@ -93,12 +93,12 @@ import PageFooter from "../../components/PageFooter.astro";
         <span class="t-fr">Organiser sans communiquer échoue (chacun vient en voiture solo) ; communiquer sans organiser échoue (un plan sans service est une promesse vide). Faites donc les deux : mettez en place au moins une option, puis affichez-la sur chaque billet, le site et les réseaux. Partenaires concrets :</span>
       </p>
       <ul class="menu">
-        <li><span class="t-en">🚗 <b>Carsharing</b> — arrange an event code / drop-off zone with a local operator.</span><span class="t-fr">🚗 <b>Autopartage</b> — mettez en place un code événement / une zone de dépose avec un opérateur local.</span></li>
-        <li><span class="t-en">🚕 <b>Taxi / VTC</b> — negotiate a group flat rate + a signposted pickup point with a co-op or VTC; print the number on tickets.</span><span class="t-fr">🚕 <b>Taxi / VTC</b> — négociez un forfait de groupe + un point de prise en charge signalé avec une coopérative ou un VTC ; imprimez le numéro sur les billets.</span></li>
-        <li><span class="t-en">🚌 <b>Shuttle</b> — charter a bus company for loops from relay car parks / town centres.</span><span class="t-fr">🚌 <b>Navette</b> — affrétez un autocariste pour des rotations depuis des parkings relais / centres-villes.</span></li>
-        <li><span class="t-en">👥 <b>Carpool</b> — open an event page on a local carpool platform or a simple shared form / group and reserve the best-placed parking for full cars.</span><span class="t-fr">👥 <b>Covoiturage</b> — créez une page événement sur une plateforme locale ou un simple formulaire / groupe partagé, et réservez les meilleures places aux voitures pleines.</span></li>
-        <li><span class="t-en">🚈 <b>Public transit</b> — ask the island bus network for extra or late event-day service, or bundle a transit pass into the ticket.</span><span class="t-fr">🚈 <b>Transport en commun</b> — demandez au réseau de bus de l'île des dessertes supplémentaires ou tardives le jour J, ou intégrez un titre de transport au billet.</span></li>
-        <li><span class="t-en">🚲 <b>Active travel</b> — staffed bike parking + a short walking / cycling map for nearby attendees.</span><span class="t-fr">🚲 <b>Mobilité active</b> — parking vélo surveillé + une petite carte à pied / à vélo pour les festivaliers proches.</span></li>
+        <li><span class="t-en"><b>Carsharing</b> — arrange an event code / drop-off zone with a local operator.</span><span class="t-fr"><b>Autopartage</b> — mettez en place un code événement / une zone de dépose avec un opérateur local.</span></li>
+        <li><span class="t-en"><b>Taxi / VTC</b> — negotiate a group flat rate + a signposted pickup point with a co-op or VTC; print the number on tickets.</span><span class="t-fr"><b>Taxi / VTC</b> — négociez un forfait de groupe + un point de prise en charge signalé avec une coopérative ou un VTC ; imprimez le numéro sur les billets.</span></li>
+        <li><span class="t-en"><b>Shuttle</b> — charter a bus company for loops from relay car parks / town centres.</span><span class="t-fr"><b>Navette</b> — affrétez un autocariste pour des rotations depuis des parkings relais / centres-villes.</span></li>
+        <li><span class="t-en"><b>Carpool</b> — open an event page on a local carpool platform or a simple shared form / group and reserve the best-placed parking for full cars.</span><span class="t-fr"><b>Covoiturage</b> — créez une page événement sur une plateforme locale ou un simple formulaire / groupe partagé, et réservez les meilleures places aux voitures pleines.</span></li>
+        <li><span class="t-en"><b>Public transit</b> — ask the island bus network for extra or late event-day service, or bundle a transit pass into the ticket.</span><span class="t-fr"><b>Transport en commun</b> — demandez au réseau de bus de l'île des dessertes supplémentaires ou tardives le jour J, ou intégrez un titre de transport au billet.</span></li>
+        <li><span class="t-en"><b>Active travel</b> — staffed bike parking + a short walking / cycling map for nearby attendees.</span><span class="t-fr"><b>Mobilité active</b> — parking vélo surveillé + une petite carte à pied / à vélo pour les festivaliers proches.</span></li>
       </ul>
       <p class="rule">
         <span class="t-en">Rule: make solo driving the least convenient option — carpools & shuttles get the closest parking.</span>
@@ -107,7 +107,7 @@ import PageFooter from "../../components/PageFooter.astro";
     </section>
 
     <section class="crit" id="renewableEnergy">
-      <h2 class="sub"><span class="ic">⚡</span><span class="t-en">Renewable or grid energy</span><span class="t-fr">Énergie renouvelable ou réseau</span></h2>
+      <h2 class="sub"><span class="t-en">Renewable or grid energy</span><span class="t-fr">Énergie renouvelable ou réseau</span></h2>
       <div class="why">
         <span class="t-en">Diesel generators are the single biggest on-site emission source at most events.</span>
         <span class="t-fr">Les groupes électrogènes diesel sont la première source d'émissions sur site de la plupart des événements.</span>
@@ -119,7 +119,7 @@ import PageFooter from "../../components/PageFooter.astro";
     </section>
 
     <section class="crit" id="carbonOffset">
-      <h2 class="sub"><span class="ic">🌱</span><span class="t-en">Carbon offset programme</span><span class="t-fr">Programme de compensation carbone</span></h2>
+      <h2 class="sub"><span class="t-en">Carbon offset programme</span><span class="t-fr">Programme de compensation carbone</span></h2>
       <div class="why">
         <span class="t-en">Island isolation makes some emissions unavoidable — artist flights, freight. Offset what you can't cut.</span>
         <span class="t-fr">L'isolement insulaire rend certaines émissions inévitables — vols des artistes, fret. Compensez ce que vous ne pouvez pas éviter.</span>
@@ -131,7 +131,7 @@ import PageFooter from "../../components/PageFooter.astro";
     </section>
 
     <section class="crit" id="localHeadliners">
-      <h2 class="sub"><span class="ic">🎤</span><span class="t-en">Regional headliners</span><span class="t-fr">Têtes d'affiche régionales</span></h2>
+      <h2 class="sub"><span class="t-en">Regional headliners</span><span class="t-fr">Têtes d'affiche régionales</span></h2>
       <div class="why">
         <span class="t-en">A single long-haul intercontinental return flight ≈ 1.2 t CO₂e/person. A transatlantic act + crew (5 people) can equal a 2,000-person festival's entire ground-transport footprint.</span>
         <span class="t-fr">Un aller-retour long-courrier intercontinental ≈ 1,2 t CO₂e/personne. Un artiste transatlantique + équipe (5 personnes) peut égaler l'empreinte transport au sol d'un festival de 2 000 personnes.</span>
@@ -143,7 +143,7 @@ import PageFooter from "../../components/PageFooter.astro";
     </section>
 
     <section class="crit" id="lowCarbonCatering">
-      <h2 class="sub"><span class="ic">🍽️</span><span class="t-en">Low-carbon catering</span><span class="t-fr">Restauration bas-carbone</span></h2>
+      <h2 class="sub"><span class="t-en">Low-carbon catering</span><span class="t-fr">Restauration bas-carbone</span></h2>
       <div class="why">
         <span class="t-en">Food ≈ 25% of global greenhouse gas (GHG); beef and lamb generate up to 20× more per serving than plant-based dishes.</span>
         <span class="t-fr">L'alimentation ≈ 25% des émissions mondiales de gaz à effet de serre (GES) ; le bœuf et l'agneau génèrent jusqu'à 20× plus par portion que les plats végétaux.</span>
