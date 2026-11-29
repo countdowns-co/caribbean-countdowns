@@ -14,7 +14,7 @@ When December comes, the Caribbean swaps summer heat for a second carnival seaso
 ## 01 · Sugar Mas
 **December 11, 2026 – January 2, 2027 · Basseterre, Saint Kitts & Nevis**
 
-The 55th Sugar Mas is St. Kitts' Christmas carnival season: calypso and soca competitions, then J'ouvert on Boxing Day and the Grand Parade on New Year's Day. The first of the five to start.
+The 55th Sugar Mas is St. Kitts' Christmas carnival season: calypso and soca competitions, then J'ouvert on Boxing Day and the Grand Parade on New Year's Day. The first of the four to start.
 
 - Site: https://skncarnival.com
 

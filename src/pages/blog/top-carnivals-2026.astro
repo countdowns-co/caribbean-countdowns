@@ -67,14 +67,15 @@ import PageFooter from "../../components/PageFooter.astro";
     }
     .carnival-loc { color: var(--muted); }
     .carnival p { color: var(--muted); margin-bottom: 10px; }
-    .carnival-links { font-size: 13px; display: flex; gap: 16px; }
-    .carnival-links a { color: var(--sp-link); font-weight: 600; }
+    .carnival-links { font-size: 13px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .carnival-links a { color: var(--sp-link); font-weight: 700; border: 1px solid var(--accent); background: var(--panel); border-radius: 6px; padding: 6px 12px; }
+    .carnival-links a:hover { text-decoration: underline; text-underline-offset: 3px; border-color: var(--sp-link); }
 
     .cta {
       background: var(--panel); border: 1px solid var(--accent); border-radius: 8px;
       padding: 20px 24px; margin-top: 40px; font-size: 14px; color: var(--pg-text2);
     }
-    .cta a { color: var(--sp-link); font-weight: 700; }
+    .cta a { color: var(--sp-link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   </style>
 </head>
 
