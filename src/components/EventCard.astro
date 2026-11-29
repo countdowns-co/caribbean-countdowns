@@ -11,7 +11,7 @@ const { event, eager = false, typeLabels } = Astro.props;
 type Link = { name?: string; url: string };
 const registerLinks: Link[] = (event.register ?? []).filter((t: Link) => t.url);
 const ticketLinks: Link[] = (event.tickets ?? []).filter((t: Link) => t.name);
-const showFree = event.freeToWatch === true || (registerLinks.length === 0 && ticketLinks.length === 0);
+const showFree = event.freeToWatch === true || (event.freeToWatch !== false && registerLinks.length === 0 && ticketLinks.length === 0);
 
 const tz = event.timezone ?? "America/Martinique";
 const startMs = tzDayStart(event.startDate, tz);
