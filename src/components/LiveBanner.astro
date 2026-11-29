@@ -69,12 +69,23 @@ const events = [...(f2024 as any[]), ...(f2025 as any[]), ...(f2026 as any[]), .
     border: 1px solid #166534;
     flex-shrink: 0;
     white-space: nowrap;
-    animation: live-pulse 2s infinite;
+    --live-glow: rgba(52, 211, 153, 0.4);
+    animation: live-banner-pill-pulse 2s infinite;
   }
 
-  @keyframes live-pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.55; }
+  /* The pulse must never lower the text opacity: a half-transparent text fails the WCAG AA contrast
+     (axe measured 3.0:1 on the counter at the low point of the old opacity pulse). It animates a glow instead.
+     The names are specific to the banner: the home page defines its own opacity keyframes called live-pulse. */
+  @keyframes live-banner-pill-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 transparent; }
+    50% { box-shadow: 0 0 0 3px var(--live-glow); }
+  }
+  @keyframes live-banner-counter-pulse {
+    0%, 100% { text-shadow: none; }
+    50% { text-shadow: 0 0 8px rgba(248, 113, 113, 0.75); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .live-pill, .live-counter { animation: none; }
   }
 
   .live-ticker-wrap {
@@ -118,8 +129,8 @@ const events = [...(f2024 as any[]), ...(f2025 as any[]), ...(f2026 as any[]), .
   .live-counter {
     font-family: 'Courier New', Courier, monospace;
     font-size: 13px;
-    color: #f87171;
-    animation: live-pulse 1.4s infinite;
+    color: #f87171; /* 7.3:1 on #041a10 */
+    animation: live-banner-counter-pulse 1.4s infinite;
   }
 
   .live-close {
@@ -138,5 +149,5 @@ const events = [...(f2024 as any[]), ...(f2025 as any[]), ...(f2026 as any[]), .
   /* Variante « alert » (page d'essai du design v29) : pastille LIVE rouge et filet rouge sous la barre.
      Sans la propriété variant, le bandeau reste identique sur toutes les autres pages. */
   #live-banner.live-banner--alert { border-bottom: 2px solid #dc2626; }
-  #live-banner.live-banner--alert .live-pill { background: #2a0a0a; color: #f87171; border-color: #991b1b; }
+  #live-banner.live-banner--alert .live-pill { background: #2a0a0a; color: #f87171; border-color: #991b1b; --live-glow: rgba(248, 113, 113, 0.4); }
 </style>

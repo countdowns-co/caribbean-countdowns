@@ -215,16 +215,19 @@ let imageIndex = 0;
     .dcard.ended .dcd-v{color:var(--muted);text-shadow:none;font-size:15px}
     /* carte en cours : le contour pulse en rouge, la pastille LIVE et le compteur clignotent doucement (pulse 1,4 s comme l'ancien accueil) */
     @keyframes live-ring{0%,100%{border-color:var(--ring-a);box-shadow:0 0 0 0 transparent}50%{border-color:var(--ring-b);box-shadow:0 0 14px 1px var(--ring-glow)}}
-    @keyframes live-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+    /* le pulse ne baisse jamais l'opacité du texte (contraste WCAG AA : 3,0:1 mesuré au creux de l'ancien pulse d'opacité) : il anime un halo */
+    @keyframes live-cd-pulse{0%,100%{text-shadow:0 0 0 transparent}50%{text-shadow:0 0 10px var(--islive-cd)}}
+    @keyframes live-badge-pulse{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 3px #dc262680}}
+    @media (prefers-reduced-motion:reduce){.dcard.islive .dcd-v,.dlive{animation:none}}
     .dcard.islive{border-color:var(--islive-line);animation:live-ring 2.4s ease-in-out infinite}
-    .dcard.islive .dcd-v{color:var(--islive-cd);text-shadow:var(--glow-live);animation:live-pulse 1.4s infinite}
+    .dcard.islive .dcd-v{color:var(--islive-cd);text-shadow:var(--glow-live);animation:live-cd-pulse 1.4s infinite}
     .dposter{aspect-ratio:5 / 2;background:linear-gradient(135deg,#0d9488,#134e4a);position:relative;overflow:hidden}
     .dposter-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
     .dbadge{position:absolute;left:10px;top:10px;background:#000c;color:#fff;border-radius:8px;padding:4px 9px;text-align:center;line-height:1.1;font-size:11px;text-transform:uppercase}
     .dbadge b{display:block;font-size:20px}
     .dtag{position:absolute;left:10px;bottom:10px;background:#000c;color:#fff;border-radius:6px;padding:2px 8px;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
     .dfree{position:absolute;right:10px;top:10px;background:var(--free);color:#04210f;border-radius:6px;padding:2px 8px;font-size:10px;font-weight:800;letter-spacing:.08em}
-    .dlive{position:absolute;right:10px;bottom:10px;background:#dc2626;color:#fff;border-radius:6px;padding:2px 8px;font-size:10px;font-weight:800;letter-spacing:.08em;animation:live-pulse 1.4s infinite}
+    .dlive{position:absolute;right:10px;bottom:10px;background:#dc2626;color:#fff;border-radius:6px;padding:2px 8px;font-size:10px;font-weight:800;letter-spacing:.08em;animation:live-badge-pulse 1.4s infinite}
     .dlive::before{content:"●";margin-right:4px;font-size:8px;vertical-align:1px}
     .dbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
     .dloc-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
