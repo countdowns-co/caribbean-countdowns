@@ -47,6 +47,22 @@ import PageFooter from "../../components/PageFooter.astro";
     .dim-desc { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
     .dim-soon { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 20px; padding: 1px 8px; margin-left: 8px; vertical-align: middle; }
     .dim-read { font-size: 12px; color: var(--sp-link); font-weight: 600; margin-top: 8px; display: inline-block; }
+    .dim.has-img { position: relative; overflow: hidden; min-height: 132px; isolation: isolate; }
+    .dim.has-img::before { content: ""; position: absolute; z-index: -2; top: 0; right: 0; bottom: 0; width: 48%; background-image: var(--img); background-size: cover; background-position: var(--pos, center); }
+    .dim.has-img::after { content: ""; position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: 48%; background: linear-gradient(90deg, var(--panel) 0%, transparent 62%); }
+    .dim.has-img .dim-title, .dim.has-img .dim-desc, .dim.has-img .dim-read { max-width: 56%; }
+    .dim--emissions { --img: url("/images/eco-dim-emissions.webp"); --pos: center 62%; }
+    .dim--waste { --img: url("/images/eco-dim-waste.webp"); --pos: center 55%; }
+    .dim--water { --img: url("/images/eco-dim-water.webp"); --pos: center 50%; }
+    .dim--biodiversity { --img: url("/images/eco-dim-biodiversity.webp"); --pos: center 50%; }
+    .dim--community { --img: url("/images/eco-dim-community.webp"); --pos: center 50%; }
+    @media (max-width: 640px) {
+      .dim.has-img { padding-top: 104px; }
+      .dim.has-img::before { width: 100%; height: 88px; bottom: auto; }
+      .dim.has-img::after { width: 100%; height: 88px; bottom: auto; background: linear-gradient(180deg, transparent 30%, var(--panel) 100%); }
+      .dim.has-img .dim-title, .dim.has-img .dim-desc, .dim.has-img .dim-read { max-width: none; }
+    }
+    .credits { font-size: 11px; color: var(--muted); margin: 18px 0 0; }
   </style>
 </head>
 
@@ -96,7 +112,7 @@ import PageFooter from "../../components/PageFooter.astro";
 
     <ul class="dims">
       <li>
-        <a class="dim" href="/blog/eco-events-emissions/">
+        <a class="dim has-img dim--emissions" href="/blog/eco-events-emissions/">
           <div class="dim-title"><span class="t-en">Emissions</span><span class="t-fr">Émissions</span>
           </div>
           <p class="dim-desc">
@@ -107,7 +123,7 @@ import PageFooter from "../../components/PageFooter.astro";
         </a>
       </li>
       <li>
-        <div class="dim">
+        <div class="dim has-img dim--waste">
           <div class="dim-title"><span class="t-en">Waste</span><span class="t-fr">Déchets</span>
             <span class="dim-soon"><span class="t-en">coming soon</span><span class="t-fr">bientôt</span></span>
           </div>
@@ -118,7 +134,7 @@ import PageFooter from "../../components/PageFooter.astro";
         </div>
       </li>
       <li>
-        <div class="dim">
+        <div class="dim has-img dim--water">
           <div class="dim-title"><span class="t-en">Water</span><span class="t-fr">Eau</span>
             <span class="dim-soon"><span class="t-en">coming soon</span><span class="t-fr">bientôt</span></span>
           </div>
@@ -129,7 +145,7 @@ import PageFooter from "../../components/PageFooter.astro";
         </div>
       </li>
       <li>
-        <div class="dim">
+        <div class="dim has-img dim--biodiversity">
           <div class="dim-title"><span class="t-en">Biodiversity</span><span class="t-fr">Biodiversité</span>
             <span class="dim-soon"><span class="t-en">coming soon</span><span class="t-fr">bientôt</span></span>
           </div>
@@ -140,7 +156,7 @@ import PageFooter from "../../components/PageFooter.astro";
         </div>
       </li>
       <li>
-        <div class="dim">
+        <div class="dim has-img dim--community">
           <div class="dim-title"><span class="t-en">Community</span><span class="t-fr">Communauté</span>
             <span class="dim-soon"><span class="t-en">coming soon</span><span class="t-fr">bientôt</span></span>
           </div>
@@ -156,6 +172,11 @@ import PageFooter from "../../components/PageFooter.astro";
       <span class="t-en">Every dimension in the scorecard links back here. Score your event, then work through the guides. <a href="/eco-evaluator/">Open the evaluator →</a> Not sure it is worth it? Read <a href="/blog/why-organize-eco-friendly-event/">why eco-friendly events pay off →</a></span>
       <span class="t-fr">Chaque dimension de la grille renvoie ici. Évaluez votre événement, puis parcourez les guides. <a href="/eco-evaluator/">Ouvrir l'évaluateur →</a> Pas convaincu·e ? Lisez <a href="/blog/why-organize-eco-friendly-event/">pourquoi les événements éco-responsables rapportent →</a></span>
     </div>
+
+    <p class="credits">
+      <span class="t-en">Photos: waste pick-up, Fquasie, CC BY-SA 4.0; mangrove at Black River (Jamaica), Stufffreak, CC BY-SA 4.0; joined hands, Wonder woman0731, CC BY 2.0 (all three via Wikimedia Commons, cropped and faded). Solar panels: COEDADE.</span>
+      <span class="t-fr">Photos : ramassage de déchets, Fquasie, CC BY-SA 4.0 ; mangrove de Black River (Jamaïque), Stufffreak, CC BY-SA 4.0 ; mains jointes, Wonder woman0731, CC BY 2.0 (toutes trois via Wikimedia Commons, recadrées et estompées). Panneaux solaires : COEDADE.</span>
+    </p>
 
   </main>
 
