@@ -14,12 +14,12 @@ Emissions are the biggest, most visible lever. Five things move the needle: how 
 ## Shared attendee transport
 Fan travel generates ~38× more CO₂ than artist travel, hotels and gear combined (REVERB, 2024) — the single highest-impact item on the list. Organize at least one option, then promote it on every ticket, the website and socials. Concrete partners:
 
-- 🚗 **Carsharing** — event code / drop-off zone with a local operator.
-- 🚕 **Taxi / VTC** — group flat rate + signposted pickup with a co-op or VTC; number on tickets.
-- 🚌 **Shuttle** — charter a bus company for loops from relay car parks.
-- 👥 **Carpool** — event page on a carpool platform or a shared form; reserve the best parking for full cars.
-- 🚈 **Public transit** — ask the island bus network for event-day service or bundle a transit pass.
-- 🚲 **Active travel** — staffed bike parking + a walking/cycling map.
+- **Carsharing** — event code / drop-off zone with a local operator.
+- **Taxi / VTC** — group flat rate + signposted pickup with a co-op or VTC; number on tickets.
+- **Shuttle** — charter a bus company for loops from relay car parks.
+- **Carpool** — event page on a carpool platform or a shared form; reserve the best parking for full cars.
+- **Public transit** — ask the island bus network for event-day service or bundle a transit pass.
+- **Active travel** — staffed bike parking + a walking/cycling map.
 
 Rule: make solo driving the least convenient option — carpools & shuttles get the closest parking.
 

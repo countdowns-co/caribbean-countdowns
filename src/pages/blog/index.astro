@@ -52,8 +52,7 @@ import PageFooter from "../../components/PageFooter.astro";
     .featured:hover { transform: translateY(-2px); border-color: var(--eB-bd); border-left-color: var(--ft, var(--pg-tone-lime)); box-shadow: 0 8px 24px #00000066; }
     .featured[data-tone="amber"] { --ft: var(--pg-tone-amber); }
     .featured-label { font-size: 10px; font-weight: 800; color: var(--eB-fg); letter-spacing: 1.2px; margin-bottom: 10px; }
-    .featured-icon { position: absolute; right: 24px; top: 22px; font-size: 34px; }
-    .featured-title { font-size: 19px; font-weight: 800; color: var(--text); line-height: 1.35; margin-bottom: 8px; padding-right: 56px; }
+    .featured-title { font-size: 19px; font-weight: 800; color: var(--text); line-height: 1.35; margin-bottom: 8px; }
     .featured-desc { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 14px; max-width: 620px; }
     .featured-meta { display: flex; gap: 18px; font-size: 11px; color: var(--muted); }
     .featured-meta .go { color: var(--sp-link); font-weight: 700; }
@@ -78,7 +77,6 @@ import PageFooter from "../../components/PageFooter.astro";
     }
     .tile:hover { transform: translateY(-3px); border-color: var(--accent, var(--accent)); box-shadow: 0 8px 24px #00000066; }
     .tile.hidden { display: none; }
-    .tile-title .ico { margin-right: 8px; }
     .tag { font-size: 10px; font-weight: 800; padding: 3px 10px; border-radius: 5px; letter-spacing: 0.8px; align-self: flex-start; }
     .tag-organizers { color: var(--eB-fg); background: var(--eB-bg); border: 1px solid var(--eB-bd); }
     .tag-attendees  { color: var(--sp-link); background: var(--pg-teal-bg); border: 1px solid var(--accent); }
@@ -108,7 +106,6 @@ import PageFooter from "../../components/PageFooter.astro";
         <span class="t-en">LATEST — NOVEMBER 2026</span>
         <span class="t-fr">DERNIER — NOVEMBRE 2026</span>
       </div>
-      <span class="featured-icon">🎭</span>
       <div class="featured-title">
         <span class="t-en">The 4 Caribbean carnivals to end the year 2026 in style</span>
         <span class="t-fr">Les 4 carnavals caribéens pour finir l'année 2026</span>
@@ -147,8 +144,7 @@ import PageFooter from "../../components/PageFooter.astro";
     <div class="tiles">
 
       <a class="tile" data-c="attendees" href="/blog/top-carnivals-year-end-2026/" data-tone="amber">
-        <span class="tile-title"><span class="ico">🎭</span>
-          <span class="t-en">The 4 Caribbean carnivals to end the year 2026 in style</span>
+        <span class="tile-title"><span class="t-en">The 4 Caribbean carnivals to end the year 2026 in style</span>
           <span class="t-fr">Les 4 carnavals caribéens pour finir l'année 2026</span>
         </span>
         <span class="tag tag-attendees">
@@ -168,8 +164,7 @@ import PageFooter from "../../components/PageFooter.astro";
       </a>
 
       <a class="tile" data-c="organizers" href="/blog/why-organize-eco-friendly-event/" data-tone="lime">
-        <span class="tile-title"><span class="ico">🌱</span>
-          <span class="t-en">Eco-Friendly Events in the Caribbean: Why They're Worth It</span>
+        <span class="tile-title"><span class="t-en">Eco-Friendly Events in the Caribbean: Why They're Worth It</span>
           <span class="t-fr">Événements éco-responsables dans la Caraïbe : pourquoi ça vaut le coup</span>
         </span>
         <span class="tag tag-organizers">
@@ -189,8 +184,7 @@ import PageFooter from "../../components/PageFooter.astro";
       </a>
 
       <a class="tile" data-c="attendees" href="/blog/why-choose-sustainable-event/" data-tone="teal">
-        <span class="tile-title"><span class="ico">🎟️</span>
-          <span class="t-en">Why Choose a Sustainable Event?</span>
+        <span class="tile-title"><span class="t-en">Why Choose a Sustainable Event?</span>
           <span class="t-fr">Pourquoi choisir un événement éco-responsable ?</span>
         </span>
         <span class="tag tag-attendees">
@@ -210,8 +204,7 @@ import PageFooter from "../../components/PageFooter.astro";
       </a>
 
       <a class="tile" data-c="organizers" href="/blog/organize-eco-friendly-event/" data-tone="green">
-        <span class="tile-title"><span class="ico">🧭</span>
-          <span class="t-en">How to organize a REAL eco-friendly event in the Caribbean</span>
+        <span class="tile-title"><span class="t-en">How to organize a REAL eco-friendly event in the Caribbean</span>
           <span class="t-fr">Comment organiser un événement VRAIMENT éco-responsable dans la Caraïbe</span>
         </span>
         <span class="tag tag-organizers">
@@ -231,8 +224,7 @@ import PageFooter from "../../components/PageFooter.astro";
       </a>
 
       <a class="tile" data-c="organizers" href="/blog/eco-events-emissions/" data-tone="green">
-        <span class="tile-title"><span class="ico">💨</span>
-          <span class="t-en">Cutting event emissions in the Caribbean</span>
+        <span class="tile-title"><span class="t-en">Cutting event emissions in the Caribbean</span>
           <span class="t-fr">Réduire les émissions d'un événement dans la Caraïbe</span>
         </span>
         <span class="tag tag-organizers">
@@ -252,8 +244,7 @@ import PageFooter from "../../components/PageFooter.astro";
       </a>
 
       <a class="tile" data-c="attendees" href="/blog/top-carnivals-2026/" data-tone="amber">
-        <span class="tile-title"><span class="ico">🎭</span>
-          <span class="t-en">The 5 Caribbean carnivals to live this summer 2026</span>
+        <span class="tile-title"><span class="t-en">The 5 Caribbean carnivals to live this summer 2026</span>
           <span class="t-fr">Les 5 carnavals caribéens à vivre cet été 2026</span>
         </span>
         <span class="tag tag-attendees">

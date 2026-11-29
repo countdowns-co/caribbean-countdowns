@@ -15,11 +15,11 @@ This is a practical playbook: what you can do in each dimension and which local 
 
 ## The five dimensions
 
-- 💨 **Emissions** — shared attendee transport, renewable energy, low-carbon catering, regional artists, offsets. The biggest single lever lives here. Guide: https://caribbean.countdowns.co/blog/eco-events-emissions
-- ♻️ **Waste** — single-use plastic bans, on-site sorting, reusable cups, composting, published waste data. _(coming soon)_
-- 💧 **Water** — refill stations, no bottled water, consumption tracking, wastewater plan, drought awareness. _(coming soon)_
-- 🐢 **Biodiversity** — distance from protected areas, wildlife briefings, leave-no-trace, light-pollution control, eco NGO onboarding. _(coming soon)_
-- 🤝 **Community** — local vendors and line-up, NGO partnership, accessible pricing, social inclusion. _(coming soon)_
+- **Emissions** — shared attendee transport, renewable energy, low-carbon catering, regional artists, offsets. The biggest single lever lives here. Guide: https://caribbean.countdowns.co/blog/eco-events-emissions
+- **Waste** — single-use plastic bans, on-site sorting, reusable cups, composting, published waste data. _(coming soon)_
+- **Water** — refill stations, no bottled water, consumption tracking, wastewater plan, drought awareness. _(coming soon)_
+- **Biodiversity** — distance from protected areas, wildlife briefings, leave-no-trace, light-pollution control, eco NGO onboarding. _(coming soon)_
+- **Community** — local vendors and line-up, NGO partnership, accessible pricing, social inclusion. _(coming soon)_
 
 Every dimension in the scorecard links back to its guide. Score your event, then work through them: https://caribbean.countdowns.co/eco-evaluator/
 `;

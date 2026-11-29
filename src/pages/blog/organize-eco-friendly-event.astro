@@ -39,12 +39,11 @@ import PageFooter from "../../components/PageFooter.astro";
     .intro { font-size: 15px; color: var(--pg-text2); margin-bottom: 20px; }
     p { color: var(--muted); margin-bottom: 14px; }
     .cta { background: var(--panel); border: 1px solid var(--accent); border-radius: 8px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: var(--pg-text2); }
-    .cta a { color: var(--sp-link); font-weight: 700; }
+    .cta a { color: var(--sp-link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
     .dims { list-style: none; margin: 8px 0 0; }
     .dim { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; margin-bottom: 12px; transition: border-color 0.15s; }
     a.dim:hover { border-color: var(--accent); text-decoration: none; }
     .dim-title { font-size: 16px; font-weight: 700; color: var(--text); }
-    .dim-title .dim-icon { margin-right: 8px; }
     .dim-desc { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
     .dim-soon { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 20px; padding: 1px 8px; margin-left: 8px; vertical-align: middle; }
     .dim-read { font-size: 12px; color: var(--sp-link); font-weight: 600; margin-top: 8px; display: inline-block; }
@@ -77,17 +76,17 @@ import PageFooter from "../../components/PageFooter.astro";
     </h1>
 
     <p class="intro">
-      <span class="t-en">Most "green event" claims are marketing — a reusable-cup photo and a hashtag. A genuinely low-impact festival is measured across five dimensions, not one. In the Caribbean the stakes are higher: island isolation makes some emissions unavoidable and venues often sit metres from coral reefs, mangroves and turtle-nesting beaches.</span>
-      <span class="t-fr">La plupart des promesses d'« événement vert » relèvent du marketing — une photo de gobelet réutilisable et un hashtag. L'impact sur l'environnement se mesure sur cinq dimensions, pas une seule. Dans la Caraïbe, les enjeux sont plus élevés : l'isolement insulaire rend en effet certaines émissions inévitables, et les sites se trouvent souvent à quelques mètres de récifs coralliens, de mangroves et de plages de ponte des tortues.</span>
+      <span class="t-en">Most "green event" claims are marketing. A reusable-cup photo. A hashtag. A genuinely low-impact event is measured across five dimensions, not one. In the Caribbean the stakes are higher. Island isolation makes some emissions unavoidable. Venues often sit metres from coral reefs, mangroves and turtle-nesting beaches.</span>
+      <span class="t-fr">La plupart des promesses d'« événement vert » relèvent du marketing. Une photo de gobelet réutilisable. Un hashtag. Un événement à faible impact se mesure sur cinq dimensions, pas une seule. Dans la Caraïbe, les enjeux sont plus élevés. L'isolement insulaire rend certaines émissions inévitables. Les sites sont souvent à quelques mètres de récifs coralliens, de mangroves et de plages de ponte des tortues.</span>
     </p>
     <p>
-      <span class="t-en">This is a practical playbook: what you can do in each dimension and — crucially — which local partners and services can make it happen. It's the companion to our free interactive scorecard.</span>
-      <span class="t-fr">Voici un guide pratique qui liste ce qu'il faut réellement faire dans chaque dimension et — surtout — avec quels partenaires et services locaux vous pouvez y arriver. C'est le complément de notre grille d'évaluation interactive gratuite.</span>
+      <span class="t-en">This is a practical playbook. It shows what to do in each dimension, and which local partners and services can make it happen. It is the companion to our free interactive scorecard.</span>
+      <span class="t-fr">Voici un guide pratique. Il montre quoi faire dans chaque dimension, et avec quels partenaires et services locaux. C'est le complément de notre grille d'évaluation interactive gratuite.</span>
     </p>
 
     <div class="cta">
-      <span class="t-en">👉 Start by measuring your event — the <a href="/eco-evaluator/">free eco-evaluator</a> scores you across all five dimensions in two minutes.</span>
-      <span class="t-fr">👉 Commencez par évaluer votre événement — l'<a href="/eco-evaluator/">évaluateur éco gratuit</a> vous note sur les cinq dimensions en deux minutes.</span>
+      <span class="t-en">Start by measuring your event. The <a href="/eco-evaluator/">free eco-evaluator</a> scores you across all five dimensions in two minutes.</span>
+      <span class="t-fr">Commencez par évaluer votre événement. L'<a href="/eco-evaluator/">évaluateur éco gratuit</a> vous note sur les cinq dimensions en deux minutes.</span>
     </div>
 
     <h2 class="sub">
@@ -98,8 +97,7 @@ import PageFooter from "../../components/PageFooter.astro";
     <ul class="dims">
       <li>
         <a class="dim" href="/blog/eco-events-emissions/">
-          <div class="dim-title"><span class="dim-icon">💨</span>
-            <span class="t-en">Emissions</span><span class="t-fr">Émissions</span>
+          <div class="dim-title"><span class="t-en">Emissions</span><span class="t-fr">Émissions</span>
           </div>
           <p class="dim-desc">
             <span class="t-en">Shared attendee transport, renewable energy, low-carbon catering, regional artists, offsets. The biggest single lever lives here.</span>
@@ -110,8 +108,7 @@ import PageFooter from "../../components/PageFooter.astro";
       </li>
       <li>
         <div class="dim">
-          <div class="dim-title"><span class="dim-icon">♻️</span>
-            <span class="t-en">Waste</span><span class="t-fr">Déchets</span>
+          <div class="dim-title"><span class="t-en">Waste</span><span class="t-fr">Déchets</span>
             <span class="dim-soon"><span class="t-en">coming soon</span><span class="t-fr">bientôt</span></span>
           </div>
           <p class="dim-desc">
@@ -122,8 +119,7 @@ import PageFooter from "../../components/PageFooter.astro";
       </li>
       <li>
         <div class="dim">
-          <div class="dim-title"><span class="dim-icon">💧</span>
-            <span class="t-en">Water</span><span class="t-fr">Eau</span>
+          <div class="dim-title"><span class="t-en">Water</span><span class="t-fr">Eau</span>
             <span class="dim-soon"><span class="t-en">coming soon</span><span class="t-fr">bientôt</span></span>
           </div>
           <p class="dim-desc">
@@ -134,20 +130,18 @@ import PageFooter from "../../components/PageFooter.astro";
       </li>
       <li>
         <div class="dim">
-          <div class="dim-title"><span class="dim-icon">🐢</span>
-            <span class="t-en">Biodiversity</span><span class="t-fr">Biodiversité</span>
+          <div class="dim-title"><span class="t-en">Biodiversity</span><span class="t-fr">Biodiversité</span>
             <span class="dim-soon"><span class="t-en">coming soon</span><span class="t-fr">bientôt</span></span>
           </div>
           <p class="dim-desc">
             <span class="t-en">Distance from protected areas, wildlife briefings, leave-no-trace, light-pollution control, eco NGO onboarding.</span>
-            <span class="t-fr">Distance des zones protégées, sensibilisation à la faune, ne laisser aucune trace, maîtrise de la pollution lumineuse, integration d'une ONG écologique.</span>
+            <span class="t-fr">Distance des zones protégées, sensibilisation à la faune, ne laisser aucune trace, maîtrise de la pollution lumineuse, intégration d'une ONG écologique.</span>
           </p>
         </div>
       </li>
       <li>
         <div class="dim">
-          <div class="dim-title"><span class="dim-icon">🤝</span>
-            <span class="t-en">Community</span><span class="t-fr">Communauté</span>
+          <div class="dim-title"><span class="t-en">Community</span><span class="t-fr">Communauté</span>
             <span class="dim-soon"><span class="t-en">coming soon</span><span class="t-fr">bientôt</span></span>
           </div>
           <p class="dim-desc">
@@ -159,8 +153,8 @@ import PageFooter from "../../components/PageFooter.astro";
     </ul>
 
     <div class="cta">
-      <span class="t-en">Every dimension in the scorecard links back here. Score your event, then work through the guides. <a href="/eco-evaluator/">Open the evaluator →</a> Not sure it's worth it? Read <a href="/blog/why-organize-eco-friendly-event/">why eco-friendly events pay off →</a></span>
-      <span class="t-fr">Chaque dimension de la grille renvoie ici. Évaluez votre événement, puis parcourez les guides. <a href="/eco-evaluator/">Ouvrir l'évaluateur →</a> Pas convaincu·e ? Lisez <a href="/blog/why-organize-eco-friendly-event/">pourquoi les événements éco-responsables raportent →</a></span>
+      <span class="t-en">Every dimension in the scorecard links back here. Score your event, then work through the guides. <a href="/eco-evaluator/">Open the evaluator →</a> Not sure it is worth it? Read <a href="/blog/why-organize-eco-friendly-event/">why eco-friendly events pay off →</a></span>
+      <span class="t-fr">Chaque dimension de la grille renvoie ici. Évaluez votre événement, puis parcourez les guides. <a href="/eco-evaluator/">Ouvrir l'évaluateur →</a> Pas convaincu·e ? Lisez <a href="/blog/why-organize-eco-friendly-event/">pourquoi les événements éco-responsables rapportent →</a></span>
     </div>
 
   </main>

@@ -47,19 +47,18 @@ import PageFooter from "../../components/PageFooter.astro";
     .divider { border: none; border-top: 1px solid var(--line); margin: 24px 0 32px; }
     .post-meta { font-size: 12px; color: var(--muted); margin-bottom: 24px; }
     h1, h2 { font-size: 26px; font-weight: 700; color: var(--text); line-height: 1.3; margin-bottom: 12px; letter-spacing: -0.3px; }
-    h2.sub { font-size: 15px; font-weight: 700; color: var(--sp-link); margin: 32px 0 10px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .intro { font-size: 15px; color: var(--pg-text2); margin-bottom: 20px; }
-    p { color: var(--muted); margin-bottom: 14px; }
-    .cta { background: var(--panel); border: 1px solid var(--accent); border-radius: 8px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: var(--pg-text2); }
-    .cta a { color: var(--sp-link); font-weight: 700; }
-    .dims { list-style: none; margin: 8px 0 0; }
-    .dim { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; margin-bottom: 12px; transition: border-color 0.15s; }
-    a.dim:hover { border-color: var(--accent); text-decoration: none; }
-    .dim-title { font-size: 16px; font-weight: 700; color: var(--text); }
-    .dim-title .dim-icon { margin-right: 8px; }
-    .dim-desc { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
-    .dim-soon { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 20px; padding: 1px 8px; margin-left: 8px; vertical-align: middle; }
-    .dim-read { font-size: 12px; color: var(--sp-link); font-weight: 600; margin-top: 8px; display: inline-block; }
+    .intro { font-size: 15px; color: var(--pg-text2); margin-bottom: 12px; }
+    .crit { scroll-margin-top: 20px; padding: 22px 0; border-top: 1px solid var(--line); }
+    .crit h2.sub { font-size: 19px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .why { font-size: 13px; color: var(--sp-link); background: var(--panel); border-left: 2px solid var(--accent); padding: 8px 12px; border-radius: 4px; margin-bottom: 12px; }
+    .crit p { color: var(--muted); margin-bottom: 12px; }
+    .menu { list-style: none; margin: 6px 0 8px; }
+    .menu li { padding: 7px 0; border-bottom: 1px solid var(--line); color: var(--pg-text2); }
+    .menu li b { color: var(--text); }
+    .rule { font-size: 13px; color: var(--sp-link); margin-top: 8px; }
+    .intro a, .crit a, .menu a { color: var(--sp-link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .cta { background: var(--panel); border: 1px solid var(--accent); border-radius: 8px; padding: 18px 22px; margin: 20px 0 8px; font-size: 14px; color: var(--pg-text2); }
+    .cta a { color: var(--sp-link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   </style>
 </head>
 
@@ -89,81 +88,87 @@ import PageFooter from "../../components/PageFooter.astro";
     </h1>
 
     <p class="intro">
-      <span class="t-en">Going green isn't a cost centre — it's a lever. For Caribbean organisers, a genuinely low-impact event cuts real spend, keeps you on the right side of tightening rules, and wins over the audiences and sponsors who now expect it. Here are seven concrete reasons it pays off, with the local specifics that make them real.</span>
-      <span class="t-fr">Passer au vert n'est pas un centre de coûts — c'est un levier. Pour les organisateurs caribéens, un événement réellement à faible impact réduit les dépenses réelles, vous met en règle avec des réglementations qui se durcissent, et séduit les publics et sponsors qui l'attendent désormais. Voici sept raisons concrètes, avec les spécificités locales qui les rendent tangibles.</span>
+      <span class="t-en">Going green isn't a cost. It's a lever. A low-impact event cuts real spend. It keeps you inside tightening rules. It wins the audiences and sponsors who now expect it. Here are seven reasons it pays off, with local specifics.</span>
+      <span class="t-fr">Passer au vert n'est pas un coût. C'est un levier. Un événement à faible impact réduit les dépenses. Il vous met en règle face à des lois qui se durcissent. Il séduit les publics et les sponsors qui l'attendent désormais. Voici sept raisons concrètes, avec les réalités locales.</span>
     </p>
 
     <div class="cta">
-      <span class="t-en">👉 Curious where you stand? The <a href="/eco-evaluator/">free eco-evaluator</a> scores your event across five dimensions in two minutes.</span>
-      <span class="t-fr">👉 Envie de savoir où vous en êtes ? L'<a href="/eco-evaluator/">évaluateur éco gratuit</a> note votre événement sur cinq dimensions en deux minutes.</span>
+      <span class="t-en">Where do you stand? The <a href="/eco-evaluator/">free eco-evaluator</a> scores your event on five dimensions in two minutes.</span>
+      <span class="t-fr">Où en êtes-vous ? L'<a href="/eco-evaluator/">évaluateur éco gratuit</a> note votre événement sur cinq dimensions en deux minutes.</span>
     </div>
 
-    <h2 class="sub">
-      <span class="t-en">1. It saves money</span>
-      <span class="t-fr">1. Ça fait des économies</span>
-    </h2>
-    <p>
-      <span class="t-en">Cutting waste and energy use isn't just good optics — it's lower invoices. Shared transport and solar generators trim logistics costs that diesel and single-vehicle shuttles quietly inflate, and eco grants and subsidies — such as ADEME funding in the French West Indies, with equivalents on other islands — can offset the upfront investment in reusable infrastructure. Organisers who measure their consumption consistently find the "green" version is also the cheaper one. Many of these savings — shared transport, solar power — are detailed in our <a href="/blog/eco-events-emissions/">emissions guide</a>.</span>
-      <span class="t-fr">Réduire les déchets et la consommation d'énergie n'est pas qu'une question d'image — ce sont des factures plus légères. Le transport partagé et les groupes électrogènes solaires font baisser des coûts logistiques que le diesel et les navettes individuelles gonflent discrètement, et des aides — comme les subventions ADEME dans les Antilles françaises, avec des équivalents sur d'autres îles — peuvent compenser l'investissement initial dans des équipements réutilisables. Les organisateurs qui mesurent leur consommation constatent presque toujours que la version « verte » est aussi la moins chère. Beaucoup de ces économies — transport partagé, énergie solaire — sont détaillées dans notre <a href="/blog/eco-events-emissions/">guide des émissions</a>.</span>
-    </p>
+    <section class="crit">
+      <h2 class="sub"><span class="t-en">1. It saves money</span><span class="t-fr">1. Ça fait faire des économies</span></h2>
+      <p class="why"><span class="t-en">Less waste and less energy means lower invoices.</span><span class="t-fr">Moins de déchets et moins d'énergie, ce sont des factures plus légères.</span></p>
+      <ul class="menu">
+        <li><span class="t-en"><b>Shared transport</b> — fewer single-vehicle shuttles, lower logistics cost.</span><span class="t-fr"><b>Transport partagé</b> — moins de navettes individuelles, des coûts logistiques plus bas.</span></li>
+        <li><span class="t-en"><b>Solar generators</b> — less diesel to buy and haul.</span><span class="t-fr"><b>Groupes électrogènes solaires</b> — moins de diesel à acheter et à acheminer.</span></li>
+        <li><span class="t-en"><b>Grants</b> — eco funding, such as ADEME in the French West Indies, can offset the upfront cost of reusable equipment. Other islands have equivalents.</span><span class="t-fr"><b>Aides</b> — des financements écologiques, comme l'ADEME dans les Antilles françaises, peuvent compenser le coût initial d'un équipement réutilisable. D'autres îles ont des équivalents.</span></li>
+      </ul>
+      <p class="rule"><span class="t-en">Rule: measure your consumption first. Then you see where the money goes. More in our <a href="/blog/eco-events-emissions/">emissions guide →</a></span><span class="t-fr">Règle : mesurez d'abord votre consommation. Vous voyez alors où part l'argent. Plus de détails dans notre <a href="/blog/eco-events-emissions/">guide des émissions →</a></span></p>
+    </section>
 
-    <h2 class="sub">
-      <span class="t-en">2. It's increasingly the law</span>
-      <span class="t-fr">2. C'est de plus en plus la loi</span>
-    </h2>
-    <p>
-      <span class="t-en">Single-use plastics are being restricted island by island, and several islands are bound by strict waste and circular-economy law — the French West Indies, for example, by EU rules and France's AGEC law — non-compliance risks fines and permit trouble, not just bad press. Events near protected reefs, mangroves or turtle-nesting beaches face additional impact-assessment and permitting requirements that a genuinely low-impact plan satisfies almost by default.</span>
-      <span class="t-fr">Le plastique à usage unique est de plus en plus restreint île par île, et plusieurs îles sont soumises à une législation stricte sur les déchets et l'économie circulaire — les Antilles françaises, par exemple, aux règles européennes et à la loi AGEC — la non-conformité expose à des amendes et des complications d'autorisation, pas seulement à une mauvaise image. Les événements proches de récifs protégés, de mangroves ou de plages de ponte des tortues font l'objet d'exigences d'évaluation d'impact et de permis supplémentaires, qu'un plan réellement à faible impact satisfait presque naturellement.</span>
-    </p>
+    <section class="crit">
+      <h2 class="sub"><span class="t-en">2. It keeps you legal</span><span class="t-fr">2. Ça vous met en règle</span></h2>
+      <p class="why"><span class="t-en">The rules tighten, island by island.</span><span class="t-fr">Les règles se durcissent, île par île.</span></p>
+      <ul class="menu">
+        <li><span class="t-en"><b>Plastic</b> — single-use plastics are restricted island by island.</span><span class="t-fr"><b>Plastique</b> — le plastique à usage unique est restreint île par île.</span></li>
+        <li><span class="t-en"><b>Waste law</b> — several islands follow strict waste and circular-economy law. The French West Indies, for example, follow EU rules and France's AGEC law.</span><span class="t-fr"><b>Loi sur les déchets</b> — plusieurs îles appliquent une législation stricte sur les déchets et l'économie circulaire. Les Antilles françaises, par exemple, suivent les règles européennes et la loi AGEC.</span></li>
+        <li><span class="t-en"><b>Protected sites</b> — events near reefs, mangroves or turtle-nesting beaches face extra impact-assessment and permit rules. A low-impact plan meets them almost by default.</span><span class="t-fr"><b>Sites protégés</b> — près de récifs, de mangroves ou de plages de ponte des tortues, des exigences d'évaluation d'impact et de permis s'ajoutent. Un plan à faible impact les satisfait presque naturellement.</span></li>
+      </ul>
+      <p class="rule"><span class="t-en">Non-compliance risks fines and permit trouble. Not only bad press.</span><span class="t-fr">Ne pas être en règle expose à des amendes et à des complications d'autorisation. Pas seulement à une mauvaise image.</span></p>
+    </section>
 
-    <h2 class="sub">
-      <span class="t-en">3. Conviction — protecting the place</span>
-      <span class="t-fr">3. La conviction — protéger le lieu</span>
-    </h2>
-    <p>
-      <span class="t-en">Plenty of Caribbean venues sit metres from a coral reef or a nesting beach — the exact scenery that sells tickets in the first place. Keeping light, noise and runoff low isn't abstract environmentalism there; it's protecting the asset your whole event is built on, for this year and the next one.</span>
-      <span class="t-fr">De nombreux sites caribéens se trouvent à quelques mètres d'un récif corallien ou d'une plage de ponte — le décor même qui fait vendre les billets. Y limiter la lumière, le bruit et le ruissellement n'est pas de l'écologie abstraite ; c'est protéger l'atout sur lequel repose tout votre événement, cette année comme la suivante.</span>
-    </p>
+    <section class="crit">
+      <h2 class="sub"><span class="t-en">3. It protects the place</span><span class="t-fr">3. Ça protège le lieu</span></h2>
+      <p class="why"><span class="t-en">Many venues sit metres from a coral reef or a nesting beach.</span><span class="t-fr">De nombreux sites sont à quelques mètres d'un récif corallien ou d'une plage de ponte.</span></p>
+      <p><span class="t-en">That scenery sells your tickets. Protecting it is not abstract environmentalism. It keeps the event possible this year and the next.</span><span class="t-fr">Ce décor fait vendre vos billets. Le protéger n'a rien d'abstrait. C'est ce qui rend l'événement possible cette année et la suivante.</span></p>
+      <p class="rule"><span class="t-en">Rule: low light, low noise, low runoff. It protects the asset your event is built on.</span><span class="t-fr">Règle : peu de lumière, peu de bruit, peu de ruissellement. Vous protégez l'atout sur lequel repose votre événement.</span></p>
+    </section>
 
-    <h2 class="sub">
-      <span class="t-en">4. Reputation and sponsors (ESG)</span>
-      <span class="t-fr">4. Réputation et sponsors (ESG)</span>
-    </h2>
-    <p>
-      <span class="t-en">Credible eco credentials — not a logo, but published numbers — open doors with sponsors under ESG mandates, with press looking for a genuine story, and with public funders who now favour low-impact events. The flip side is real too: greenwashing gets called out fast, and a debunked claim costs more trust than never making it.</span>
-      <span class="t-fr">Des preuves écologiques crédibles — pas un logo, mais des chiffres publiés — ouvrent des portes auprès des sponsors soumis à des mandats ESG, de la presse en quête d'une vraie histoire, et des financeurs publics qui privilégient désormais les événements à faible impact. L'inverse est vrai aussi : le greenwashing est vite démasqué, et une promesse démentie coûte plus cher en confiance que de ne jamais l'avoir faite.</span>
-    </p>
+    <section class="crit">
+      <h2 class="sub"><span class="t-en">4. It opens doors</span><span class="t-fr">4. Ça ouvre des portes</span></h2>
+      <p class="why"><span class="t-en">Published numbers beat a logo.</span><span class="t-fr">Des chiffres publiés valent mieux qu'un logo.</span></p>
+      <ul class="menu">
+        <li><span class="t-en"><b>Sponsors</b> — credible eco credentials open doors under ESG mandates.</span><span class="t-fr"><b>Sponsors</b> — des preuves écologiques crédibles ouvrent des portes face aux mandats ESG.</span></li>
+        <li><span class="t-en"><b>Press</b> — journalists look for a genuine story.</span><span class="t-fr"><b>Presse</b> — les journalistes cherchent une vraie histoire.</span></li>
+        <li><span class="t-en"><b>Public funders</b> — they now favour low-impact events.</span><span class="t-fr"><b>Financeurs publics</b> — ils privilégient désormais les événements à faible impact.</span></li>
+      </ul>
+      <p class="rule"><span class="t-en">Never greenwash. A debunked claim costs more trust than no claim. See <a href="/sustainability/">how we score events →</a></span><span class="t-fr">Pas de greenwashing. Une promesse démentie coûte plus de confiance que pas de promesse. Voyez <a href="/sustainability/">comment nous notons les événements →</a></span></p>
+    </section>
 
-    <h2 class="sub">
-      <span class="t-en">5. Audiences expect it</span>
-      <span class="t-fr">5. Le public l'attend</span>
-    </h2>
-    <p>
-      <span class="t-en">More attendees now factor sustainability into which events they buy tickets for, especially among younger and repeat festival-goers. A visible, honest eco effort isn't a niche appeal anymore — it lifts ticket sales and turns first-timers into returning fans.</span>
-      <span class="t-fr">De plus en plus de festivaliers tiennent compte de la durabilité au moment de choisir leurs billets, surtout les plus jeunes et les habitués. Une démarche écologique visible et honnête n'est plus une niche — elle stimule les ventes de billets et transforme les nouveaux venus en fidèles.</span>
-    </p>
+    <section class="crit">
+      <h2 class="sub"><span class="t-en">5. It draws the crowd</span><span class="t-fr">5. Ça attire le public</span></h2>
+      <p class="why"><span class="t-en">More attendees now weigh sustainability when they pick an event.</span><span class="t-fr">De plus en plus de festivaliers tiennent compte de la durabilité pour choisir un événement.</span></p>
+      <ul class="menu">
+        <li><span class="t-en"><b>Younger festival-goers</b> — it matters most to them.</span><span class="t-fr"><b>Festivaliers plus jeunes</b> — c'est pour eux que ça compte le plus.</span></li>
+        <li><span class="t-en"><b>Repeat attendees</b> — they come back to events that do it honestly.</span><span class="t-fr"><b>Habitués</b> — ils reviennent vers les événements qui le font honnêtement.</span></li>
+        <li><span class="t-en"><b>Ticket sales</b> — a visible eco effort lifts them.</span><span class="t-fr"><b>Billetterie</b> — une démarche écologique visible la soutient.</span></li>
+      </ul>
+      <p class="rule"><span class="t-en">A visible, honest eco effort is no longer a niche. It turns first-timers into returning fans.</span><span class="t-fr">Une démarche écologique visible et honnête n'est plus une niche. Elle transforme les nouveaux venus en fidèles.</span></p>
+    </section>
 
-    <h2 class="sub">
-      <span class="t-en">6. Resilience</span>
-      <span class="t-fr">6. La résilience</span>
-    </h2>
-    <p>
-      <span class="t-en">Islands feel climate and supply-chain shocks first — a fuel delay, a drought, a storm season that shifts. Efficient water, energy and waste systems aren't only cleaner; they're cheaper to run and steadier under stress, which means fewer surprises on event day when something upstream goes wrong.</span>
-      <span class="t-fr">Les îles subissent en premier les chocs climatiques et logistiques — un retard de carburant, une sécheresse, une saison des ouragans qui se décale. Des systèmes d'eau, d'énergie et de déchets efficaces ne sont pas seulement plus propres ; ils coûtent moins cher à faire tourner et tiennent mieux sous tension, donc moins de mauvaises surprises le jour J quand quelque chose se dérègle en amont.</span>
-    </p>
+    <section class="crit">
+      <h2 class="sub"><span class="t-en">6. It makes you resilient</span><span class="t-fr">6. Ça rend plus résilient</span></h2>
+      <p class="why"><span class="t-en">Islands feel climate and supply-chain shocks first.</span><span class="t-fr">Les îles subissent en premier les chocs climatiques et logistiques.</span></p>
+      <p><span class="t-en">A fuel delay. A drought. A storm season that shifts.</span><span class="t-fr">Un retard de carburant. Une sécheresse. Une saison des ouragans qui se décale.</span></p>
+      <p class="rule"><span class="t-en">Efficient water, energy and waste systems are cleaner, cheaper to run and steadier under stress. Fewer surprises on event day.</span><span class="t-fr">Des systèmes d'eau, d'énergie et de déchets efficaces sont plus propres, moins chers et plus stables sous tension. Moins de mauvaises surprises le jour J.</span></p>
+    </section>
 
-    <h2 class="sub">
-      <span class="t-en">7. Community licence to operate</span>
-      <span class="t-fr">7. Le feu vert de la communauté</span>
-    </h2>
-    <p>
-      <span class="t-en">Booking local vendors and artists, and partnering with a local eco NGO, builds real goodwill in the community that hosts you — the kind that gets you the permit renewed and the neighbours on side next year, instead of the noise complaint that ends the run.</span>
-      <span class="t-fr">Faire appel à des prestataires et artistes locaux, et s'associer à une ONG éco locale, construit une vraie bienveillance dans la communauté qui vous accueille — celle qui vous fait renouveler le permis et garde les voisins de votre côté l'année suivante, plutôt que la plainte pour nuisance qui met fin à l'aventure.</span>
-    </p>
+    <section class="crit">
+      <h2 class="sub"><span class="t-en">7. It earns community trust</span><span class="t-fr">7. Ça rassemble la communauté</span></h2>
+      <p class="why"><span class="t-en">Goodwill keeps your event welcome.</span><span class="t-fr">La bienveillance garde votre événement bienvenu.</span></p>
+      <ul class="menu">
+        <li><span class="t-en"><b>Local vendors</b> — book them.</span><span class="t-fr"><b>Prestataires locaux</b> — faites appel à eux.</span></li>
+        <li><span class="t-en"><b>Local artists</b> — book them.</span><span class="t-fr"><b>Artistes locaux</b> — faites appel à eux.</span></li>
+        <li><span class="t-en"><b>A local eco NGO</b> — support one through <a href="/ngo/">our dedicated NGO page</a>.</span><span class="t-fr"><b>Une ONG éco locale</b> — soutenez-en une via <a href="/ngo/">notre page dédiée aux ONG</a>.</span></li>
+      </ul>
+      <p class="rule"><span class="t-en">That goodwill renews your permit and keeps the neighbours on your side. It avoids the noise complaint that ends the run.</span><span class="t-fr">Cette bienveillance fait renouveler votre permis et garde les voisins de votre côté. Elle évite la plainte pour nuisance qui met fin à l'aventure.</span></p>
+    </section>
 
     <div class="cta">
-      <span class="t-en">Convinced? The <a href="/blog/organize-eco-friendly-event/">how-to playbook</a> walks through exactly what to do across all five dimensions, with local partners named. <a href="/eco-evaluator/">Score your event →</a></span>
-      <span class="t-fr">Convaincu ? Le <a href="/blog/organize-eco-friendly-event/">guide pratique</a> détaille exactement quoi faire dans les cinq dimensions, avec les partenaires locaux nommés. <a href="/eco-evaluator/">Évaluez votre événement →</a></span>
+      <span class="t-en">Convinced? The <a href="/blog/organize-eco-friendly-event/">how-to playbook</a> shows what to do across all five dimensions, with local partners named. <a href="/eco-evaluator/">Score your event →</a></span>
+      <span class="t-fr">Convaincu ? Le <a href="/blog/organize-eco-friendly-event/">guide pratique</a> détaille quoi faire dans les cinq dimensions, avec les partenaires locaux nommés. <a href="/eco-evaluator/">Évaluez votre événement →</a></span>
     </div>
 
   </main>
