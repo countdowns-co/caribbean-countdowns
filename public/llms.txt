@@ -1,6 +1,6 @@
 # Caribbean Countdowns
 
-> Live countdown timers and verified dates for Caribbean festivals, carnivals, and regattas across 2024–2027. Independent and privacy-first — no visitor tracking, no personal data stored.
+> Live countdown timers and verified dates for the Caribbean events worth showing up for: sport, festivals, carnivals, sailing, culture and art, across 2024–2027. Each one is eco-scored to evaluate its care for the islands. Independent and privacy-first — no visitor tracking, no personal data stored.
 
 ## Core
 - [Home](https://caribbean.countdowns.co/): all events with live countdown timers, filterable by year, country, type, and eco grade
