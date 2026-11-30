@@ -334,3 +334,49 @@ test("premium tier receives register links; free and medium never do", async () 
     assert.equal("register" in rows[0], false);
   }
 });
+
+test("free-tier rate-limit key is per visitor when the IP header is absent, and keyed calls skip the limiter", async () => {
+  const keys = [];
+  const env = makeEnv({ "events-2026.json": JSON.stringify([MAIN_EVENT]) });
+  env.EVENTS_RL.limit = async ({ key }) => { keys.push(key); return { success: true }; };
+  const as = (ua, country, headers = {}) => {
+    const r = new Request("https://caribbean.countdowns.co/api/events/2026", { headers: { "User-Agent": ua, ...headers } });
+    Object.defineProperty(r, "cf", { value: { asn: 3215, country } });
+    return r;
+  };
+  await worker.fetch(as("Visitor-A", "FR"), env);
+  await worker.fetch(as("Visitor-B", "MQ"), env);
+  await worker.fetch(as("Visitor-C", "US", { "X-API-Key": "medium-secret" }), env);
+  assert.equal(keys.length, 2, "medium key is exempt");
+  assert.notEqual(keys[0], keys[1]);
+  assert.ok(keys.every((k) => /^[0-9a-f]{16}$/.test(k)));
+});
+
+// ── status: rescheduled or cancelled events are hidden from free and medium, kept for premium ──
+const RESCHEDULED = { ...MAIN_EVENT, name: "Postponed Fest", status: "rescheduled" };
+const statusFiles = () => ({ "events-2026.json": JSON.stringify([MAIN_EVENT, RESCHEDULED]) });
+
+test("status: an event with a status is not returned to the free tier", async () => {
+  const res = await worker.fetch(get("/api/events/2026"), makeEnv(statusFiles()));
+  const body = await res.json();
+  assert.deepEqual(body.map(e => e.name), [MAIN_EVENT.name]);
+  assert.equal(res.headers.get("X-Total-Count"), "1");
+});
+
+test("status: an event with a status is not returned to the medium tier", async () => {
+  const res = await worker.fetch(get("/api/events/2026", { "X-API-Key": "medium-secret" }), makeEnv(statusFiles()));
+  assert.deepEqual((await res.json()).map(e => e.name), [MAIN_EVENT.name]);
+});
+
+test("status: premium receives the event with its status", async () => {
+  const res = await worker.fetch(get("/api/events/2026", { "X-API-Key": "premium-secret" }), makeEnv(statusFiles()));
+  const body = await res.json();
+  assert.equal(body.length, 2);
+  assert.equal(body.find(e => e.name === "Postponed Fest").status, "rescheduled");
+  assert.ok(!("status" in body.find(e => e.name === MAIN_EVENT.name)));
+});
+
+test("status: the field never appears in the free output shape", async () => {
+  const res = await worker.fetch(get("/api/events/2026"), makeEnv(statusFiles()));
+  assert.ok((await res.json()).every(e => !("status" in e)));
+});
