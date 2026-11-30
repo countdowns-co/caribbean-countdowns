@@ -6,8 +6,9 @@ import f2027 from "../data/events-2027.json";
 
 const { variant = "" } = Astro.props;
 
+// An event with a "status" (rescheduled or cancelled) is never shown as live or upcoming
 const events = [...(f2024 as any[]), ...(f2025 as any[]), ...(f2026 as any[]), ...(f2027 as any[])]
-  .filter((f: any) => f.startDate && f.endDate)
+  .filter((f: any) => f.startDate && f.endDate && !f.status)
   .map((f: any) => ({
     name: f.name,
     website: f.website || "",

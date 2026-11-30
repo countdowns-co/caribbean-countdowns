@@ -13,8 +13,9 @@ type EventRecord = {
 };
 
 const eventsByYear: Record<string, EventRecord[]> = {
-  '2026': events2026 as EventRecord[],
-  '2027': events2027 as EventRecord[],
+  // An event with a "status" (rescheduled or cancelled) is left out of the calendars; it stays in the data files
+  '2026': (events2026 as any[]).filter((e) => !e.status) as EventRecord[],
+  '2027': (events2027 as any[]).filter((e) => !e.status) as EventRecord[],
 };
 
 // Merge all years into a single array for "all"

@@ -4,7 +4,8 @@ import events2027 from "../data/events-2027.json";
 
 type Ev = { name: string; startDate: string; endDate: string; country: string; website?: string };
 
-const all = [...events2026, ...events2027] as Ev[];
+// An event with a "status" (rescheduled or cancelled) is hidden; it stays in the data files
+const all = ([...events2026, ...events2027] as any[]).filter((e) => !e.status) as Ev[];
 const today = new Date().toISOString().slice(0, 10);
 const upcoming = all
   .filter((e) => e.endDate >= today)

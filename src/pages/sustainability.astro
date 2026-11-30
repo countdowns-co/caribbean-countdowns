@@ -8,7 +8,8 @@ import f2025 from "../data/events-2025.json";
 import f2026 from "../data/events-2026.json";
 import f2027 from "../data/events-2027.json";
 
-const allEvents = [...(f2024 as any[]), ...(f2025 as any[]), ...(f2026 as any[]), ...(f2027 as any[])];
+// An event with a "status" (rescheduled or cancelled) is not listed; it stays in the data files
+const allEvents = [...(f2024 as any[]), ...(f2025 as any[]), ...(f2026 as any[]), ...(f2027 as any[])].filter((e: any) => !e.status);
 
 function computeScore(eco: any): number {
   let total = 0;

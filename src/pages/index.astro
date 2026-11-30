@@ -12,7 +12,8 @@ import sponsors from "../data/sponsors.json";
 import ngos from "../data/ngos.json";
 import { tzDayStart, tzDayEnd } from "../utils/tz";
 
-const events = [...events2026, ...events2027];
+// An event with a "status" (rescheduled or cancelled) is hidden from the page; it stays in the data files
+const events = [...events2026, ...events2027].filter((e: any) => !e.status);
 const nowMs = Date.now();
 const withStatus = events.map((f: any) => {
   const tz = f.timezone ?? "America/Martinique";

@@ -28,6 +28,23 @@
  *   D — 404 does not echo the internal R2 object key.
  */
 
+// ---- client-key v1: identical in every Worker (checked by workers/_shared/test.mjs) ----
+// Visitor key for rate limits and daily fingerprints, built without the IP address. The zone has the
+// "Remove visitor IP headers" Managed Transform ON (visitor IPs are not passed on to the origin), so
+// CF-Connecting-IP is absent in Workers and every visitor used to share one key ("unknown"). The key is a
+// hash of the network (ASN), the country and the browser string: non-reversible, no IP kept. Devices on the
+// same network with the same browser share a key. If the transform is ever switched off, the IP is used.
+async function clientKey(request, salt = '') {
+  const ip = request.headers.get('CF-Connecting-IP');
+  const cf = request.cf || {};
+  const raw = ip
+    ? `ip:${ip}`
+    : `net:${cf.asn ?? ''}:${cf.country ?? ''}:${request.headers.get('User-Agent') ?? ''}`;
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${salt}:${raw}`));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
+}
+// ---- end client-key ----
+
 const ALLOWED_YEARS   = ['2026', '2027'];
 const API_VERSION     = '1';
 // First-party origins allowed to send X-API-Key from a browser. Anonymous reads stay open ('*').
@@ -49,11 +66,13 @@ const FIELDS = {
   // avgAttendance = under_200 | 200_1000 | 1000_plus, for the year in attendanceYear, with its source.
   // edition = number of this edition, firstYear = year of the first edition; both come from events-{year}.json
   // and are optional (absent when unknown). Exposed on premium only.
+  // status = "rescheduled" | "cancelled" (optional): free and medium never receive such an event (it is
+  // dropped below); premium receives it with its status, for the history.
   premium: ['name', 'startDate', 'endDate', 'country', 'description', 'type', 'website',
             'timezone', 'city', 'details', 'image', 'tickets', 'register', 'eco', 'listed',
             'priceRangeEstimate', 'participantPriceRangeEstimate', 'priceCheckedDate',
             'avgAttendance', 'attendanceYear', 'attendanceSource',
-            'edition', 'firstYear'],
+            'edition', 'firstYear', 'status'],
 };
 
 // Keys copied from an events-{year}-premium.json entry onto the matching event (premium only).
@@ -137,8 +156,7 @@ export default {
 
     // Abuse control: throttle anonymous/free traffic per IP; medium/premium keys are exempt.
     if (tier === 'free' && env.EVENTS_RL) {
-      const ip = request.headers.get('CF-Connecting-IP') || 'anon';
-      const { success } = await env.EVENTS_RL.limit({ key: ip });
+      const { success } = await env.EVENTS_RL.limit({ key: await clientKey(request) });
       if (!success) {
         return jsonResponse({ error: 'Rate limit exceeded' }, 429, { 'Retry-After': '60' }, cors);
       }
@@ -203,6 +221,9 @@ export default {
         return merged;
       });
     }
+
+    // An event with a status (rescheduled or cancelled) is hidden from free and medium; premium keeps it.
+    if (tier !== 'premium') events = events.filter(e => !e.status);
 
     // Optional query filters — stackable, applied before tier projection.
     const country = url.searchParams.get('country');
