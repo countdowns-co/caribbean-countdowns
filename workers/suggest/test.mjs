@@ -218,3 +218,108 @@ test("bad register shape, bad URL or more than 5 links → 400", async () => {
     assert.equal((await res.json()).field, "register");
   }
 });
+
+test("without the IP header the rate-limit key is per visitor, never a shared placeholder", async () => {
+  const keys = [];
+  const env = makeEnv({ RATE_LIMITER: { limit: async ({ key }) => { keys.push(key); return { success: true }; } } });
+  const as = (ua, country) => {
+    const r = new Request("https://caribbean.countdowns.co/api/suggest", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "User-Agent": ua },
+      body: JSON.stringify(VALID),
+    });
+    Object.defineProperty(r, "cf", { value: { asn: 3215, country } });
+    return r;
+  };
+  await worker.fetch(as("Visitor-A", "FR"), env);
+  await worker.fetch(as("Visitor-B", "MQ"), env);
+  assert.equal(keys.length, 2);
+  assert.notEqual(keys[0], keys[1]);
+  assert.ok(keys.every((k) => /^[0-9a-f]{16}$/.test(k)));
+});
+
+/* ---- Sport and sailing fields (spec specs/2026-11-29-event-sport-sailing-fields-design.md) ---- */
+const SPORT = { ...VALID, type: "sport", details: ["running"], distancesKm: [10, 21.1], elevationGainM: 450, difficulty: "hard", openToAmateurs: true };
+const SAIL  = { ...VALID, type: "sailing", details: ["regatta"], boatClasses: ["catamaran", "multihull"], openToAmateurs: false };
+async function submit(body) { const env = makeEnv(); const res = await worker.fetch(post(body), env); return { res, env, json: await res.json() }; }
+
+test("sport fields are stored, with the right types", async () => {
+  const { res, env } = await submit(SPORT);
+  assert.equal(res.status, 201);
+  const s = JSON.parse(env.puts[0].value).suggestion;
+  assert.deepEqual(s.distancesKm, [10, 21.1]); assert.strictEqual(s.elevationGainM, 450); assert.equal(s.difficulty, "hard"); assert.strictEqual(s.openToAmateurs, true);
+  assert.ok(!("boatClasses" in s));
+});
+
+test("sailing fields are stored", async () => {
+  const { res, env } = await submit(SAIL);
+  assert.equal(res.status, 201);
+  const s = JSON.parse(env.puts[0].value).suggestion;
+  assert.deepEqual(s.boatClasses, ["catamaran", "multihull"]); assert.strictEqual(s.openToAmateurs, false);
+  assert.ok(!("distancesKm" in s) && !("difficulty" in s) && !("elevationGainM" in s));
+});
+
+test("an old payload without the new fields stores no new key", async () => {
+  const { res, env } = await submit(VALID);
+  assert.equal(res.status, 201);
+  const s = JSON.parse(env.puts[0].value).suggestion;
+  for (const k of ["distancesKm", "elevationGainM", "difficulty", "boatClasses", "openToAmateurs"]) assert.ok(!(k in s), k);
+});
+
+test("elevation sent as digits is stored as a number", async () => {
+  const { res, env } = await submit({ ...SPORT, elevationGainM: "300" });
+  assert.equal(res.status, 201); assert.strictEqual(JSON.parse(env.puts[0].value).suggestion.elevationGainM, 300);
+});
+
+test("D+ and D- per race are stored as lists in the order of the distances", async () => {
+  const { res, env } = await submit({ ...SPORT, distancesKm: [6, 10, 21], elevationGainM: [130, "310", 920], elevationLossM: [130, 310, 920] });
+  assert.equal(res.status, 201);
+  const s = JSON.parse(env.puts[0].value).suggestion;
+  assert.deepEqual(s.elevationGainM, [130, 310, 920]); assert.deepEqual(s.elevationLossM, [130, 310, 920]);
+});
+
+test("a single D- number is accepted and an empty D- list is ignored", async () => {
+  const a = await submit({ ...SPORT, elevationLossM: 400 });
+  assert.equal(a.res.status, 201); assert.strictEqual(JSON.parse(a.env.puts[0].value).suggestion.elevationLossM, 400);
+  const b = await submit({ ...SPORT, elevationLossM: [] });
+  assert.equal(b.res.status, 201); assert.ok(!("elevationLossM" in JSON.parse(b.env.puts[0].value).suggestion));
+});
+
+test("empty values of the new fields are ignored (blank form inputs)", async () => {
+  const { res, env } = await submit({ ...SPORT, distancesKm: [], elevationGainM: "", difficulty: "", boatClasses: [], openToAmateurs: null });
+  assert.equal(res.status, 201);
+  const s = JSON.parse(env.puts[0].value).suggestion;
+  for (const k of ["distancesKm", "elevationGainM", "difficulty", "boatClasses", "openToAmateurs"]) assert.ok(!(k in s), k);
+});
+
+for (const [name, body, field] of [
+  ["distances on a concert", { ...VALID, distancesKm: [5] }, "distancesKm"],
+  ["elevation on a regatta", { ...SAIL, elevationGainM: 100 }, "elevationGainM"],
+  ["difficulty on a regatta", { ...SAIL, difficulty: "easy" }, "difficulty"],
+  ["boat classes on a running event", { ...SPORT, boatClasses: ["dinghy"] }, "boatClasses"],
+  ["amateur flag on a concert", { ...VALID, openToAmateurs: true }, "openToAmateurs"],
+  ["more than five distances", { ...SPORT, distancesKm: [1, 2, 3, 4, 5, 6] }, "distancesKm"],
+  ["duplicate distances", { ...SPORT, distancesKm: [10, 10] }, "distancesKm"],
+  ["zero distance", { ...SPORT, distancesKm: [0] }, "distancesKm"],
+  ["distance above 1000 km", { ...SPORT, distancesKm: [1001] }, "distancesKm"],
+  ["distance as text", { ...SPORT, distancesKm: ["10"] }, "distancesKm"],
+  ["distance with four decimals", { ...SPORT, distancesKm: [10.1234] }, "distancesKm"],
+  ["fractional elevation", { ...SPORT, elevationGainM: 12.5 }, "elevationGainM"],
+  ["zero elevation", { ...SPORT, elevationGainM: 0 }, "elevationGainM"],
+  ["elevation above 9000", { ...SPORT, elevationGainM: 9001 }, "elevationGainM"],
+  ["elevation as free text", { ...SPORT, elevationGainM: "high" }, "elevationGainM"],
+  ["D+ list shorter than the distances", { ...SPORT, distancesKm: [6, 10, 21], elevationGainM: [130, 310] }, "elevationGainM"],
+  ["D- list without distances", { ...SPORT, distancesKm: [], elevationLossM: [100] }, "elevationLossM"],
+  ["D- of zero in a list", { ...SPORT, distancesKm: [6], elevationLossM: [0] }, "elevationLossM"],
+  ["fractional D-", { ...SPORT, elevationLossM: 12.5 }, "elevationLossM"],
+  ["D- on a regatta", { ...SAIL, elevationLossM: 100 }, "elevationLossM"],
+  ["unknown difficulty", { ...SPORT, difficulty: "extreme" }, "difficulty"],
+  ["unknown boat class", { ...SAIL, boatClasses: ["jetski"] }, "boatClasses"],
+  ["duplicate boat classes", { ...SAIL, boatClasses: ["ilca", "ilca"] }, "boatClasses"],
+  ["amateur flag as text", { ...SPORT, openToAmateurs: "yes" }, "openToAmateurs"],
+]) {
+  test("refused: " + name, async () => {
+    const { res, json, env } = await submit(body);
+    assert.equal(res.status, 400); assert.equal(json.field, field); assert.equal(env.puts.length, 0);
+  });
+}

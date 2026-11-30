@@ -44,7 +44,46 @@ var TZ_MAP = {
 };
 var COUNTRIES = Object.keys(TZ_MAP);
 
-var DETAILS = ["rap","afro","dancehall","shatta","zouk","kompa","jazz","blues","soul","reggae","calypso","steelpan","soca","bouyon","roots","electro","trail","running","triathlon","cycling","swimming","competition","team sport","water sport"];
+// The "details" choices depend on the type (values taken from the 2024-2027 data), so a running event never offers "multihull".
+var DETAILS_BY_TYPE = {
+  music:    ["rap","afro","dancehall","shatta","zouk","kompa","jazz","blues","soul","reggae","calypso","steelpan","soca","bouyon","roots","electro"],
+  carnival: ["carnival","calypso","soca","reggae","steelpan","cultural"],
+  sport:    ["running","trail","marathon","cycling","triathlon","swimming","hiking","sport fishing","deep-sea fishing","tournament","competition","team sport","water sport","multi-sport","fair","women only"],
+  sailing:  ["regatta","transatlantic","dinghy racing","competition","water sport"],
+  art:      ["cinema","theatre","graffiti","literary arts","market","fair","exhibition"],
+  culture:  ["cultural","flower","market","fair","exhibition"],
+  food:     ["cultural","market","fair"],
+  other:    ["fundraiser","market","fair","exhibition"]
+};
+// Display labels of the three kinds of event that need a translation (the other details are shown as their English value, as before)
+var DETAIL_LABELS = {
+  market:     { en:"Market",     fr:"Marché",                      kr:"Mache",                         es:"Mercado" },
+  fair:       { en:"Fair",       fr:"Foire / salon commercial",    kr:"Foir / salon komèsyal",         es:"Feria / salón comercial" },
+  exhibition: { en:"Exhibition", fr:"Exposition / salon d'art",    kr:"Ekspozisyon / salon atizay",    es:"Exposición / salón de arte" }
+};
+// Sport and sailing fields (spec specs/2026-11-29-event-sport-sailing-fields-design.md): all optional, sent only for the right type
+var BOAT_IDS = ["dinghy","optimist","ilca","catamaran","multihull","monohull","traditional"];
+var BOAT_LABELS = {
+  dinghy:      { en:"Dinghy",               fr:"Dériveur",              kr:"Dériveur",            es:"Deriva" },
+  optimist:    { en:"Optimist",             fr:"Optimist",              kr:"Optimist",            es:"Optimist" },
+  ilca:        { en:"ILCA",                 fr:"ILCA",                  kr:"ILCA",                es:"ILCA" },
+  catamaran:   { en:"Catamaran",            fr:"Catamaran",             kr:"Katamaran",           es:"Catamarán" },
+  multihull:   { en:"Multihull",            fr:"Multicoque",            kr:"Miltikok",            es:"Multicasco" },
+  monohull:    { en:"Monohull",             fr:"Monocoque",             kr:"Monokok",             es:"Monocasco" },
+  traditional: { en:"Traditional sailboats",fr:"Voiliers traditionnels",kr:"Vwalye tradisyonèl",  es:"Veleros tradicionales" }
+};
+var SPEC_LABELS = {
+  distance:  { en:"Distance (km)",              fr:"Distance (km)",               kr:"Distans (km)",              es:"Distancia (km)" },
+  addDist:   { en:"+ Add a distance",           fr:"+ Ajouter une distance",      kr:"+ Ajoute yon distans",      es:"+ Añadir una distancia" },
+  removeDist:{ en:"Remove this distance",       fr:"Retirer cette distance",      kr:"Retire distans sa a",       es:"Quitar esta distancia" },
+  gain:      { en:"Elevation gain D+ (m)",      fr:"Dénivelé positif D+ (m)",     kr:"Wotè D+ (mèt)",             es:"Desnivel positivo D+ (m)" },
+  loss:      { en:"Elevation loss D- (m)",      fr:"Dénivelé négatif D- (m)",     kr:"Desant D- (mèt)",           es:"Desnivel negativo D- (m)" },
+  difficulty:{ en:"Difficulty",                 fr:"Difficulté",                  kr:"Difikilté",                 es:"Dificultad" },
+  easy:      { en:"Easy",                       fr:"Facile",                      kr:"Fasil",                     es:"Fácil" },
+  medium:    { en:"Medium",                     fr:"Moyen",                       kr:"Mwayen",                    es:"Media" },
+  hard:      { en:"Hard",                       fr:"Difficile",                   kr:"Difisil",                   es:"Difícil" }
+};
+function tx(o) { return o[lang] || o.en; }
 
 var TICKET_PLATFORMS = [
   { name: "Website",           placeholder: "https://..." },
@@ -149,9 +188,22 @@ var STEPS = [
     },
     question:{ en:"What type of event is it?",            fr:"Quel type d'événement est-ce ?",          kr:"Ki kalité évènman li ye ?",            es:"¿Qué tipo de evento es?" },
     hint:    { en:"",                                     fr:"",                                        kr:"",                                    es:"" } },
-  { id:"details",     required:false, type:"multiselect", options:DETAILS,
+  { id:"details",     required:false, type:"multiselect", options:function() { return DETAILS_BY_TYPE[state.type] || []; },
     question:{ en:"Event details (genres, activities...)",   fr:"Détails de l'événement (genres, activités...)", kr:"Détay évènman an (jan mizik, aktivite...)", es:"Detalles del evento (géneros, actividades...)" },
     hint:    { en:"Select all that apply",                fr:"Sélectionnez tout ce qui s'applique",     kr:"Chwazi tout sa ki aplike",            es:"Selecciona todos los que apliquen" } },
+  { id:"sportSpecs",  required:false, type:"sport-specs", when:function() { return state.type === "sport"; },
+    question:{ en:"Distances, elevation and difficulty (if any)", fr:"Distances, dénivelé et difficulté (le cas échéant)", kr:"Distans, wotè ak difikilté (si genyen)", es:"Distancias, desnivel y dificultad (si existen)" },
+    hint:    { en:"Add each distance in km (10, 21.1...). Leave blank what you don't know.", fr:"Ajoutez chaque distance en km (10 ; 21,1...). Laissez vide ce que vous ne savez pas.", kr:"Ajoute chak distans an km (10, 21.1...). Kite vid sa ou pa konnen.", es:"Añade cada distancia en km (10; 21,1...). Deja en blanco lo que no sepas." } },
+  { id:"boatClasses", required:false, type:"multiselect", key:"boatClasses", options:BOAT_IDS, optionLabels:BOAT_LABELS, when:function() { return state.type === "sailing"; },
+    question:{ en:"Which boat classes can take part?", fr:"Quelles catégories de bateaux peuvent participer ?", kr:"Ki kalité bato ki ka patisipé ?", es:"¿Qué categorías de barcos pueden participar?" },
+    hint:    { en:"Select all that apply (leave blank if you don't know)", fr:"Sélectionnez tout ce qui s'applique (vide si vous ne savez pas)", kr:"Chwazi tout sa ki aplike (kite vid si ou pa konnen)", es:"Selecciona todo lo que aplique (vacío si no lo sabes)" } },
+  { id:"openToAmateurs", required:false, type:"select", options:["yes","no"], when:function() { return state.type === "sport" || state.type === "sailing"; },
+    optionLabels:{
+      "yes": { en:"Yes, amateurs can take part",          fr:"Oui, les amateurs peuvent participer",        kr:"Wi, amatè yo ka patisipé",                    es:"Sí, pueden participar aficionados" },
+      "no":  { en:"No, licensed or professional only",    fr:"Non, licenciés ou professionnels seulement", kr:"Non, sèlman moun ki gen lisans oswa pwofesyonèl", es:"No, solo federados o profesionales" }
+    },
+    question:{ en:"Is it open to amateurs?", fr:"Est-ce ouvert aux amateurs ?", kr:"Eske li ouvè pou amatè yo ?", es:"¿Está abierto a aficionados?" },
+    hint:    { en:"Leave blank if you don't know", fr:"Laissez vide si vous ne savez pas", kr:"Kite vid si ou pa konnen", es:"Deja en blanco si no lo sabes" } },
   { id:"image",       required:false, type:"url",
     question:{ en:"Do you have an image URL?",            fr:"Avez-vous une URL d'image ?",             kr:"Eske ou gen yon URL imaj ?",           es:"¿Tienes una URL de imagen?" },
     hint:    { en:"Link to a photo (blank if none)",      fr:"Lien vers une photo (vide si aucune)",    kr:"Lyen nan foto a (kite vid si pa gen)", es:"Enlace a una foto (en blanco si no hay)" } },
@@ -173,7 +225,18 @@ var STEPS = [
 ];
 
 var currentStep = 0;
-var state = { details: [], tickets: [], ecoSignals: [] };
+var state = { details: [], boatClasses: [], distancesRaw: [], tickets: [], ecoSignals: [] };
+
+// Steps shown for the chosen type (the sport and sailing steps only appear for their type)
+function activeSteps() { return STEPS.filter(function(s) { return !s.when || s.when(); }); }
+// A new type drops what only belongs to the old one, so nothing stale can be sent
+function onTypeChange() {
+  var allowed = DETAILS_BY_TYPE[state.type] || [];
+  state.details = state.details.filter(function(d) { return allowed.indexOf(d) !== -1; });
+  if (state.type !== "sport")   { state.distancesRaw = []; state.gainRaw = []; state.lossRaw = []; state.difficulty = ""; }
+  if (state.type !== "sailing") { state.boatClasses = []; }
+  if (state.type !== "sport" && state.type !== "sailing") { state.openToAmateurs = ""; }
+}
 
 function applyLang() {
   LANGS.forEach(function(l) {
@@ -191,7 +254,7 @@ window.setLang = function(l) {
   lang = l;
   localStorage.setItem("lang", lang);
   applyLang();
-  if (currentStep < STEPS.length) { renderStep(currentStep); } else { renderFinal(); }
+  if (currentStep < activeSteps().length) { renderStep(currentStep); } else { renderFinal(); }
 };
 
 function escHtml(s) {
@@ -202,7 +265,7 @@ function updateProgress() {
   var bar = document.getElementById("wizardProgress");
   if (!bar) return;
   bar.textContent = "";
-  var total = STEPS.length + 1;
+  var total = activeSteps().length + 1;
   for (var i = 0; i < total; i++) {
     var seg = document.createElement("div");
     seg.className = "progress-seg" + (i <= currentStep ? " filled" : "");
@@ -211,7 +274,7 @@ function updateProgress() {
 }
 
 function isStepValid(n) {
-  var step = STEPS[n];
+  var step = activeSteps()[n];
   if (!step.required) return true;
   if (step.type === "date-range") return !!(state.startDate && state.endDate);
   if (step.type === "select")     return !!(state[step.id]);
@@ -220,10 +283,11 @@ function isStepValid(n) {
 }
 
 function hasValue(n) {
-  var step = STEPS[n];
+  var step = activeSteps()[n];
   if (step.type === "date-range")   return !!(state.startDate || state.endDate);
   if (step.type === "edition-range") return !!(state.edition || state.firstYear);
-  if (step.type === "multiselect") return state.details.length > 0;
+  if (step.type === "multiselect") return (state[step.key || "details"] || []).length > 0;
+  if (step.type === "sport-specs") return !!(state.distancesRaw.some(function(v) { return v; }) || (state.gainRaw || []).some(function(v) { return v; }) || (state.lossRaw || []).some(function(v) { return v; }) || state.difficulty);
   if (step.type === "tickets")     return state.tickets.length > 0;
   if (step.type === "eco")         return state.ecoSignals.length > 0;
   return !!(state[step.id]);
@@ -233,7 +297,7 @@ function updateNav(n) {
   var btnNext = document.getElementById("btnNext");
   var btnBack = document.getElementById("btnBack");
   if (!btnNext) return;
-  var step = STEPS[n];
+  var step = activeSteps()[n];
   btnNext.disabled = step.required && !isStepValid(n);
   btnNext.textContent = (!step.required && !hasValue(n))
     ? (LABELS.skip[lang] || LABELS.skip.en)
@@ -245,13 +309,13 @@ function updateNav(n) {
 }
 
 function renderStep(n) {
-  var step      = STEPS[n];
+  var step      = activeSteps()[n];
   var container = document.getElementById("wizardStep");
   if (!container) return;
   var q    = step.question[lang] || step.question.en;
   var hint = step.hint ? (step.hint[lang] || step.hint.en) : "";
 
-  var html = '<div class="step-num">' + (n + 1) + ' / ' + (STEPS.length + 1) + '</div>'
+  var html = '<div class="step-num">' + (n + 1) + ' / ' + (activeSteps().length + 1) + '</div>'
            + '<div class="step-question">' + escHtml(q) + '</div>'
            + (hint ? '<div class="step-hint">' + escHtml(hint) + '</div>' : '');
 
@@ -291,12 +355,34 @@ function renderStep(n) {
       html += '<div class="tz-note">→ ' + escHtml(state.timezone) + '</div>';
     }
   } else if (step.type === "multiselect") {
+    var msKey = step.key || "details", msOpts = typeof step.options === "function" ? step.options() : step.options;
     html += '<div class="details-grid" id="detailsGrid">';
-    step.options.forEach(function(opt) {
-      var sel = state.details.indexOf(opt) !== -1;
-      html += '<button class="detail-option' + (sel ? " selected" : "") + '" data-detail="' + escHtml(opt) + '" type="button">' + escHtml(opt) + '</button>';
+    msOpts.forEach(function(opt) {
+      var sel = (state[msKey] || []).indexOf(opt) !== -1;
+      var lbl = step.optionLabels ? tx(step.optionLabels[opt]) : (DETAIL_LABELS[opt] ? tx(DETAIL_LABELS[opt]) : opt);
+      html += '<button class="detail-option' + (sel ? " selected" : "") + '" data-detail="' + escHtml(opt) + '" type="button">' + escHtml(lbl) + '</button>';
     });
     html += '</div>';
+  } else if (step.type === "sport-specs") {
+    var rows = state.distancesRaw.length ? state.distancesRaw : [""];
+    state.gainRaw = state.gainRaw || []; state.lossRaw = state.lossRaw || [];
+    html += '<div id="distRows">';
+    rows.forEach(function(v, i) {
+      html += '<div class="dist-row">'
+            + '<input type="number" min="0.001" max="1000" step="any" class="step-input dist-input" data-i="' + i + '" aria-label="' + escHtml(tx(SPEC_LABELS.distance)) + '" value="' + escHtml(v) + '" />'
+            + '<span class="dist-unit">km</span>'
+            + '<input type="number" min="1" max="9000" step="1" class="step-input gain-input" data-i="' + i + '" placeholder="D+" aria-label="' + escHtml(tx(SPEC_LABELS.gain)) + '" value="' + escHtml(state.gainRaw[i] || "") + '" />'
+            + '<input type="number" min="1" max="9000" step="1" class="step-input loss-input" data-i="' + i + '" placeholder="D-" aria-label="' + escHtml(tx(SPEC_LABELS.loss)) + '" value="' + escHtml(state.lossRaw[i] || "") + '" />'
+            + '<span class="dist-unit">m</span>'
+            + (rows.length > 1 ? '<button type="button" class="detail-option dist-del" data-i="' + i + '" aria-label="' + escHtml(tx(SPEC_LABELS.removeDist)) + '">&times;</button>' : '')
+            + '</div>';
+    });
+    html += '</div>';
+    if (rows.length < 5) html += '<button type="button" class="detail-option" id="addDist">' + escHtml(tx(SPEC_LABELS.addDist)) + '</button>';
+    html += '<div class="date-row">'
+          + '<div><div class="date-label">' + escHtml(tx(SPEC_LABELS.difficulty)) + '</div><select id="diffSelect" class="step-input" aria-label="' + escHtml(tx(SPEC_LABELS.difficulty)) + '"><option value="">—</option>'
+          + ["easy","medium","hard"].map(function(d) { return '<option value="' + d + '"' + (state.difficulty === d ? " selected" : "") + '>' + escHtml(tx(SPEC_LABELS[d])) + '</option>'; }).join("")
+          + '</select></div></div>';
   } else if (step.type === "tickets") {
     html += '<div id="ticketPlatforms">';
     TICKET_PLATFORMS.forEach(function(p) {
@@ -335,6 +421,7 @@ function renderStep(n) {
     if (selEl) {
       selEl.addEventListener("change", function() {
         state[step.id] = selEl.value;
+        if (step.id === "type") onTypeChange();
         if (step.id === "country") {
           state.timezone = TZ_MAP[selEl.value] || "";
           var note = container.querySelector(".tz-note");
@@ -345,14 +432,24 @@ function renderStep(n) {
       });
     }
   } else if (step.type === "multiselect") {
+    var hKey = step.key || "details";
     container.querySelectorAll(".detail-option").forEach(function(btn) {
       btn.addEventListener("click", function() {
-        var v = btn.getAttribute("data-detail"), idx = state.details.indexOf(v);
-        if (idx === -1) { state.details.push(v); btn.classList.add("selected"); }
-        else            { state.details.splice(idx, 1); btn.classList.remove("selected"); }
+        var v = btn.getAttribute("data-detail"), idx = state[hKey].indexOf(v);
+        if (idx === -1) { state[hKey].push(v); btn.classList.add("selected"); }
+        else            { state[hKey].splice(idx, 1); btn.classList.remove("selected"); }
         updateNav(n);
       });
     });
+  } else if (step.type === "sport-specs") {
+    var readCol = function(sel) { return Array.prototype.map.call(container.querySelectorAll(sel), function(i) { return i.value; }); };
+    var readDist = function() { state.distancesRaw = readCol(".dist-input"); state.gainRaw = readCol(".gain-input"); state.lossRaw = readCol(".loss-input"); };
+    container.querySelectorAll(".dist-input, .gain-input, .loss-input").forEach(function(i) { i.addEventListener("input", function() { readDist(); updateNav(n); }); });
+    container.querySelectorAll(".dist-del").forEach(function(b) { b.addEventListener("click", function() { readDist(); var k = Number(b.getAttribute("data-i")); state.distancesRaw.splice(k, 1); state.gainRaw.splice(k, 1); state.lossRaw.splice(k, 1); renderStep(n); }); });
+    var addB = container.querySelector("#addDist");
+    if (addB) addB.addEventListener("click", function() { readDist(); if (!state.distancesRaw.length) { state.distancesRaw = [""]; state.gainRaw = [""]; state.lossRaw = [""]; } state.distancesRaw.push(""); state.gainRaw.push(""); state.lossRaw.push(""); renderStep(n); });
+    var dfEl = container.querySelector("#diffSelect");
+    if (dfEl) dfEl.addEventListener("change", function() { state.difficulty = dfEl.value; updateNav(n); });
   } else if (step.type === "tickets") {
     container.querySelectorAll("button[data-platform]").forEach(function(btn) {
       btn.addEventListener("click", function() {
@@ -397,13 +494,13 @@ function renderStep(n) {
 }
 
 function saveStep(n) {
-  var step = STEPS[n];
+  var step = activeSteps()[n];
   if (step.type === "text" || step.type === "url" || step.type === "textarea") {
     var input = document.getElementById("stepInput");
     if (input) state[step.id] = input.value.trim();
   } else if (step.type === "select") {
     var input = document.getElementById("stepInput");
-    if (input) { state[step.id] = input.value; if (step.id === "country") state.timezone = TZ_MAP[input.value] || ""; }
+    if (input) { state[step.id] = input.value; if (step.id === "type") onTypeChange(); if (step.id === "country") state.timezone = TZ_MAP[input.value] || ""; }
   } else if (step.type === "date-range") {
     var sd = document.getElementById("startDate"), ed = document.getElementById("endDate");
     if (sd) state.startDate = sd.value;
@@ -412,12 +509,17 @@ function saveStep(n) {
     var edNum = document.getElementById("editionNum"), fyNum = document.getElementById("firstYearNum");
     if (edNum) state.edition   = edNum.value.trim();
     if (fyNum) state.firstYear = fyNum.value.trim();
+  } else if (step.type === "sport-specs") {
+    var colOf = function(sel) { return Array.prototype.map.call(document.querySelectorAll(sel), function(i) { return i.value; }); };
+    state.distancesRaw = colOf(".dist-input"); state.gainRaw = colOf(".gain-input"); state.lossRaw = colOf(".loss-input");
+    var df = document.getElementById("diffSelect");
+    if (df) state.difficulty = df.value;
   }
   // multiselect, tickets, eco update state in real-time via event listeners
 }
 
 function buildPayload() {
-  return {
+  var p = {
     name:        state.name        || "",
     website:     state.website     || "",
     description: state.description || "",
@@ -439,6 +541,31 @@ function buildPayload() {
     organizer:   state.organizer   || "",
     priceRange:  state.priceRange  || ""
   };
+  // sport and sailing fields: cleaned here, sent only for the right type (the Worker checks them again)
+  if (state.type === "sport") {
+    var seen = {}, dists = [], gains = [], losses = [];
+    var metres = function(raw) { var t = String(raw || "").trim(), m = Number(t); return t && Number.isInteger(m) && m >= 1 && m <= 9000 ? m : 0; };
+    state.distancesRaw.forEach(function(raw, i) {
+      var n = Number(String(raw).replace(",", ".").trim());
+      if (String(raw).trim() && n > 0 && n <= 1000 && Math.round(n * 1000) / 1000 === n && !seen[n] && dists.length < 5) {
+        seen[n] = true; dists.push(n); gains.push(metres((state.gainRaw || [])[i])); losses.push(metres((state.lossRaw || [])[i]));
+      }
+    });
+    if (dists.length) p.distancesKm = dists;
+    // D+ and D- go in the order of the distances, and only when EVERY race has one (the lists must be as long as the distances)
+    if (dists.length && gains.every(Boolean)) p.elevationGainM = gains;
+    if (dists.length && losses.every(Boolean)) p.elevationLossM = losses;
+    if (["easy","medium","hard"].indexOf(state.difficulty) !== -1) p.difficulty = state.difficulty;
+  }
+  if (state.type === "sailing") {
+    var boats = BOAT_IDS.filter(function(b) { return state.boatClasses.indexOf(b) !== -1; });
+    if (boats.length) p.boatClasses = boats;
+  }
+  if (state.type === "sport" || state.type === "sailing") {
+    if (state.openToAmateurs === "yes") p.openToAmateurs = true;
+    if (state.openToAmateurs === "no")  p.openToAmateurs = false;
+  }
+  return p;
 }
 
 var finalState    = "idle"; // idle | sending | sent | error
@@ -508,11 +635,11 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 
   document.getElementById("btnNext").addEventListener("click", function() {
-    if (currentStep < STEPS.length) {
+    if (currentStep < activeSteps().length) {
       saveStep(currentStep);
       currentStep++;
       updateProgress();
-      if (currentStep === STEPS.length) { renderFinal(); } else { renderStep(currentStep); }
+      if (currentStep === activeSteps().length) { renderFinal(); } else { renderStep(currentStep); }
     }
   });
 
