@@ -49,12 +49,21 @@ import PageFooter from "../../components/PageFooter.astro";
     .cta { background: var(--panel); border: 1px solid var(--accent); border-radius: 8px; padding: 18px 22px; margin-top: 32px; font-size: 14px; color: var(--pg-text2); }
     .intro a, .crit a, .menu a { color: var(--sp-link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
     .cta a { color: var(--sp-link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .more { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); margin: 8px 0 4px; }
+    .more summary { cursor: pointer; padding: 10px 14px; font-weight: 700; color: var(--sp-link); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-radius: 8px; }
+    .more summary::-webkit-details-marker { display: none; }
+    .more summary::after { content: "+"; font-size: 20px; line-height: 1; flex: none; }
+    .more[open] summary::after { content: "\2212"; }
+    .more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .more .menu { margin: 0; padding: 0 14px 6px; }
+    .more .menu li:last-child { border-bottom: none; }
+    .crit p.rule.key { color: var(--sp-link); font-weight: 700; font-size: 14px; margin: 0 0 10px; }
   </style>
 </head>
 
 <body>
 <LiveBanner variant="alert" />
-<SiteHeader />
+<SiteHeader langs={["en", "fr"]} />
   <main class="page">
 
 
@@ -84,74 +93,108 @@ import PageFooter from "../../components/PageFooter.astro";
 
     <section class="crit" id="attendeeTransport">
       <h2 class="sub"><span class="t-en">Shared attendee transport</span><span class="t-fr">Transport partagé du public</span></h2>
-      <div class="why">
-        <span class="t-en">Fan travel generates ~38× more CO₂ than artist travel, hotels and gear combined (REVERB, 2024) — the single highest-impact item on the whole list.</span>
-        <span class="t-fr">Le transport du public génère ~38× plus de CO₂ que les déplacements des artistes, l'hébergement et le matériel réunis (REVERB, 2024) — l'élément le plus impactant de toute la liste.</span>
-      </div>
       <p>
-        <span class="t-en">Organizing without promoting fails (people default to solo driving); promoting without organizing fails (a plan with no service is an empty promise). So do both: set up at least one option, then put it on every ticket, the website and socials. Concrete partners:</span>
-        <span class="t-fr">Organiser sans communiquer échoue (chacun vient en voiture solo) ; communiquer sans organiser échoue (un plan sans service est une promesse vide). Faites donc les deux : mettez en place au moins une option, puis affichez-la sur chaque billet, le site et les réseaux. Partenaires concrets :</span>
+        <span class="t-en">Fan travel generates ~38× more CO₂ than artist travel, hotels and gear combined (REVERB, 2024) — the single highest-impact item on the whole list. Organizing without promoting fails (people default to solo driving); promoting without organizing fails (a plan with no service is an empty promise). So do both: set up at least one option, then put it on every ticket, the website and socials.</span>
+        <span class="t-fr">Le transport du public génère ~38× plus de CO₂ que les déplacements des artistes, l'hébergement et le matériel réunis (REVERB, 2024) — l'élément le plus impactant de toute la liste. Organiser sans communiquer échoue (chacun vient en voiture solo) ; communiquer sans organiser échoue (un plan sans service est une promesse vide). Faites donc les deux : mettez en place au moins une option, puis affichez-la sur chaque billet, le site et les réseaux.</span>
       </p>
-      <ul class="menu">
-        <li><span class="t-en"><b>Carsharing</b> — arrange an event code / drop-off zone with a local operator.</span><span class="t-fr"><b>Autopartage</b> — mettez en place un code événement / une zone de dépose avec un opérateur local.</span></li>
-        <li><span class="t-en"><b>Taxi / VTC</b> — negotiate a group flat rate + a signposted pickup point with a co-op or VTC; print the number on tickets.</span><span class="t-fr"><b>Taxi / VTC</b> — négociez un forfait de groupe + un point de prise en charge signalé avec une coopérative ou un VTC ; imprimez le numéro sur les billets.</span></li>
-        <li><span class="t-en"><b>Shuttle</b> — charter a bus company for loops from relay car parks / town centres.</span><span class="t-fr"><b>Navette</b> — affrétez un autocariste pour des rotations depuis des parkings relais / centres-villes.</span></li>
-        <li><span class="t-en"><b>Carpool</b> — open an event page on a local carpool platform or a simple shared form / group and reserve the best-placed parking for full cars.</span><span class="t-fr"><b>Covoiturage</b> — créez une page événement sur une plateforme locale ou un simple formulaire / groupe partagé, et réservez les meilleures places aux voitures pleines.</span></li>
-        <li><span class="t-en"><b>Public transit</b> — ask the island bus network for extra or late event-day service, or bundle a transit pass into the ticket.</span><span class="t-fr"><b>Transport en commun</b> — demandez au réseau de bus de l'île des dessertes supplémentaires ou tardives le jour J, ou intégrez un titre de transport au billet.</span></li>
-        <li><span class="t-en"><b>Active travel</b> — staffed bike parking + a short walking / cycling map for nearby attendees.</span><span class="t-fr"><b>Mobilité active</b> — parking vélo surveillé + une petite carte à pied / à vélo pour les festivaliers proches.</span></li>
-      </ul>
-      <p class="rule">
+      <p class="rule key">
         <span class="t-en">Rule: make solo driving the least convenient option — carpools & shuttles get the closest parking.</span>
         <span class="t-fr">Règle : faites de la voiture solo l'option la moins pratique — covoiturages & navettes ont le parking le plus proche.</span>
       </p>
+      <details class="more">
+        <summary><span class="t-en">Concrete examples of actions to implement</span><span class="t-fr">Exemples concrets d'actions à mettre en œuvre</span></summary>
+        <ul class="menu">
+          <li><span class="t-en"><b>Carsharing</b> — arrange an event code / drop-off zone with a local operator.</span><span class="t-fr"><b>Autopartage</b> — mettez en place un code événement / une zone de dépose avec un opérateur local.</span></li>
+          <li><span class="t-en"><b>Taxi / VTC</b> — negotiate a group flat rate + a signposted pickup point with a co-op or VTC; print the number on tickets.</span><span class="t-fr"><b>Taxi / VTC</b> — négociez un forfait de groupe + un point de prise en charge signalé avec une coopérative ou un VTC ; imprimez le numéro sur les billets.</span></li>
+          <li><span class="t-en"><b>Shuttle</b> — charter a bus company for loops from relay car parks / town centres.</span><span class="t-fr"><b>Navette</b> — affrétez un autocariste pour des rotations depuis des parkings relais / centres-villes.</span></li>
+          <li><span class="t-en"><b>Carpool</b> — open an event page on a local carpool platform or a simple shared form / group and reserve the best-placed parking for full cars.</span><span class="t-fr"><b>Covoiturage</b> — créez une page événement sur une plateforme locale ou un simple formulaire / groupe partagé, et réservez les meilleures places aux voitures pleines.</span></li>
+          <li><span class="t-en"><b>Public transit</b> — ask the island bus network for extra or late event-day service, or bundle a transit pass into the ticket.</span><span class="t-fr"><b>Transport en commun</b> — demandez au réseau de bus de l'île des dessertes supplémentaires ou tardives le jour J, ou intégrez un titre de transport au billet.</span></li>
+          <li><span class="t-en"><b>Active travel</b> — staffed bike parking + a short walking / cycling map for nearby attendees.</span><span class="t-fr"><b>Mobilité active</b> — parking vélo surveillé + une petite carte à pied / à vélo pour les festivaliers proches.</span></li>
+        </ul>
+      </details>
     </section>
 
     <section class="crit" id="renewableEnergy">
       <h2 class="sub"><span class="t-en">Renewable or grid energy</span><span class="t-fr">Énergie renouvelable ou réseau</span></h2>
-      <div class="why">
-        <span class="t-en">Diesel generators are the single biggest on-site emission source at most events.</span>
-        <span class="t-fr">Les groupes électrogènes diesel sont la première source d'émissions sur site de la plupart des événements.</span>
-      </div>
       <p>
-        <span class="t-en">Use grid power wherever the venue allows it. Off-grid, rent solar + battery generators (increasingly available from event-hire firms) instead of diesel; size units to the real load and sub-meter each stage so nothing runs oversized. Publish your energy mix.</span>
-        <span class="t-fr">Utilisez le réseau électrique dès que le site le permet. Hors réseau, louez des générateurs solaires + batteries (de plus en plus proposés par les loueurs événementiels) plutôt que du diesel ; dimensionnez selon la charge réelle et sous-comptez chaque scène pour ne rien surdimensionner. Publiez votre mix énergétique.</span>
+        <span class="t-en">Diesel generators are the single biggest on-site emission source at most events. Choose the source, size it to the real load, then publish your energy mix.</span>
+        <span class="t-fr">Les groupes électrogènes diesel sont la première source d'émissions sur site de la plupart des événements. Choisissez la source, dimensionnez selon la charge réelle, puis publiez votre mix énergétique.</span>
       </p>
+      <p class="rule key">
+        <span class="t-en">Rule: grid power first, solar + battery off-grid, diesel last.</span>
+        <span class="t-fr">Règle : le réseau d'abord, le solaire + batteries hors réseau, le diesel en dernier.</span>
+      </p>
+      <details class="more">
+        <summary><span class="t-en">Concrete examples of actions to implement</span><span class="t-fr">Exemples concrets d'actions à mettre en œuvre</span></summary>
+        <ul class="menu">
+          <li><span class="t-en"><b>Grid power</b> — use it wherever the venue allows it.</span><span class="t-fr"><b>Réseau</b> — utilisez le réseau électrique dès que le site le permet.</span></li>
+          <li><span class="t-en"><b>Solar + battery</b> — off-grid, rent solar + battery generators (increasingly available from event-hire firms) instead of diesel.</span><span class="t-fr"><b>Solaire + batteries</b> — hors réseau, louez des générateurs solaires + batteries (de plus en plus proposés par les loueurs événementiels) plutôt que du diesel.</span></li>
+          <li><span class="t-en"><b>Right-sizing</b> — size units to the real load and sub-meter each stage so nothing runs oversized.</span><span class="t-fr"><b>Dimensionnement</b> — dimensionnez selon la charge réelle et sous-comptez chaque scène pour ne rien surdimensionner.</span></li>
+          <li><span class="t-en"><b>Transparency</b> — publish your energy mix.</span><span class="t-fr"><b>Transparence</b> — publiez votre mix énergétique.</span></li>
+        </ul>
+      </details>
     </section>
 
     <section class="crit" id="carbonOffset">
       <h2 class="sub"><span class="t-en">Carbon offset programme</span><span class="t-fr">Programme de compensation carbone</span></h2>
-      <div class="why">
-        <span class="t-en">Island isolation makes some emissions unavoidable — artist flights, freight. Offset what you can't cut.</span>
-        <span class="t-fr">L'isolement insulaire rend certaines émissions inévitables — vols des artistes, fret. Compensez ce que vous ne pouvez pas éviter.</span>
-      </div>
       <p>
-        <span class="t-en">Partner with a Gold Standard or VCS-certified scheme (avoid uncertified "offsets"). A €1–2 per-ticket levy is enough to cover the average festival footprint. Publish the total tonnes offset alongside ticket sales — transparency is the point.</span>
-        <span class="t-fr">Associez-vous à un programme certifié Gold Standard ou VCS (évitez les « compensations » non certifiées). Une contribution de 1–2 € par billet suffit à couvrir l'empreinte moyenne d'un festival. Publiez le total de tonnes compensées avec vos données de billetterie — la transparence est l'objectif.</span>
+        <span class="t-en">Island isolation makes some emissions unavoidable — artist flights, freight. Offset what you can't cut. For the average festival, covering those emissions costs about €1–2 per ticket.</span>
+        <span class="t-fr">L'isolement insulaire rend certaines émissions inévitables — vols des artistes, fret. Compensez ce que vous ne pouvez pas éviter. Pour un festival moyen, couvrir ces émissions coûte environ 1 à 2 € par billet.</span>
       </p>
+      <p class="rule key">
+        <span class="t-en">Rule: offset only what you can't cut, through a certified scheme, and publish the tonnes.</span>
+        <span class="t-fr">Règle : compensez seulement ce que vous ne pouvez pas réduire, via un programme certifié, et publiez les tonnes.</span>
+      </p>
+      <details class="more">
+        <summary><span class="t-en">Concrete examples of actions to implement</span><span class="t-fr">Exemples concrets d'actions à mettre en œuvre</span></summary>
+        <ul class="menu">
+          <li><span class="t-en"><b>Certified scheme</b> — partner with a Gold Standard or VCS-certified scheme; avoid uncertified “offsets”.</span><span class="t-fr"><b>Programme certifié</b> — associez-vous à un programme certifié Gold Standard ou VCS (évitez les « compensations » non certifiées).</span></li>
+          <li><span class="t-en"><b>Per-ticket levy</b> — a €1–2 levy per ticket is enough to cover the average festival footprint.</span><span class="t-fr"><b>Contribution par billet</b> — une contribution de 1–2 € par billet suffit à couvrir l'empreinte moyenne d'un festival.</span></li>
+          <li><span class="t-en"><b>What to offset</b> — the unavoidable: artist flights and freight.</span><span class="t-fr"><b>Ce qu'on compense</b> — l'inévitable : vols des artistes et fret.</span></li>
+          <li><span class="t-en"><b>Publication</b> — publish the total tonnes offset alongside ticket sales: transparency is the point.</span><span class="t-fr"><b>Publication</b> — publiez le total de tonnes compensées avec vos données de billetterie : la transparence est l'objectif.</span></li>
+        </ul>
+      </details>
     </section>
 
     <section class="crit" id="localHeadliners">
       <h2 class="sub"><span class="t-en">Regional headliners</span><span class="t-fr">Têtes d'affiche régionales</span></h2>
-      <div class="why">
-        <span class="t-en">A single long-haul intercontinental return flight ≈ 1.2 t CO₂e/person. A transatlantic act + crew (5 people) can equal a 2,000-person festival's entire ground-transport footprint.</span>
-        <span class="t-fr">Un aller-retour long-courrier intercontinental ≈ 1,2 t CO₂e/personne. Un artiste transatlantique + équipe (5 personnes) peut égaler l'empreinte transport au sol d'un festival de 2 000 personnes.</span>
-      </div>
       <p>
-        <span class="t-en">Prioritise Caribbean and regional artists — inter-island flights emit roughly 20× less than transatlantic routes and the line-up stays rooted in the region's own scene.</span>
-        <span class="t-fr">Privilégiez les artistes caribéens et régionaux — les vols inter-îles émettent environ 20× moins que les routes transatlantiques et la programmation reste ancrée dans la scène régionale.</span>
+        <span class="t-en">A single long-haul intercontinental return flight ≈ 1.2 t CO₂e/person. A transatlantic act + crew (5 people) can equal a 2,000-person festival's entire ground-transport footprint. Who you book decides how far the line-up flies.</span>
+        <span class="t-fr">Un aller-retour long-courrier intercontinental ≈ 1,2 t CO₂e/personne. Un artiste transatlantique + équipe (5 personnes) peut égaler l'empreinte transport au sol d'un festival de 2 000 personnes. Les artistes que vous programmez décident de la distance que parcourt l'affiche.</span>
       </p>
+      <p class="rule key">
+        <span class="t-en">Rule: book Caribbean and regional artists first.</span>
+        <span class="t-fr">Règle : programmez d'abord des artistes caribéens et régionaux.</span>
+      </p>
+      <details class="more">
+        <summary><span class="t-en">Concrete examples of actions to implement</span><span class="t-fr">Exemples concrets d'actions à mettre en œuvre</span></summary>
+        <ul class="menu">
+          <li><span class="t-en"><b>Regional first</b> — prioritise Caribbean and regional artists when you build the line-up.</span><span class="t-fr"><b>Région d'abord</b> — privilégiez les artistes caribéens et régionaux en construisant la programmation.</span></li>
+          <li><span class="t-en"><b>Inter-island flights</b> — they emit roughly 20× less than transatlantic routes.</span><span class="t-fr"><b>Vols inter-îles</b> — ils émettent environ 20× moins que les routes transatlantiques.</span></li>
+          <li><span class="t-en"><b>Count the crew</b> — a transatlantic act with a crew of 5 can equal the ground-transport footprint of a 2,000-person festival.</span><span class="t-fr"><b>Comptez l'équipe</b> — un artiste transatlantique + équipe (5 personnes) peut égaler l'empreinte transport au sol d'un festival de 2 000 personnes.</span></li>
+          <li><span class="t-en"><b>Regional scene</b> — the line-up stays rooted in the region's own scene.</span><span class="t-fr"><b>Scène régionale</b> — la programmation reste ancrée dans la scène régionale.</span></li>
+        </ul>
+      </details>
     </section>
 
     <section class="crit" id="lowCarbonCatering">
       <h2 class="sub"><span class="t-en">Low-carbon catering</span><span class="t-fr">Restauration bas-carbone</span></h2>
-      <div class="why">
-        <span class="t-en">Food ≈ 25% of global greenhouse gas (GHG); beef and lamb generate up to 20× more per serving than plant-based dishes.</span>
-        <span class="t-fr">L'alimentation ≈ 25% des émissions mondiales de gaz à effet de serre (GES) ; le bœuf et l'agneau génèrent jusqu'à 20× plus par portion que les plats végétaux.</span>
-      </div>
       <p>
-        <span class="t-en">Require each vendor to feature at least one plant-based or legume dish prominently — it aligns naturally with Caribbean cuisine (rice and peas, lentil soup, breadfruit, plantain). Document and publish the plant-based : meat stall ratio.</span>
-        <span class="t-fr">Exigez que chaque restaurateur mette en avant au moins un plat végétal ou à base de légumineuses — cela s'aligne naturellement avec la cuisine caribéenne (riz et pois, soupe de lentilles, fruit à pain, banane plantain). Documentez et publiez le ratio de stands végétaux : viande.</span>
+        <span class="t-en">Food ≈ 25% of global greenhouse gas (GHG); beef and lamb generate up to 20× more per serving than plant-based dishes. Plant-based dishes fit Caribbean cuisine naturally: put them up front.</span>
+        <span class="t-fr">L'alimentation ≈ 25% des émissions mondiales de gaz à effet de serre (GES) ; le bœuf et l'agneau génèrent jusqu'à 20× plus par portion que les plats végétaux. Les plats végétaux vont naturellement avec la cuisine caribéenne : mettez-les en avant.</span>
       </p>
+      <p class="rule key">
+        <span class="t-en">Rule: every vendor features at least one plant-based or legume dish, prominently.</span>
+        <span class="t-fr">Règle : chaque restaurateur met en avant au moins un plat végétal ou à base de légumineuses.</span>
+      </p>
+      <details class="more">
+        <summary><span class="t-en">Concrete examples of actions to implement</span><span class="t-fr">Exemples concrets d'actions à mettre en œuvre</span></summary>
+        <ul class="menu">
+          <li><span class="t-en"><b>Vendor requirement</b> — require each vendor to feature at least one plant-based or legume dish prominently.</span><span class="t-fr"><b>Exigence restaurateurs</b> — exigez que chaque restaurateur mette en avant au moins un plat végétal ou à base de légumineuses.</span></li>
+          <li><span class="t-en"><b>Caribbean dishes</b> — rice and peas, lentil soup, breadfruit, plantain.</span><span class="t-fr"><b>Plats caribéens</b> — riz et pois, soupe de lentilles, fruit à pain, banane plantain.</span></li>
+          <li><span class="t-en"><b>Ratio</b> — document and publish the plant-based : meat stall ratio.</span><span class="t-fr"><b>Ratio</b> — documentez et publiez le ratio de stands végétaux : viande.</span></li>
+        </ul>
+      </details>
     </section>
 
     <div class="cta">
