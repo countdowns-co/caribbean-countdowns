@@ -5,7 +5,8 @@ var lang = localStorage.getItem("lang") || "en";
 function applyLang() {
   // Pages without kr/es content (e.g. blog articles) fall back to en instead of rendering blank.
   var effectiveLang = lang;
-  if ((lang === "kr" || lang === "es") && document.querySelectorAll(".t-" + lang).length === 0) {
+  // The header always carries kr/es strings, so only the page content counts.
+  if ((lang === "kr" || lang === "es") && !Array.prototype.some.call(document.querySelectorAll(".t-" + lang), function(el) { return !el.closest("header, footer, #live-banner"); })) {
     effectiveLang = "en";
   }
   LANGS.forEach(function(l) {
@@ -15,7 +16,7 @@ function applyLang() {
   });
   document.documentElement.lang = effectiveLang;
   document.querySelectorAll(".lang-btn").forEach(function(btn) {
-    btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+    btn.classList.toggle("active", btn.getAttribute("data-lang") === effectiveLang);
   });
 }
 
