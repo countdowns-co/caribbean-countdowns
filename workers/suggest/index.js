@@ -84,6 +84,7 @@ function buildSuggestion(raw) {
     notes:       str(raw.notes),
     edition:     str(raw.edition),
     firstYear:   str(raw.firstYear),
+    channel:     str(raw.channel),   // how the visitor entered it: assistant or voice (absent = the classic form)
     attendance:  str(raw.attendance),
     organizer:   str(raw.organizer),
     priceRange:  str(raw.priceRange),
@@ -191,6 +192,7 @@ function buildSuggestion(raw) {
   if (s.openToAmateurs !== undefined && s.openToAmateurs !== null) {
     if (typeof s.openToAmateurs !== 'boolean' || !['sport', 'sailing'].includes(s.type)) return { error: 'Invalid value', field: 'openToAmateurs' };
   } else delete s.openToAmateurs;
+  if (!['assistant', 'voice'].includes(s.channel)) delete s.channel;
 
   return { suggestion: s };
 }

@@ -1,0 +1,67 @@
+---
+import LiveBanner from "../../components/LiveBanner.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import PageFooter from "../../components/PageFooter.astro";
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suggest an Event — countdowns.co</title>
+  <meta name="description" content="Suggest a Caribbean festival, carnival or regatta: fill in the form yourself or let a guided assistant ask the questions." />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="/styles/site.css" />
+  <style is:global>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; line-height: 1.6; min-height: 100vh; }
+    .page { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
+    .page-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .page-sub { color: var(--muted); font-size: 13px; margin-bottom: 28px; }
+    .choice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .choice-card { display: flex; flex-direction: column; gap: 6px; padding: 18px; border: 1px solid var(--pg-blue-bd); border-radius: 10px; background: var(--pg-blue-bg); color: var(--pg-blue-fg); text-decoration: none; }
+    a.choice-card:hover, a.choice-card:focus-visible { border-color: var(--pg-blue-fg); outline: none; }
+    a.choice-card:focus-visible { outline: 2px solid var(--pg-blue-fg); outline-offset: 2px; }
+    .choice-icon { font-size: 26px; line-height: 1; }
+    .choice-title { font-weight: 700; font-size: 15px; color: var(--text); }
+    .choice-text { font-size: 12px; color: var(--pg-blue-fg); }
+    .choice-card--soon .choice-text { color: var(--muted); }
+    .choice-tag { margin-top: auto; font-size: 11px; color: var(--pg-blue-fg); }
+    .choice-card--soon { border-style: dashed; border-color: var(--line); background: var(--panel); color: var(--muted); cursor: default; }
+    .choice-card--soon .choice-tag { color: var(--muted); }
+    .soon-badge { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 99px; background: var(--line); color: var(--text); font-size: 10px; font-weight: 600; vertical-align: middle; }
+    @media (max-width: 640px) { .choice-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<LiveBanner variant="alert" />
+<SiteHeader />
+<main class="page">
+  <h1 class="page-title">🎉 <span class="t-en">Suggest an Event</span><span class="t-fr">Proposer un événement</span><span class="t-kr">Pwopoze yon evènman</span><span class="t-es">Proponer un evento</span></h1>
+  <p class="page-sub"><span class="t-en">Choose how you'd like to tell us about your event.</span><span class="t-fr">Choisissez comment vous voulez nous présenter votre événement.</span><span class="t-kr">Chwazi ki jan ou vle prezante évènman w lan ba nou.</span><span class="t-es">Elige cómo quieres presentarnos tu evento.</span></p>
+  <div class="choice-grid">
+    <a class="choice-card" href="/suggest-event/classic/">
+      <span class="choice-icon" aria-hidden="true">📝</span>
+      <span class="choice-title"><span class="t-en">Form</span><span class="t-fr">Formulaire</span><span class="t-kr">Fòmilè</span><span class="t-es">Formulario</span></span>
+      <span class="choice-text"><span class="t-en">Fill in the fields yourself, step by step.</span><span class="t-fr">Remplissez les champs vous-même, étape par étape.</span><span class="t-kr">Ranpli chan yo menm, etap pa etap.</span><span class="t-es">Rellena los campos tú mismo, paso a paso.</span></span>
+      <span class="choice-tag"><span class="t-en">Most complete</span><span class="t-fr">Le plus complet</span><span class="t-kr">Pi konplè</span><span class="t-es">El más completo</span></span>
+    </a>
+    <a class="choice-card" href="/suggest-event/assistant/">
+      <span class="choice-icon" aria-hidden="true">💬</span>
+      <span class="choice-title"><span class="t-en">Assistant</span><span class="t-fr">Assistant</span><span class="t-kr">Asistan</span><span class="t-es">Asistente</span></span>
+      <span class="choice-text"><span class="t-en">A guided chat: one question at a time.</span><span class="t-fr">Une conversation guidée : une question à la fois.</span><span class="t-kr">Yon konvèsasyon gide : yon kesyon alafwa.</span><span class="t-es">Una conversación guiada: una pregunta a la vez.</span></span>
+      <span class="choice-tag"><span class="t-en">Simplest</span><span class="t-fr">Le plus simple</span><span class="t-kr">Pi senp</span><span class="t-es">El más simple</span></span>
+    </a>
+    <div class="choice-card choice-card--soon" aria-disabled="true">
+      <span class="choice-icon" aria-hidden="true">🎙️</span>
+      <span class="choice-title"><span class="t-en">By voice</span><span class="t-fr">Par la voix</span><span class="t-kr">Pa vwa</span><span class="t-es">Por voz</span> <span class="soon-badge"><span class="t-en">Soon</span><span class="t-fr">Bientôt</span><span class="t-kr">Talè</span><span class="t-es">Pronto</span></span></span>
+      <span class="choice-text"><span class="t-en">Speak, we write it down. You check it before sending.</span><span class="t-fr">Parlez, nous écrivons. Vous relisez avant d'envoyer.</span><span class="t-kr">Pale, nou ekri. Ou relie anvan ou voye.</span><span class="t-es">Habla, nosotros escribimos. Lo revisas antes de enviar.</span></span>
+      <span class="choice-tag"><span class="t-en">Not available yet</span><span class="t-fr">Pas encore disponible</span><span class="t-kr">Poko disponib</span><span class="t-es">Aún no disponible</span></span>
+    </div>
+  </div>
+</main>
+<script is:inline src="/scripts/lang.js" defer></script>
+<script is:inline src="/scripts/theme.js" defer></script>
+<PageFooter />
+</body>
+</html>

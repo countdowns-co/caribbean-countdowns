@@ -11,10 +11,11 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "test": "astro check && eslint public/scripts/ && npm run test:workers",
+    "test": "astro check && eslint public/scripts/ && npm run test:workers && npm run test:assistant",
     "test:workers": "node --test \"workers/**/test.mjs\" \"workers/**/*.test.js\"",
     "lint": "eslint public/scripts/",
-    "generate-next-year": "node scripts/generate-next-year.js"
+    "generate-next-year": "node scripts/generate-next-year.js",
+    "test:assistant": "node scripts/sync-assistant-data.mjs --check && node --test tests/suggest-assistant/"
   },
   "dependencies": {},
   "overrides": {
@@ -29,7 +30,7 @@
     "astro": "^7.4.13",
     "@astrojs/check": "^0.9.12",
     "@astrojs/renderer-preact": "^0.5.0",
-    "eslint": "^10.16.0",
+    "eslint": "^10.15.0",
     "globals": "^17.14.0",
     "typescript": "^5.8.0"
   }
