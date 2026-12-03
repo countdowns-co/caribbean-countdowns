@@ -21,6 +21,11 @@ var A_LABELS = {
                  es: "Esto es lo que enviaré. Revísalo, edita lo que quieras y envíalo." },
   edit:        { en: "Edit",          fr: "Modifier",            kr: "Chanje",        es: "Editar" },
   placeholder: { en: "Your answer…",  fr: "Votre réponse…",      kr: "Repons ou…",    es: "Tu respuesta…" },
+  eg:          { en: "e.g.",          fr: "Ex. :",               kr: "Egz. :",        es: "Ej.:" },
+  examples:    { en: ["Marin Jazz Night", "Carnival Road March", "Island Sailing Week"],
+                 fr: ["Marin Jazz Night", "Course La Martiniquaise", "Carnaval de Basse-Terre"],
+                 kr: ["Marin Jazz Night", "Kous La Martiniquaise", "Kanaval Bas-Tè"],
+                 es: ["Marin Jazz Night", "Carrera La Martiniquaise", "Carnaval de Basse-Terre"] },
   progress:    { en: "Question {n}",  fr: "Question {n}",        kr: "Kesyon {n}",    es: "Pregunta {n}" },
   ok:          { en: "OK",            fr: "OK",                  kr: "OK",            es: "OK" },
   start:       { en: "Start date",    fr: "Date de début",       kr: "Dat kòmansman", es: "Fecha de inicio" },
@@ -55,7 +60,43 @@ var A_LABELS = {
 };
 
 // The conversation: what was asked, where we are, and how to go back. The chat is redrawn from this.
-var convo = { phase: "essential", queue: [], pos: 0, asked: [], history: [], returnToReview: false, status: "idle", errorKey: "errorHint" };
+var convo = { phase: "essential", queue: [], pos: 0, asked: [], history: [], returnToReview: false, status: "idle", errorKey: "errorHint", arrival: -1, shown: 0, quiet: false };
+
+/* ---- arrival: the assistant "types" its first lines so the page reads as a conversation, not a form ---- */
+function reduceMotion() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+function typingBubble() {
+  var b = el("div", "bubble bubble--bot bubble--typing"); b.setAttribute("aria-hidden", "true");
+  for (var i = 0; i < 3; i++) b.appendChild(el("i"));
+  return b;
+}
+// Only the bubbles added since the last drawing animate (a language switch or a redraw must not replay everything)
+function markNew(chat) {
+  var real = chat.querySelectorAll(".bubble:not(.bubble--typing)");
+  for (var i = convo.shown; i < real.length; i++) real[i].classList.add("bubble--in");
+  convo.shown = real.length;
+}
+// Example answers type themselves into the first field until the visitor touches it
+function cyclePlaceholder(f) {
+  var list = label(A_LABELS.examples), pre = label(A_LABELS.eg) + " ", k = 0, i = 0, dir = 1, stopped = false, timer = 0;
+  function rest() { f.setAttribute("placeholder", label(A_LABELS.placeholder)); }
+  function stop() { stopped = true; clearTimeout(timer); rest(); }
+  f.addEventListener("focus", stop); f.addEventListener("input", stop);
+  function tick() {
+    if (stopped || !document.body.contains(f)) return;
+    var s = list[k % list.length];
+    if (dir === 1) {
+      i++; f.setAttribute("placeholder", pre + s.slice(0, i));
+      if (i >= s.length) { dir = -1; timer = setTimeout(tick, 1400); return; }
+      timer = setTimeout(tick, 60);
+    } else {
+      i--;
+      if (i > 0) f.setAttribute("placeholder", pre + s.slice(0, i)); else rest();
+      if (i <= 0) { dir = 1; k++; timer = setTimeout(tick, 400); return; }
+      timer = setTimeout(tick, 25);
+    }
+  }
+  timer = setTimeout(tick, 500);
+}
 
 function el(tag, cls, text) {
   var e = document.createElement(tag);
@@ -326,7 +367,15 @@ function announce(text) { var live = document.getElementById("chatLive"); if (li
 function render() {
   var chat = document.getElementById("chat"), input = document.getElementById("chatInput"), prog = document.getElementById("chatProgress");
   if (!chat || !input) return;
-  chat.textContent = ""; input.textContent = ""; input.removeAttribute("data-step");
+  chat.textContent = ""; input.textContent = ""; input.removeAttribute("data-step"); input.removeAttribute("data-arrive");
+  if (convo.arrival === 0 || convo.arrival === 1) {
+    if (convo.arrival === 1) chat.appendChild(bubble("bot", label(A_LABELS.intro)));
+    chat.appendChild(typingBubble()); markNew(chat);
+    if (prog) { prog.max = AssistantFlow.essentialQueue().length; prog.value = 1; prog.setAttribute("aria-label", label(A_LABELS.progress).replace("{n}", "1")); }
+    return;
+  }
+  var quiet = convo.quiet, arrivalEnd = convo.arrival === 2;
+  convo.quiet = false; convo.arrival = -1;
   chat.appendChild(bubble("bot", label(A_LABELS.intro)));
   convo.asked.forEach(function(id) {
     var st = stepById(id); if (!st) return;
@@ -364,9 +413,13 @@ function render() {
     prog.max = total; prog.value = convo.phase === "review" ? total : n;
     prog.setAttribute("aria-label", label(A_LABELS.progress).replace("{n}", String(n)));
   }
+  markNew(chat);
+  if (arrivalEnd) input.setAttribute("data-arrive", "");
   announce(said);
   first = first || input.querySelector("input, select, textarea, .chip, button");
-  if (first && typeof first.focus === "function") first.focus({ preventScroll: false });
+  // On arrival the focus stays put: a phone keyboard would open at once and hide the conversation starting
+  if (first && typeof first.focus === "function" && !quiet) first.focus({ preventScroll: false });
+  if (arrivalEnd && current() && current().id === "name") { var nf = document.getElementById("chatField"); if (nf) cyclePlaceholder(nf); }
 }
 
 /* ---- sending: same Worker and payload as the form, plus the channel ---- */
@@ -383,8 +436,13 @@ function submitAssistant() {
 }
 
 function startConversation() {
-  convo.phase = "essential"; convo.queue = AssistantFlow.essentialQueue(); convo.pos = 0; convo.asked = []; convo.history = []; convo.status = "idle";
-  render();
+  convo.phase = "essential"; convo.queue = AssistantFlow.essentialQueue(); convo.pos = 0; convo.asked = []; convo.history = []; convo.status = "idle"; convo.shown = 0;
+  if (reduceMotion()) { convo.arrival = -1; convo.quiet = true; render(); return; }
+  convo.arrival = 0; render();
+  setTimeout(function() {
+    convo.arrival = 1; render();
+    setTimeout(function() { convo.arrival = 2; convo.quiet = true; render(); }, 850);
+  }, 750);
 }
 
 // A language change redraws the conversation in the new language (answers are kept)
