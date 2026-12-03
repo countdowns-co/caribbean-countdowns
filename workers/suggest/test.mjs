@@ -323,3 +323,28 @@ for (const [name, body, field] of [
     assert.equal(res.status, 400); assert.equal(json.field, field); assert.equal(env.puts.length, 0);
   });
 }
+
+/* ---- channel: how the visitor entered the suggestion (the guided assistant or, later, the voice step) ---- */
+test("channel assistant is stored", async () => {
+  const { res, env } = await submit({ ...VALID, channel: "assistant" });
+  assert.equal(res.status, 201);
+  assert.equal(JSON.parse(env.puts[0].value).suggestion.channel, "assistant");
+});
+
+test("channel voice is stored", async () => {
+  const { res, env } = await submit({ ...VALID, channel: "voice" });
+  assert.equal(res.status, 201);
+  assert.equal(JSON.parse(env.puts[0].value).suggestion.channel, "voice");
+});
+
+test("an unknown channel is ignored, not refused", async () => {
+  const { res, env } = await submit({ ...VALID, channel: "bot" });
+  assert.equal(res.status, 201);
+  assert.ok(!("channel" in JSON.parse(env.puts[0].value).suggestion));
+});
+
+test("no channel stays absent (the classic form sends none)", async () => {
+  const { res, env } = await submit(VALID);
+  assert.equal(res.status, 201);
+  assert.ok(!("channel" in JSON.parse(env.puts[0].value).suggestion));
+});
