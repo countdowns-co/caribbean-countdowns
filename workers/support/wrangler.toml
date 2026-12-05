@@ -1,0 +1,26 @@
+name = "support"
+main = "index.js"
+compatibility_date = "2025-01-01"
+workers_dev = false
+
+# Word wall for /support/wall/. Create the database once:  npx wrangler d1 create support-wall
+# then paste its id below and apply workers/support/schema.sql (see the runbook).
+[[d1_databases]]
+binding = "DB"
+database_name = "support-wall"
+database_id = "REPLACE_WITH_DATABASE_ID"
+
+[[routes]]
+pattern = "caribbean.countdowns.co/api/support*"
+zone_name = "countdowns.co"
+
+# 20 requests per minute per visitor key (suggest uses 1003, visits 1002, ngo-stats 1001)
+[[unsafe.bindings]]
+name = "RATE_LIMITER"
+type = "ratelimit"
+namespace_id = "1004"
+simple = { limit = 20, period = 60 }
+
+# Daily purge of device fingerprints, used challenges and old pending/rejected words (03:17 UTC)
+[triggers]
+crons = ["17 3 * * *"]
