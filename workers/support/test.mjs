@@ -348,7 +348,16 @@ test("cli ban ajoute le mot au réglage sans doublon et rejette ses mots en atte
   assert.equal(await run(["ban", "Nouveau"], f2.exec, collect().out, NOW), 0);
   const ins = f2.calls.find((c) => c.includes("INSERT OR REPLACE INTO settings"));
   assert.match(ins, /'banned', '\["autre","nouveau"\]'/);
-  assert.ok(f2.calls.some((c) => /status = 'rejected'.*word = 'nouveau' AND status = 'pending'/.test(c)));
+  assert.ok(f2.calls.some((c) => /status = 'rejected'.*word = 'nouveau' AND status IN \('pending', 'approved'\)/.test(c)), "ban retire aussi les mots déjà approuvés");
+});
+
+test("cli remove : un mot déjà approuvé repasse en rejected, les mots en attente ne bougent pas", async () => {
+  const { exec, calls } = fakeExec(); const o = collect();
+  assert.equal(await run(["remove", "Gênant"], exec, o.out, NOW), 0);
+  const up = calls.filter((c) => c.startsWith("UPDATE"));
+  assert.equal(up.length, 1);
+  assert.match(up[0], /status = 'rejected'.*updated_at = '2026-12-20T12:00:00.000Z'.*word = 'gênant' AND status = 'approved'/);
+  const bad = fakeExec(); assert.equal(await run(["remove", "x'; DROP"], bad.exec, collect().out, NOW), 1); assert.equal(bad.calls.length, 0);
 });
 
 test("cli mode : approve et auto acceptés, autre valeur → code 1 sans SQL", async () => {
