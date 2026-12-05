@@ -34,7 +34,10 @@ const donateUrl = (ngo as { donateUrl?: string }).donateUrl ?? "https://www.lass
     .card[aria-pressed="true"] { border-color: var(--accent); background: var(--pg-teal-bg); }
     .card:focus-visible, .btn-donate:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
     .card-ic { font-size: 26px; display: block; }
-    .card-nm { font-size: 18px; font-weight: 700; margin: 6px 0 4px; display: block; }
+    .card-nm { font-size: 18px; font-weight: 500; margin: 6px 0 4px; display: block; }
+    .card-act { color: var(--sp-link); font-weight: 800; }
+    .card-conn { color: var(--muted); font-weight: 400; }
+    .card-role { color: var(--text); font-weight: 800; }
     .card-ds { color: var(--muted); font-size: 13px; display: block; }
     .panel { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 4px; }
     ol.steps { list-style: none; padding: 0; counter-reset: s; }
@@ -131,10 +134,10 @@ const donateUrl = (ngo as { donateUrl?: string }).donateUrl ?? "https://www.lass
     <button class="card" type="button" data-who="pro" aria-pressed="false">
       <span class="card-ic" aria-hidden="true">🏢</span>
       <span class="card-nm">
-        <span class="t-en">Give money as an engaged company or professional</span>
-        <span class="t-fr">Donner de l'argent en tant qu'entreprise ou pro engagé</span>
-        <span class="t-kr">Bay lajan antanke konpayi oswa pwofesyonèl angaje</span>
-        <span class="t-es">Donar dinero como empresa o profesional comprometido</span>
+        <span class="t-en"><b class="card-act">Give money</b> <span class="card-conn">as an</span> <b class="card-role">engaged company or professional</b></span>
+        <span class="t-fr"><b class="card-act">Donner de l'argent</b> <span class="card-conn">en tant qu'</span><b class="card-role">entreprise ou pro engagé</b></span>
+        <span class="t-kr"><b class="card-act">Bay lajan</b> <span class="card-conn">antanke</span> <b class="card-role">konpayi oswa pwofesyonèl angaje</b></span>
+        <span class="t-es"><b class="card-act">Donar dinero</b> <span class="card-conn">como</span> <b class="card-role">empresa o profesional comprometido</b></span>
       </span>
       <span class="card-ds">
         <span class="t-en">Visibility on the site and a possible corporate tax deduction.</span>
@@ -146,10 +149,10 @@ const donateUrl = (ngo as { donateUrl?: string }).donateUrl ?? "https://www.lass
     <button class="card" type="button" data-who="citizen" aria-pressed="false">
       <span class="card-ic" aria-hidden="true">✊🏽 ✊🏾 ✊🏿</span>
       <span class="card-nm">
-        <span class="t-en">Give money as an engaged citizen</span>
-        <span class="t-fr">Donner de l'argent en tant que citoyen engagé</span>
-        <span class="t-kr">Bay lajan antanke sitwayen angaje</span>
-        <span class="t-es">Donar dinero como ciudadano comprometido</span>
+        <span class="t-en"><b class="card-act">Give money</b> <span class="card-conn">as an</span> <b class="card-role">engaged citizen</b></span>
+        <span class="t-fr"><b class="card-act">Donner de l'argent</b> <span class="card-conn">en tant que</span> <b class="card-role">citoyen engagé</b></span>
+        <span class="t-kr"><b class="card-act">Bay lajan</b> <span class="card-conn">antanke</span> <b class="card-role">sitwayen angaje</b></span>
+        <span class="t-es"><b class="card-act">Donar dinero</b> <span class="card-conn">como</span> <b class="card-role">ciudadano comprometido</b></span>
       </span>
       <span class="card-ds">
         <span class="t-en">A possible income tax reduction on your donation.</span>
@@ -161,10 +164,10 @@ const donateUrl = (ngo as { donateUrl?: string }).donateUrl ?? "https://www.lass
     <a class="card card-new" href="/support/wall/">
       <span class="card-ic" aria-hidden="true">💬</span>
       <span class="card-nm">
-        <span class="t-en">Leave a word as a visitor</span>
-        <span class="t-fr">Laisser un mot en tant que visiteur</span>
-        <span class="t-kr">Kite yon mo antanke vizitè</span>
-        <span class="t-es">Dejar una palabra como visitante</span>
+        <span class="t-en"><b class="card-act">Leave a word</b> <span class="card-conn">as a</span> <b class="card-role">visitor</b></span>
+        <span class="t-fr"><b class="card-act">Laisser un mot</b> <span class="card-conn">en tant que</span> <b class="card-role">visiteur</b></span>
+        <span class="t-kr"><b class="card-act">Kite yon mo</b> <span class="card-conn">antanke</span> <b class="card-role">vizitè</b></span>
+        <span class="t-es"><b class="card-act">Dejar una palabra</b> <span class="card-conn">como</span> <b class="card-role">visitante</b></span>
         <span class="card-tag">
           <span class="t-en">New</span>
           <span class="t-fr">Nouveau</span>
