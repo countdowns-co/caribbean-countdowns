@@ -5,10 +5,11 @@ workers_dev = false
 
 # Word wall for /support/wall/. Create the database once:  npx wrangler d1 create support-wall
 # then paste its id below and apply workers/support/schema.sql (see the runbook).
+# Keep binding = "DB": the code reads env.DB (wrangler suggests another name in its snippet; do not use it).
 [[d1_databases]]
 binding = "DB"
 database_name = "support-wall"
-database_id = "REPLACE_WITH_DATABASE_ID"
+database_id = "48b6433b-d220-40b7-a59a-d879b94b2a18"
 
 [[routes]]
 pattern = "caribbean.countdowns.co/api/support*"
