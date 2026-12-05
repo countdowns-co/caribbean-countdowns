@@ -4,8 +4,9 @@
 import { normalizeWord, isBanned } from './words.js';
 
 const HELP = [
-  'Commandes : list | approve <mots…> | approve --clean | reject <mots…> | ban <mot> | mode approve|auto | stats',
+  'Commandes : list | approve <mots…> | approve --clean | reject <mots…> | remove <mots…> | ban <mot> | mode approve|auto | stats',
   '  list            mots en attente, groupés ([interdit] = mot de la liste interdite)',
+  '  remove          retire du mur un mot déjà approuvé (reject ne touche que les mots en attente)',
   '  approve --clean approuve tout ce qui est en attente et absent de la liste interdite',
 ].join('\n');
 
@@ -29,7 +30,7 @@ function normalizeAll(args, out) {
 export async function run(argv, exec, out, now = Date.now()) {
   const [cmd, ...args] = argv;
   const at = new Date(now).toISOString();
-  const setStatus = (status, word) => exec(`UPDATE words SET status = '${status}', updated_at = ${q(at)} WHERE word = ${q(word)} AND status = 'pending'`);
+  const setStatus = (status, word, from = "= 'pending'") => exec(`UPDATE words SET status = '${status}', updated_at = ${q(at)} WHERE word = ${q(word)} AND status ${from}`);
 
   if (cmd === 'list') {
     const extra = await bannedList(exec);
@@ -68,8 +69,16 @@ export async function run(argv, exec, out, now = Date.now()) {
       list.push(words[0]);
       await exec(`INSERT OR REPLACE INTO settings (key, value) VALUES ('banned', ${q(JSON.stringify(list))})`);
     } else out(`Déjà interdit : ${words[0]}`);
-    await setStatus('rejected', words[0]);
-    out(`Mot interdit : ${words[0]} (ses mots en attente sont rejetés).`);
+    await setStatus('rejected', words[0], "IN ('pending', 'approved')");
+    out(`Mot interdit : ${words[0]} (ses mots en attente et déjà approuvés sont retirés).`);
+    return 0;
+  }
+
+  if (cmd === 'remove') {
+    const words = normalizeAll(args, out);
+    if (!words || !words.length) { if (words) out(HELP); return 1; }
+    for (const w of words) await setStatus('rejected', w, "= 'approved'");
+    out(`${words.length} mot(s) retiré(s) du mur (ils disparaissent au prochain rafraîchissement du cache, 5 minutes au plus).`);
     return 0;
   }
 
