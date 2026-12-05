@@ -1,0 +1,144 @@
+---
+import LiveBanner from "../../components/LiveBanner.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import PageFooter from "../../components/PageFooter.astro";
+import ngos from "../../data/ngos.json";
+const { ngo } = ngos;
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support wall — countdowns.co</title>
+  <meta name="description" content={`Leave one word to support the cause. The words left by visitors form a word cloud for ${ngo.name}. No account, no message stored.`} />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="/styles/site.css" />
+  <style>.t-fr,.t-kr,.t-es{display:none}</style>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; line-height: 1.6; min-height: 100vh; }
+    .page { max-width: 820px; margin: 0 auto; padding: 40px 24px 80px; }
+    .back { display: inline-block; font-size: 12px; color: var(--muted); text-decoration: none; margin-bottom: 18px; }
+    .back:hover { color: var(--text); }
+    h1 { font-size: 30px; line-height: 1.2; font-weight: 800; margin-bottom: 10px; }
+    p { margin-bottom: 10px; }
+    .lead { color: var(--muted); max-width: 640px; margin-bottom: 18px; font-size: 15px; }
+    .note { font-size: 12px; color: var(--muted); }
+    .cloud { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; justify-content: center; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); min-height: 120px; }
+    .cloud:empty { display: none; }
+    .cloud li { font-weight: 800; line-height: 1.1; }
+    .cloud .w1 { font-size: 15px; color: var(--muted); }
+    .cloud .w2 { font-size: 19px; color: var(--muted); }
+    .cloud .w3 { font-size: 24px; color: var(--accent); }
+    .cloud .w4 { font-size: 31px; color: var(--accent); }
+    .cloud .w5 { font-size: 39px; color: var(--sp-link); }
+    .cloud .w6 { font-size: 48px; color: var(--sp-link); }
+    .cloud .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .empty { text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 14px; padding: 36px 16px; background: var(--panel); }
+    .count { margin: 8px 2px 0; font-size: 13px; color: var(--muted); }
+    .count b { color: var(--sp-link); font-variant-numeric: tabular-nums; }
+    .compose { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 20px; }
+    label.q { display: block; font-weight: 700; font-size: 16px; margin-bottom: 8px; }
+    textarea { width: 100%; min-height: 90px; resize: vertical; background: var(--panel); color: var(--text); border: 1px solid var(--pg-line2); border-radius: 10px; padding: 10px 12px; font: inherit; }
+    textarea:focus-visible, .pick:focus-visible, .send:focus-visible, .back:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .len { font-size: 12px; color: var(--muted); text-align: right; }
+    .picks { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; min-height: 36px; align-items: center; }
+    .pick { cursor: pointer; font: inherit; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--accent); background: transparent; color: var(--text); }
+    .pick[aria-pressed="true"] { background: var(--accent); color: var(--bg); font-weight: 700; }
+    .send { margin-top: 10px; cursor: pointer; font: inherit; font-weight: 700; padding: 10px 22px; border-radius: 8px; border: 1px solid var(--pg-btn); background: var(--pg-btn); color: #fff; }
+    .send:hover:not(:disabled) { background: var(--pg-btn-hov); }
+    .send:disabled { opacity: .45; cursor: not-allowed; }
+    .status { min-height: 1.5em; margin-top: 10px; font-size: 14px; }
+    .status.err { color: var(--pg-ye-fg); }
+    .thanks { margin-top: 26px; background: var(--pg-teal-bg); border: 1px solid var(--accent); border-radius: 14px; padding: 16px 18px; }
+    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .is-hidden { display: none; }
+    @media (max-width: 620px) { .page { padding: 28px 16px 70px; } h1 { font-size: 26px; } .cloud { padding: 14px; } .cloud .w6 { font-size: 40px; } .cloud .w5 { font-size: 33px; } }
+  </style>
+</head>
+<body>
+<LiveBanner variant="alert" />
+<SiteHeader />
+<main class="page">
+  <a class="back" href="/support/">
+    <span class="t-en">← Support the cause</span>
+    <span class="t-fr">← Soutenir la cause</span>
+    <span class="t-kr">← Sipòte koz la</span>
+    <span class="t-es">← Apoyar la causa</span>
+  </a>
+  <h1>
+    <span class="t-en">Support wall</span>
+    <span class="t-fr">Mur de soutien</span>
+    <span class="t-kr">Miray sipò</span>
+    <span class="t-es">Muro de apoyo</span>
+  </h1>
+  <p class="lead">
+    <span class="t-en">Visitors leave one word for the cause. The more often a word comes back, the bigger it grows.</span>
+    <span class="t-fr">Des visiteurs laissent un mot pour la cause. Plus un mot revient, plus il grandit.</span>
+    <span class="t-kr">Vizitè kite yon mo pou koz la. Plis yon mo retounen, plis li grandi.</span>
+    <span class="t-es">Los visitantes dejan una palabra por la causa. Cuanto más se repite una palabra, más grande se hace.</span>
+  </p>
+
+  <ul class="cloud" id="cloud" aria-label="Word cloud"></ul>
+  <p class="empty" id="cloud-empty">
+    <span class="t-en">Be the first to leave a word.</span>
+    <span class="t-fr">Soyez le premier à laisser un mot.</span>
+    <span class="t-kr">Se premye moun ki kite yon mo.</span>
+    <span class="t-es">Sé el primero en dejar una palabra.</span>
+  </p>
+  <p class="count is-hidden" id="count-line">
+    <span class="t-en"><b data-count></b> words left by visitors since <span data-since="en"></span> (one per device per day, verified human)</span>
+    <span class="t-fr"><b data-count></b> mots laissés par des visiteurs depuis <span data-since="fr"></span> (un par appareil et par jour, vérifiés humains)</span>
+    <span class="t-kr"><b data-count></b> mo vizitè kite depi <span data-since="kr"></span> (yon pa aparèy chak jou, moun verifye)</span>
+    <span class="t-es"><b data-count></b> palabras dejadas por visitantes desde <span data-since="es"></span> (una por dispositivo y por día, verificadas como humanas)</span>
+  </p>
+
+  <form class="compose" id="form" autocomplete="off" novalidate>
+    <label class="q" for="msg">
+      <span class="t-en">What message of support do you want to share?</span>
+      <span class="t-fr">Quel message de soutien voulez-vous partager ?</span>
+      <span class="t-kr">Ki mesaj sipò ou vle pataje ?</span>
+      <span class="t-es">¿Qué mensaje de apoyo quieres compartir?</span>
+    </label>
+    <textarea id="msg" maxlength="280"></textarea>
+    <div class="len"><span id="len">0</span> / 280</div>
+    <p class="note">
+      <span class="t-en">Your message stays in your browser. Only the word you choose is sent.</span>
+      <span class="t-fr">Votre message reste dans votre navigateur. Seul le mot choisi est envoyé.</span>
+      <span class="t-kr">Mesaj ou rete nan navigatè w la. Se sèlman mo ou chwazi a ki voye.</span>
+      <span class="t-es">Tu mensaje se queda en tu navegador. Solo se envía la palabra que elijas.</span>
+    </p>
+    <div class="picks" id="picks" role="group"></div>
+    <input class="hp-field" type="text" id="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <button class="send" type="submit" id="send" disabled>
+      <span class="t-en">Send my word</span>
+      <span class="t-fr">Envoyer mon mot</span>
+      <span class="t-kr">Voye mo mwen</span>
+      <span class="t-es">Enviar mi palabra</span>
+    </button>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+  </form>
+
+  <div class="thanks is-hidden" id="thanks">
+    <p><b>
+      <span class="t-en">Thank you!</span>
+      <span class="t-fr">Merci !</span>
+      <span class="t-kr">Mèsi !</span>
+      <span class="t-es">¡Gracias!</span>
+    </b></p>
+    <p>
+      <span class="t-en">Your word will show up after review. One word per device per day: come back tomorrow.</span>
+      <span class="t-fr">Votre mot sera visible après relecture. Un mot par appareil et par jour : revenez demain.</span>
+      <span class="t-kr">Mo ou a pral parèt apre revizyon. Yon mo pa aparèy chak jou : tounen demen.</span>
+      <span class="t-es">Tu palabra será visible tras la revisión. Una palabra por dispositivo y por día: vuelve mañana.</span>
+    </p>
+  </div>
+</main>
+<script is:inline src="/scripts/lang.js" defer></script>
+<script is:inline src="/scripts/support-wall-core.js" defer></script>
+<script is:inline src="/scripts/support-wall.js" defer></script>
+<script is:inline src="/scripts/theme.js" defer></script>
+<PageFooter />
+</body>
+</html>

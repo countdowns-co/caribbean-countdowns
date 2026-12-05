@@ -78,6 +78,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://caribbean.countdowns.co/support/wall/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
 
   <url>
     <loc>https://caribbean.countdowns.co/ngo-apply/</loc>

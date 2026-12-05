@@ -25,10 +25,13 @@ const donateUrl = (ngo as { donateUrl?: string }).donateUrl ?? "https://www.lass
     p { margin-bottom: 10px; }
     .lead { color: var(--muted); max-width: 640px; margin-bottom: 22px; font-size: 15px; }
     .note { font-size: 12px; color: var(--muted); }
-    .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .choice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     @media (max-width: 620px) { .choice { grid-template-columns: 1fr; } .page { padding: 28px 16px 70px; } h1 { font-size: 26px; } }
     .card { background: var(--panel); border: 2px solid var(--line); border-radius: 14px; padding: 18px; text-align: left; color: var(--text); cursor: pointer; font: inherit; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; width: 100%; }
     .card:hover { border-color: var(--accent); }
+    a.card { text-decoration: none; }
+    .card-new { border-color: var(--accent); background: var(--pg-teal-bg); }
+    .card-tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 4px; background: var(--pg-teal-bg); color: var(--sp-link); border: 1px solid var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; vertical-align: 2px; }
     .card[aria-pressed="true"] { border-color: var(--accent); background: var(--pg-teal-bg); }
     .card:focus-visible, .btn-donate:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
     .card-ic { font-size: 26px; display: block; }
@@ -156,6 +159,27 @@ const donateUrl = (ngo as { donateUrl?: string }).donateUrl ?? "https://www.lass
         <span class="t-es">Una posible reducción del impuesto sobre la renta por tu donación.</span>
       </span>
     </button>
+    <a class="card card-new" href="/support/wall/">
+      <span class="card-ic" aria-hidden="true">💬</span>
+      <span class="card-nm">
+        <span class="t-en">I'm a visitor: I leave a word</span>
+        <span class="t-fr">Je suis un visiteur : je laisse un mot</span>
+        <span class="t-kr">Mwen se yon vizitè : mwen kite yon mo</span>
+        <span class="t-es">Soy un visitante: dejo una palabra</span>
+        <span class="card-tag">
+          <span class="t-en">New</span>
+          <span class="t-fr">Nouveau</span>
+          <span class="t-kr">Nouvo</span>
+          <span class="t-es">Nuevo</span>
+        </span>
+      </span>
+      <span class="card-ds">
+        <span class="t-en">One word, one gesture: it joins the support wall. Free, no account.</span>
+        <span class="t-fr">Un mot, un geste : il rejoint le mur de soutien. Gratuit, sans compte.</span>
+        <span class="t-kr">Yon mo, yon jès : li antre nan miray sipò a. Gratis, san kont.</span>
+        <span class="t-es">Una palabra, un gesto: se une al muro de apoyo. Gratis, sin cuenta.</span>
+      </span>
+    </a>
   </div>
   <p class="note" id="pick-hint">
         <span class="t-en">Pick one: the page shows only what applies to you.</span>
