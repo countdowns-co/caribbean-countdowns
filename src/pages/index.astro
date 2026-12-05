@@ -304,10 +304,10 @@ let imageIndex = 0;
             </b></div>
             <div class="hl-up">
               <div class="hl-count">
-                <span class="t-en"><b id="st-all">{activeEvents.length}</b> upcoming or live events in <b id="st-countries">{activeCountries.size}</b> countries</span>
-                <span class="t-fr"><b>{activeEvents.length}</b> événements à venir ou en cours dans <b>{activeCountries.size}</b> pays</span>
-                <span class="t-kr"><b>{activeEvents.length}</b> evènman talè oswa an kou nan <b>{activeCountries.size}</b> peyi</span>
-                <span class="t-es"><b>{activeEvents.length}</b> eventos próximos o en vivo en <b>{activeCountries.size}</b> países</span>
+                <span class="t-en"><b id="st-all">{activeEvents.length}</b> upcoming or live events in <b id="st-countries">{activeCountries.size}</b> destinations</span>
+                <span class="t-fr"><b>{activeEvents.length}</b> événements à venir ou en cours dans <b>{activeCountries.size}</b> destinations</span>
+                <span class="t-kr"><b>{activeEvents.length}</b> evènman talè oswa an kou nan <b>{activeCountries.size}</b> destinasyon</span>
+                <span class="t-es"><b>{activeEvents.length}</b> eventos próximos o en vivo en <b>{activeCountries.size}</b> destinos</span>
               </div>
               <div class="hl-suggest">
                 <a href="/suggest-event/">
@@ -402,8 +402,8 @@ let imageIndex = 0;
       </div>
       <div class="row">
         <input id="q" type="search" placeholder="Search events or cities…" aria-label="Search events" autocomplete="off" spellcheck="false" />
-        <select id="country" aria-label="Country" data-all-en="All countries" data-all-fr="Tous les pays" data-all-kr="Tout peyi" data-all-es="Todos los países">
-          <option value="">All countries</option>
+        <select id="country" aria-label="Destination" data-all-en="All destinations" data-all-fr="Toutes les destinations" data-all-kr="Tout destinasyon" data-all-es="Todos los destinos">
+          <option value="">All destinations</option>
           {countries.map((c) => <option value={c}>{c}</option>)}
         </select>
         <select id="eco" aria-label="Eco grade" data-all-en="All eco grades" data-all-fr="Toutes les notes" data-all-kr="Tout nòt" data-all-es="Todas las notas">

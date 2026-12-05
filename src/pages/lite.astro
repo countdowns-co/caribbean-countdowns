@@ -583,18 +583,18 @@ function splitLines(text: string) {
 
           <div class="filter-panel-group">
             <span class="filter-panel-label">
-              <span class="t-en">Country</span>
-              <span class="t-fr">Pays</span>
-              <span class="t-kr">Peyi</span>
-              <span class="t-es">País</span>
+              <span class="t-en">Destination</span>
+              <span class="t-fr">Destination</span>
+              <span class="t-kr">Destinasyon</span>
+              <span class="t-es">Destino</span>
             </span>
             <div class="filter-chips">
               {countries.map(c => (
                 <button class={`filter-chip${c === "All" ? " active" : ""}`} data-filter-type="country" data-value={c} type="button">
-                  <span class="t-en">{c === "All" ? "All countries" : c}</span>
-                  <span class="t-fr">{c === "All" ? "Tous les pays" : c}</span>
-                  <span class="t-kr">{c === "All" ? "Tout peyi" : c}</span>
-                  <span class="t-es">{c === "All" ? "Todos los países" : c}</span>
+                  <span class="t-en">{c === "All" ? "All destinations" : c}</span>
+                  <span class="t-fr">{c === "All" ? "Toutes les destinations" : c}</span>
+                  <span class="t-kr">{c === "All" ? "Tout destinasyon" : c}</span>
+                  <span class="t-es">{c === "All" ? "Todos los destinos" : c}</span>
                 </button>
               ))}
             </div>
