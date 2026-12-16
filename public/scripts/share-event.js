@@ -1,0 +1,717 @@
+// Share an event: model, labels and countdown text (pure parts), the 1080x1920 canvas drawing, then the share action.
+// Nothing leaves the device: no fetch, beacon, cookie or storage write. Loaded on demand by share-loader.js.
+(function () {
+  var DAY = 86400000;
+  var HOUR = 3600000;
+  var SITE = "https://caribbean.countdowns.co/#";
+  var LANGS = ["en", "fr", "kr", "es"];
+
+  // ---- Share image layout (layout C, countdown first). Canvas px; y values are text middles unless noted.
+  // Story apps cover the top 14 % and bottom 20 %: everything important stays in SAFE_TOP..SAFE_BOTTOM.
+  var W = 1080;
+  var H = 1920;
+  var SAFE_TOP = 269; // 14 % of 1920
+  var SAFE_BOTTOM = 1536; // 80 % of 1920
+  var MARGIN_X = 48; // photo strip and text column start
+  var COL_W = W - 2 * MARGIN_X; // 984
+  var BRAND_TEXT = "CARIBBEAN COUNTDOWNS";
+  var BRAND_Y = 304;
+  var BRAND_SIZE = 30;
+  var BRAND_SPACING = 10;
+  var NUM_BASELINE = 640; // alphabetic baseline of the big number (digit tops near y 395)
+  var NUM_SIZE = 340;
+  var NUM_MAX_W = COL_W; // a 4-digit count is squeezed to fit
+  var GLOW_Y = 525; // centre of the live glow, behind the digits
+  var GLOW_R = 460;
+  var GLOW_ALPHA = 0.38;
+  var LABEL_Y = 702;
+  var LABEL_SIZE = 44;
+  var LABEL_SPACING = 6;
+  var PHOTO_Y = 760; // top of the strip
+  var PHOTO_W = 984; // 860:286 ratio, never cropped
+  var PHOTO_H = 327;
+  var PHOTO_RADIUS = 24;
+  var FALLBACK_SIZE = 72; // type label on the teal gradient when there is no image
+  var FALLBACK_SPACING = 8;
+  var PILL_Y = 1152;
+  var PILL_H = 64;
+  var PILL_PAD_X = 30;
+  var PILL_SIZE = 30;
+  var PILL_SPACING = 4;
+  var PILL_DOT_R = 9;
+  var NAME_FIRST_BASELINE = 1268;
+  var NAME_SIZE = 68;
+  var NAME_LINE_H = 80;
+  var NAME_MAX_LINES = 2;
+  var NAME_TO_PLACE = 70; // last name baseline to place baseline
+  var INFO_SIZE = 40;
+  var INFO_LINE_H = 58; // place baseline to dates baseline
+  var FOOTER_TEXT = "caribbean.countdowns.co";
+  var FOOTER_Y = 1640; // in the bottom safe zone on purpose: not important content
+  var FOOTER_SIZE = 34;
+  var FONTS_TIMEOUT_MS = 2000;
+  var IMAGE_TIMEOUT_MS = 3000; // keep the wait short: the share sheet needs the tap gesture to still count
+  var TOAST_MS = 3000;
+  var REVOKE_MS = 10000; // revoking at once can cancel the download in some browsers
+  var ELLIPSIS = "…";
+
+  // Dark palette from the home page CSS variables (src/pages/index.astro :root); used when the CSS variables are missing or the page is in light mode.
+  var DARK = {
+    bg: "#0b0f0e",
+    panel: "#111817",
+    line: "#1f2b29",
+    text: "#e9f1ef",
+    muted: "#8fa6a2",
+    accent: "#2dd4bf",
+    accent2: "#0f766e",
+    live: "#ef4444",
+    liveCd: "#fca5a5",
+    livePill: "#dc2626", // .dlive badge
+    tealA: "#0d9488", // .dposter no-image gradient
+    tealB: "#134e4a",
+    font: '"Plus Jakarta Sans","Plus Jakarta Fallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',
+  };
+
+  var LABELS = {
+    en: {
+      daysToGo: "DAYS TO GO",
+      dayToGo: "DAY TO GO",
+      hoursToGo: "HOURS TO GO",
+      hourToGo: "HOUR TO GO",
+      daysLeft: "DAYS LEFT",
+      dayLeft: "DAY LEFT",
+      hoursLeft: "HOURS LEFT",
+      hourLeft: "HOUR LEFT",
+      liveNow: "LIVE NOW",
+      savedAndCopied: "Image saved, link copied",
+      imageSaved: "Image saved",
+      couldNotShare: "Could not share this event",
+    },
+    fr: {
+      daysToGo: "JOURS RESTANTS",
+      dayToGo: "JOUR RESTANT",
+      hoursToGo: "HEURES RESTANTES",
+      hourToGo: "HEURE RESTANTE",
+      daysLeft: "JOURS RESTANTS",
+      dayLeft: "JOUR RESTANT",
+      hoursLeft: "HEURES RESTANTES",
+      hourLeft: "HEURE RESTANTE",
+      liveNow: "EN DIRECT",
+      savedAndCopied: "Image enregistrée, lien copié",
+      imageSaved: "Image enregistrée",
+      couldNotShare: "Impossible de partager cet événement",
+    },
+    kr: {
+      daysToGo: "JOU POU ALÉ",
+      dayToGo: "JOU POU ALÉ",
+      hoursToGo: "OU POU ALÉ",
+      hourToGo: "OU POU ALÉ",
+      daysLeft: "JOU KI RÉSTÉ",
+      dayLeft: "JOU KI RÉSTÉ",
+      hoursLeft: "OU KI RÉSTÉ",
+      hourLeft: "OU KI RÉSTÉ",
+      liveNow: "KOULYA MÈM",
+      savedAndCopied: "Imaj sovgadé, lyen kopyé",
+      imageSaved: "Imaj sovgadé",
+      couldNotShare: "Nou pa té pé patajé évènman-sa",
+    },
+    es: {
+      daysToGo: "DÍAS PARA EMPEZAR",
+      dayToGo: "DÍA PARA EMPEZAR",
+      hoursToGo: "HORAS PARA EMPEZAR",
+      hourToGo: "HORA PARA EMPEZAR",
+      daysLeft: "DÍAS RESTANTES",
+      dayLeft: "DÍA RESTANTE",
+      hoursLeft: "HORAS RESTANTES",
+      hourLeft: "HORA RESTANTE",
+      liveNow: "EN VIVO",
+      savedAndCopied: "Imagen guardada, enlace copiado",
+      imageSaved: "Imagen guardada",
+      couldNotShare: "No se pudo compartir este evento",
+    },
+  };
+
+  // Same source as lang.js ("lang" key, default "en"); storage can throw, unknown values fall back to "en".
+  function normLang(l) {
+    return LANGS.indexOf(l) >= 0 ? l : "en";
+  }
+  function getLang() {
+    try {
+      return normLang(window.localStorage ? window.localStorage.getItem("lang") : localStorage.getItem("lang"));
+    } catch {
+      return "en";
+    }
+  }
+
+  function countdownParts(msLeft) {
+    var days = Math.floor(msLeft / DAY);
+    if (days >= 1) return { n: days, unit: "d" };
+    // Under one day: whole hours as on the card ("0d 23h" -> 23), at least 1.
+    return { n: Math.max(1, Math.floor(msLeft / HOUR)), unit: "h" };
+  }
+
+  // Text of the place line without the aria-hidden flag span.
+  function placeText(loc) {
+    if (!loc) return "";
+    var nodes = loc.childNodes;
+    if (!nodes || !nodes.length) return String(loc.textContent || "").trim();
+    var out = "";
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      if (node.nodeType === 1 && node.getAttribute("aria-hidden") === "true") continue;
+      out += node.textContent;
+    }
+    return out.replace(/\s+/g, " ").trim();
+  }
+
+  function textOf(card, selector) {
+    var node = card.querySelector(selector);
+    return node ? String(node.textContent || "").trim() : "";
+  }
+
+  // Everything is read from data-* and visible text, never from the live countdown text, and no event id is touched.
+  function readCard(card, lang, now) {
+    var l = normLang(lang);
+    var name = card.getAttribute("data-name") || "";
+    var start = Number(card.getAttribute("data-start"));
+    var end = Number(card.getAttribute("data-end"));
+    var img = card.querySelector(".dposter-img");
+    var imageUrl = img ? img.getAttribute("src") || img.getAttribute("data-src") || null : null;
+    var live = now >= start;
+    var parts = countdownParts((live ? end : start) - now);
+    var dates = textOf(card, ".ddates");
+    var link = SITE + window.CCSlug.slugify(name, start);
+    return {
+      name: name,
+      place: placeText(card.querySelector(".dloc")),
+      dates: dates,
+      typeLabel: textOf(card, ".dtag .t-" + l),
+      imageUrl: imageUrl,
+      state: live ? "live" : "upcoming",
+      n: parts.n,
+      unit: parts.unit,
+      link: link,
+      text: name + " · " + dates + " · " + link,
+    };
+  }
+
+  // ---- Text wrapping (pure: measure is injected, ctx.measureText in the browser).
+  // Splits a word into user-perceived characters so emoji are never cut in half.
+  function chars(word) {
+    if (typeof Intl !== "undefined" && Intl.Segmenter) {
+      var out = [];
+      var it = new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(word);
+      for (var seg of it) out.push(seg.segment);
+      return out;
+    }
+    return Array.from(word);
+  }
+
+  // Longest prefix of the char list that fits (at least one char, so a too-wide glyph cannot loop forever).
+  function fitPrefix(measure, list, maxWidth, suffix) {
+    var n = 0;
+    while (n < list.length && measure(list.slice(0, n + 1).join("") + suffix) <= maxWidth) n++;
+    return Math.max(1, n);
+  }
+
+  function ellipsize(measure, line, maxWidth) {
+    var list = chars(line.replace(/\s+$/, ""));
+    while (list.length && measure(list.join("").replace(/\s+$/, "") + ELLIPSIS) > maxWidth) list.pop();
+    return list.join("").replace(/\s+$/, "") + ELLIPSIS;
+  }
+
+  // Greedy wrap on spaces; a word wider than maxWidth is hard-broken; past maxLines the last line ends with "…".
+  function wrapLines(measure, text, maxWidth, maxLines) {
+    var words = String(text || "").trim().split(/\s+/).filter(Boolean);
+    var lines = [];
+    var cur = "";
+    for (var i = 0; i < words.length && lines.length <= maxLines; i++) {
+      var word = words[i];
+      var tryLine = cur ? cur + " " + word : word;
+      if (measure(tryLine) <= maxWidth) {
+        cur = tryLine;
+        continue;
+      }
+      if (cur) lines.push(cur);
+      cur = "";
+      var list = chars(word);
+      while (list.length && measure(list.join("")) > maxWidth && lines.length <= maxLines) {
+        var n = fitPrefix(measure, list, maxWidth, "");
+        lines.push(list.slice(0, n).join(""));
+        list = list.slice(n);
+      }
+      cur = list.join("");
+    }
+    if (cur) lines.push(cur);
+    if (lines.length <= maxLines) return lines;
+    var kept = lines.slice(0, maxLines);
+    kept[maxLines - 1] = ellipsize(measure, kept[maxLines - 1], maxWidth);
+    return kept;
+  }
+
+  // ---- Canvas drawing (browser only).
+  function isDarkHex(hex) {
+    var m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex || "");
+    if (!m) return false;
+    var h = m[1].length === 3 ? m[1].replace(/(.)/g, "$1$1") : m[1];
+    var r = parseInt(h.slice(0, 2), 16);
+    var g = parseInt(h.slice(2, 4), 16);
+    var b = parseInt(h.slice(4, 6), 16);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b < 96;
+  }
+
+  function rgba(hex, alpha) {
+    var m = /^#([0-9a-f]{6})$/i.exec(hex || "");
+    var h = m ? m[1] : DARK.live.slice(1);
+    return "rgba(" + parseInt(h.slice(0, 2), 16) + "," + parseInt(h.slice(2, 4), 16) + "," + parseInt(h.slice(4, 6), 16) + "," + alpha + ")";
+  }
+
+  // Site colours from the CSS variables. The image is always dark: in light mode (light --bg) the dark constants are used.
+  function palette() {
+    var css = null;
+    try {
+      css = getComputedStyle(document.documentElement);
+    } catch {
+      css = null;
+    }
+    function v(name) {
+      return css ? String(css.getPropertyValue(name) || "").trim() : "";
+    }
+    if (!isDarkHex(v("--bg"))) return DARK;
+    return {
+      bg: v("--bg"),
+      panel: v("--panel") || DARK.panel,
+      line: v("--line") || DARK.line,
+      text: v("--text") || DARK.text,
+      muted: v("--muted") || DARK.muted,
+      accent: v("--accent") || DARK.accent,
+      accent2: v("--accent2") || DARK.accent2,
+      live: v("--live") || DARK.live,
+      liveCd: v("--islive-cd") || DARK.liveCd,
+      livePill: DARK.livePill,
+      tealA: DARK.tealA,
+      tealB: DARK.tealB,
+      font: v("--font") || DARK.font,
+    };
+  }
+
+  function withTimeout(promise, ms, onTimeout) {
+    return new Promise(function (resolve) {
+      var timer = setTimeout(function () {
+        if (onTimeout) onTimeout();
+        resolve(null);
+      }, ms);
+      Promise.resolve(promise).then(
+        function (value) {
+          clearTimeout(timer);
+          resolve(value);
+        },
+        function () {
+          clearTimeout(timer);
+          resolve(null);
+        },
+      );
+    });
+  }
+
+  function waitFonts(font) {
+    var fonts = document.fonts;
+    if (!fonts) return Promise.resolve(null);
+    var loads = [500, 600, 800].map(function (w) {
+      return fonts.load(w + " 40px " + font).catch(function () {
+        return null;
+      });
+    });
+    return withTimeout(
+      Promise.all(loads).then(function () {
+        return fonts.ready;
+      }),
+      FONTS_TIMEOUT_MS,
+    );
+  }
+
+  // Resolves to a decoded image, or null on any failure (404, decode error, timeout, other origin): never rejects.
+  function loadImage(url) {
+    if (!url) return Promise.resolve(null);
+    var abs;
+    try {
+      abs = new URL(url, location.href);
+    } catch {
+      return Promise.resolve(null);
+    }
+    if (abs.origin !== location.origin) return Promise.resolve(null); // another origin would taint the canvas
+    var img = new Image();
+    img.decoding = "async";
+    var done = new Promise(function (resolve, reject) {
+      img.onload = function () {
+        resolve();
+      };
+      img.onerror = reject;
+    });
+    img.src = abs.href;
+    // One promise chain only, so a 404 never becomes an unhandled rejection.
+    var decoded = done
+      .then(function () {
+        return typeof img.decode === "function" ? img.decode() : null;
+      })
+      .then(function () {
+        return img.naturalWidth > 0 ? img : null;
+      });
+    // On timeout, stop the download: handlers off first, so the empty src cannot fire them.
+    return withTimeout(decoded, IMAGE_TIMEOUT_MS, function () {
+      img.onload = null;
+      img.onerror = null;
+      img.src = "";
+    });
+  }
+
+  function font(weight, size, family) {
+    return weight + " " + size + "px " + family;
+  }
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  // Letter-spaced text drawn glyph by glyph (ctx.letterSpacing is missing in older Safari). Returns the width.
+  function spacedWidth(ctx, text, spacing) {
+    var list = chars(text);
+    var w = 0;
+    for (var i = 0; i < list.length; i++) w += ctx.measureText(list[i]).width;
+    return w + spacing * Math.max(0, list.length - 1);
+  }
+  function drawSpaced(ctx, text, cx, y, spacing, maxWidth) {
+    var list = chars(text);
+    var w = spacedWidth(ctx, text, spacing);
+    var scale = maxWidth && w > maxWidth ? maxWidth / w : 1;
+    ctx.save();
+    ctx.translate(cx - (w * scale) / 2, y);
+    ctx.scale(scale, 1);
+    ctx.textAlign = "left";
+    var x = 0;
+    for (var i = 0; i < list.length; i++) {
+      ctx.fillText(list[i], x, 0);
+      x += ctx.measureText(list[i]).width + spacing;
+    }
+    ctx.restore();
+  }
+
+  function fitText(ctx, text, maxWidth) {
+    return wrapLines(
+      function (s) {
+        return ctx.measureText(s).width;
+      },
+      text,
+      maxWidth,
+      1,
+    )[0] || "";
+  }
+
+  function countLabel(model, L) {
+    var live = model.state === "live";
+    if (model.unit === "h") {
+      if (model.n === 1) return live ? L.hourLeft : L.hourToGo;
+      return live ? L.hoursLeft : L.hoursToGo;
+    }
+    if (model.n === 1) return live ? L.dayLeft : L.dayToGo;
+    return live ? L.daysLeft : L.daysToGo;
+  }
+
+  function drawPhoto(ctx, img, model, P) {
+    ctx.save();
+    roundRectPath(ctx, MARGIN_X, PHOTO_Y, PHOTO_W, PHOTO_H, PHOTO_RADIUS);
+    ctx.clip();
+    if (img) {
+      // Contain, never crop: event images are 860x286, the strip has the same ratio, so this fills it.
+      ctx.fillStyle = P.panel;
+      ctx.fillRect(MARGIN_X, PHOTO_Y, PHOTO_W, PHOTO_H);
+      var s = Math.min(PHOTO_W / img.naturalWidth, PHOTO_H / img.naturalHeight);
+      var w = img.naturalWidth * s;
+      var h = img.naturalHeight * s;
+      ctx.drawImage(img, MARGIN_X + (PHOTO_W - w) / 2, PHOTO_Y + (PHOTO_H - h) / 2, w, h);
+    } else {
+      // Same as .dposter.noimg: linear-gradient(135deg, #0d9488, #134e4a), with the type label.
+      var g = ctx.createLinearGradient(MARGIN_X, PHOTO_Y, MARGIN_X + PHOTO_W, PHOTO_Y + PHOTO_H);
+      g.addColorStop(0, P.tealA);
+      g.addColorStop(1, P.tealB);
+      ctx.fillStyle = g;
+      ctx.fillRect(MARGIN_X, PHOTO_Y, PHOTO_W, PHOTO_H);
+      if (model.typeLabel) {
+        ctx.fillStyle = "#ffffff";
+        ctx.font = font(800, FALLBACK_SIZE, P.font);
+        ctx.textBaseline = "middle";
+        drawSpaced(ctx, model.typeLabel.toUpperCase(), W / 2, PHOTO_Y + PHOTO_H / 2, FALLBACK_SPACING, PHOTO_W - 2 * PILL_PAD_X);
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawPill(ctx, model, L, P) {
+    var live = model.state === "live";
+    var text = (live ? L.liveNow : model.typeLabel || "").toUpperCase();
+    if (!text) return;
+    ctx.font = font(800, PILL_SIZE, P.font);
+    ctx.textBaseline = "middle";
+    var textW = Math.min(spacedWidth(ctx, text, PILL_SPACING), COL_W - 2 * PILL_PAD_X - 3 * PILL_DOT_R);
+    var dotW = live ? PILL_DOT_R * 2 + PILL_DOT_R * 1.4 : 0;
+    var w = textW + dotW + 2 * PILL_PAD_X;
+    var x = (W - w) / 2;
+    var y = PILL_Y - PILL_H / 2;
+    roundRectPath(ctx, x, y, w, PILL_H, PILL_H / 2);
+    if (live) {
+      ctx.fillStyle = P.livePill;
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(x + PILL_PAD_X + PILL_DOT_R, PILL_Y, PILL_DOT_R, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.fillStyle = P.panel;
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = P.accent2;
+      ctx.stroke();
+      ctx.fillStyle = P.accent;
+    }
+    drawSpaced(ctx, text, x + PILL_PAD_X + dotW + textW / 2, PILL_Y, PILL_SPACING, textW);
+  }
+
+  function paint(canvas, model, L, img, P) {
+    var ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("canvas");
+    var live = model.state === "live";
+    ctx.fillStyle = P.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    if (live) {
+      var glow = ctx.createRadialGradient(W / 2, GLOW_Y, 0, W / 2, GLOW_Y, GLOW_R);
+      glow.addColorStop(0, rgba(P.live, GLOW_ALPHA));
+      glow.addColorStop(1, rgba(P.live, 0));
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, GLOW_Y - GLOW_R, W, GLOW_R * 2);
+    }
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = P.muted;
+    ctx.font = font(800, BRAND_SIZE, P.font);
+    drawSpaced(ctx, BRAND_TEXT, W / 2, BRAND_Y, BRAND_SPACING, COL_W);
+
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = live ? P.liveCd : P.accent;
+    ctx.font = font(800, NUM_SIZE, P.font);
+    ctx.fillText(String(model.n), W / 2, NUM_BASELINE, NUM_MAX_W);
+
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = P.text;
+    ctx.font = font(600, LABEL_SIZE, P.font);
+    drawSpaced(ctx, countLabel(model, L), W / 2, LABEL_Y, LABEL_SPACING, COL_W);
+
+    drawPhoto(ctx, img, model, P);
+    drawPill(ctx, model, L, P);
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = P.text;
+    ctx.font = font(800, NAME_SIZE, P.font);
+    var lines = wrapLines(
+      function (s) {
+        return ctx.measureText(s).width;
+      },
+      model.name,
+      COL_W,
+      NAME_MAX_LINES,
+    );
+    var y = NAME_FIRST_BASELINE;
+    for (var i = 0; i < lines.length; i++) {
+      ctx.fillText(lines[i], W / 2, y);
+      if (i < lines.length - 1) y += NAME_LINE_H;
+    }
+
+    y += NAME_TO_PLACE;
+    ctx.font = font(500, INFO_SIZE, P.font);
+    ctx.fillStyle = P.text;
+    if (model.place) {
+      ctx.fillText(fitText(ctx, model.place, COL_W), W / 2, y);
+      y += INFO_LINE_H;
+    }
+    ctx.fillStyle = P.muted;
+    if (model.dates) ctx.fillText(fitText(ctx, model.dates, COL_W), W / 2, y);
+
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = P.accent;
+    ctx.font = font(600, FOOTER_SIZE, P.font);
+    ctx.fillText(FOOTER_TEXT, W / 2, FOOTER_Y);
+    return canvas;
+  }
+
+  // Draws the 1080x1920 share image. Waits for the fonts and the poster; a missing or broken poster gives the
+  // teal fallback, so this never rejects because of the image. Labels follow the language at tap.
+  function drawImage(model, lang) {
+    var L = LABELS[normLang(lang)];
+    var P = palette();
+    var canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    return Promise.all([waitFonts(P.font), loadImage(model.imageUrl)]).then(function (res) {
+      return paint(canvas, model, L, res[1], P);
+    });
+  }
+
+  // ---- Share action (browser only).
+  // Toast: one at a time, role="status", class .cc-toast (styled in src/pages/index.astro, never with style="").
+  var toastEl = null;
+  var toastTimer = 0;
+  function detach(node) {
+    if (node && node.parentNode) node.parentNode.removeChild(node);
+  }
+  function toast(message) {
+    try {
+      clearTimeout(toastTimer);
+      detach(toastEl);
+      detach(document.querySelector(".cc-toast")); // one from share-loader.js
+      var el = document.createElement("div");
+      el.className = "cc-toast";
+      el.setAttribute("role", "status");
+      document.body.appendChild(el);
+      el.textContent = message; // set after insertion so screen readers announce it
+      toastEl = el;
+      toastTimer = setTimeout(function () {
+        detach(el);
+        if (toastEl === el) toastEl = null;
+      }, TOAST_MS);
+    } catch {
+      /* no body (should not happen on the home page): nothing else to do */
+    }
+  }
+
+  function canvasToBlob(canvas) {
+    return new Promise(function (resolve, reject) {
+      canvas.toBlob(function (blob) {
+        if (blob) resolve(blob);
+        else reject(new Error("blob"));
+      }, "image/png");
+    });
+  }
+
+  function download(blob, fileName) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    detach(a);
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, REVOKE_MS);
+  }
+
+  // Resolves true when the link was copied, false when the clipboard is missing or refused; never rejects.
+  function copyLink(link) {
+    try {
+      var clip = navigator.clipboard;
+      if (!clip || typeof clip.writeText !== "function") return Promise.resolve(false);
+      return Promise.resolve(clip.writeText(link)).then(
+        function () {
+          return true;
+        },
+        function () {
+          return false;
+        },
+      );
+    } catch {
+      return Promise.resolve(false);
+    }
+  }
+
+  function fallback(blob, fileName, link, L) {
+    download(blob, fileName);
+    return copyLink(link).then(function (copied) {
+      toast(copied ? L.savedAndCopied : L.imageSaved);
+    });
+  }
+
+  function makeFiles(blob, fileName) {
+    try {
+      return [new File([blob], fileName, { type: "image/png" })];
+    } catch {
+      return null; // no File constructor: use the download fallback
+    }
+  }
+
+  function canShareFiles(files) {
+    try {
+      return !!(files && typeof navigator.share === "function" && typeof navigator.canShare === "function" && navigator.canShare({ files: files }));
+    } catch {
+      return false;
+    }
+  }
+
+  // Draws the image of the card and shares it (share sheet with the PNG and the text), or downloads it and copies the
+  // link. Always resolves: errors end in a short toast. Does nothing for an ended card or while a share is running.
+  var pending = null;
+  function share(card) {
+    if (pending) return pending;
+    var now = Date.now();
+    var end = Number(card && card.getAttribute("data-end"));
+    if (!isFinite(end) || now >= end) return Promise.resolve();
+    var lang = getLang();
+    var L = LABELS[lang];
+    var model;
+    var fileName;
+    var run = Promise.resolve()
+      .then(function () {
+        model = readCard(card, lang, now);
+        fileName = model.link.slice(SITE.length) + ".png";
+        return drawImage(model, lang);
+      })
+      .then(canvasToBlob)
+      .then(function (blob) {
+        var files = makeFiles(blob, fileName);
+        if (!canShareFiles(files)) return fallback(blob, fileName, model.link, L);
+        var shared;
+        try {
+          shared = Promise.resolve(navigator.share({ files: files, text: model.text }));
+        } catch (err) {
+          shared = Promise.reject(err); // a synchronous throw takes the same path as a rejection
+        }
+        return shared.catch(function (err) {
+          if (err && err.name === "AbortError") return null; // the visitor closed the share sheet
+          // NotAllowedError (tap gesture expired while drawing) or any other share error: save and copy instead.
+          return fallback(blob, fileName, model.link, L);
+        });
+      })
+      .then(
+        function () {
+          return undefined;
+        },
+        function () {
+          toast(L.couldNotShare);
+        },
+      )
+      .then(function () {
+        pending = null;
+      });
+    pending = run;
+    return run;
+  }
+
+  window.CCShare = window.CCShare || {};
+  window.CCShare.share = share;
+  window.CCShare.countLabel = countLabel;
+  window.CCShare.wrapLines = wrapLines;
+  window.CCShare.drawImage = drawImage;
+  window.CCShare.LAYOUT = { W: W, H: H, SAFE_TOP: SAFE_TOP, SAFE_BOTTOM: SAFE_BOTTOM };
+  window.CCShare.LABELS = LABELS;
+  window.CCShare.getLang = getLang;
+  window.CCShare.countdownParts = countdownParts;
+  window.CCShare.readCard = readCard;
+})();
