@@ -11,10 +11,11 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "test": "astro check && eslint public/scripts/ && npm run test:workers && npm run test:assistant",
+    "test": "astro check && eslint public/scripts/ && npm run test:workers && npm run test:assistant && npm run test:share",
     "test:workers": "node --test \"workers/**/test.mjs\" \"workers/**/*.test.js\"",
     "lint": "eslint public/scripts/",
     "generate-next-year": "node scripts/generate-next-year.js",
+    "test:share": "node --test tests/share-event/",
     "test:assistant": "node scripts/sync-assistant-data.mjs --check && node --test tests/suggest-assistant/"
   },
   "dependencies": {},

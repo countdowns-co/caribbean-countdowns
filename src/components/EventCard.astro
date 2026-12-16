@@ -123,6 +123,12 @@ const dateRange =
         </span>
       </span>
       <span class="dcd-v" data-start={startMs} data-end={endMs}>{status === "ENDED" ? "—" : "0d 00h 00m 00s"}</span>
+      {status !== "ENDED" && (
+        <button type="button" class="dshare">
+          <svg class="dshare-i" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16"><path d="M12 15V3M7 8l5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" /></svg>
+          <span class="dshare-t"><span class="t-en">Share</span><span class="t-fr">Partager</span><span class="t-kr">Pataje</span><span class="t-es">Compartir</span></span>
+        </button>
+      )}
     </div>
   </div>
 </article>

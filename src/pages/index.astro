@@ -271,6 +271,60 @@ let imageIndex = 0;
       .sponsor .logos{margin-left:0}.addlink{display:none}
     }
     @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}.dcard.islive,.dcard.islive .dcd-v,.dlive{animation:none}.cmap .pulse{animation:none;opacity:.35;transform:scale(2)}.cmap .pulse.p2{display:none}}
+    /* lien partagé /#<slug> : carte ciblée (contour, pas seulement la couleur) */
+    /* contour ambre : #f59e0b sur fond sombre, #b45309 sur fond clair (contraste >= 3:1 dans les deux thèmes) */
+    :root{--linked:#f59e0b}
+    :root[data-theme="light"]{--linked:#b45309}
+    @media (prefers-color-scheme: light){:root[data-theme="auto"]{--linked:#b45309}}
+    .dcard.is-linked{outline:3px solid var(--linked);outline-offset:3px;animation:dcard-linked 1s ease-out 2}
+    @keyframes dcard-linked{0%{box-shadow:0 0 0 0 rgba(245,158,11,.6)}100%{box-shadow:0 0 0 14px rgba(245,158,11,0)}}
+    @media (prefers-reduced-motion: reduce){.dcard.is-linked{animation:none}}
+    /* bouton Partager, au bout de la ligne du compte à rebours. Boîte de 44 px de haut pour le doigt, marges négatives : la ligne
+       garde sa hauteur (pas de décalage) ; la boîte déborde de 8 px dans la marge droite de la carte et de 4 px dans l'écart avant le compte. La pastille visible est le
+       ::before. Caché sur les cartes terminées (.ended posée par tick() quand l'événement se termine, page ouverte). */
+    .dcd{container-type:inline-size;column-gap:6px}
+    /* place manquante : c'est le libellé « commence dans » qui passe à la ligne, pas le compte. Interligne 1 et alignement sur la
+       dernière ligne de base : 2 lignes tiennent dans la hauteur du compte ; un mot plus large que la place se coupe (dernier
+       recours). Écart 6 px au lieu de 8 : quelques pixels de plus pour le libellé dans les lignes étroites. Lignes étroites : voir --lbl plus bas. */
+    .dcd-l{margin-right:auto;min-width:0;line-height:1;align-self:last baseline;overflow-wrap:anywhere}
+    .dcd-v{flex-shrink:0}
+    /* ligne étroite (téléphone de 320 px, tablette 2 colonnes, ordinateur 1024 px) : le compte réduit sa police juste assez pour
+       qu'un compte à 2 chiffres de jours (15 caractères, 0,602 em chacun en monospace) tienne à côté du libellé sur 2 lignes
+       (--lbl, largeur mesurée par langue) et du bouton icône (44 px : 32 px de boîte + 2 écarts de 6 px), 2 px de marge.
+       Interligne fixé à 22 px (celui du 19 px d'origine) : la hauteur de la ligne ne bouge pas. Plafond 19 px.
+       max-width : un compte à 3 chiffres qui ne tient pas passe sur 2 lignes de 22 px, comme sans le bouton (le compte ne
+       rétrécit jamais par flex-shrink : un rétrécissement proportionnel le couperait même quand le libellé pouvait céder). */
+    .dcd{--lbl:44px}
+    :root[lang="es"] .dcd{--lbl:53px}
+    :root[lang="fr"] .dcd{--lbl:72px}
+    :root[lang="kr"] .dcd{--lbl:88px}
+    @container (width < 306px){.dcd-v{font-size:min(19px,calc((100cqw - 46px - var(--lbl)) / 9.03));line-height:22px;max-width:calc(100cqw - 44px - var(--lbl))}}
+    .dshare{position:relative;isolation:isolate;align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;box-sizing:border-box;min-width:44px;height:44px;margin:-12px -8px -12px -4px;padding:0 19px 0 15px;border:0;background:none;color:var(--sp-link);font-weight:600;font-size:12px;line-height:1;font-family:inherit;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .dshare::before{content:"";position:absolute;inset:9px 8px 9px 4px;z-index:-1;border:1px solid var(--accent2);border-radius:999px;background:var(--panel)}
+    /* survol seulement avec une souris (pas de survol collant au doigt) ; blanc sur #0f766e : 5,5:1 */
+    @media (hover: hover){.dshare:hover{color:#fff}.dshare:hover::before{background:var(--accent2)}}
+    .dshare:focus-visible{outline:none}
+    .dshare:focus-visible::before{outline:2px solid var(--accent);outline-offset:2px}
+    .dshare-i{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .dcard.ended .dshare{display:none}
+    /* ligne trop étroite pour le texte (seuil par langue, mesuré avec un compte à 3 chiffres) : icône seule. Le texte reste le
+       nom accessible : masquage visuel, pas display:none (lang.js pose display en ligne sur les t-xx, le parent coupe quand même). */
+    @container (width < 336px){
+      .dshare{width:44px;padding:0 4px 0 0}
+      .dshare-t{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+    }
+    @container (width < 374px){
+      :root[lang="es"] .dshare{width:44px;padding:0 4px 0 0}
+      :root[lang="es"] .dshare-t{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+    }
+    @container (width < 402px){
+      :root[lang="fr"] .dshare,:root[lang="kr"] .dshare{width:44px;padding:0 4px 0 0}
+      :root[lang="fr"] .dshare-t,:root[lang="kr"] .dshare-t{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+    }
+    /* message bref (partage) : en bas au centre, au-dessus des zones sûres, lisible en clair et en sombre */
+    .cc-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom, 0px));z-index:1000;box-sizing:border-box;width:max-content;max-width:min(420px,calc(100vw - 32px));padding:10px 16px;border-radius:10px;background:var(--text);color:var(--bg);font-weight:600;font-size:14px;line-height:1.35;font-family:inherit;text-align:center;box-shadow:0 6px 24px #0006;pointer-events:none;transform:translateX(-50%);animation:cc-toast-in .2s ease-out}
+    @keyframes cc-toast-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+    @media (prefers-reduced-motion: reduce){.cc-toast{animation:none}}
   </style>
 </head>
 
@@ -497,6 +551,8 @@ let imageIndex = 0;
   </main>
 
   <script is:inline src="/scripts/lang.js" defer></script>
+  <script is:inline src="/scripts/event-slug.js" defer></script>
   <script is:inline src="/scripts/home.js" defer></script>
+  <script is:inline src="/scripts/share-loader.js" defer></script>
 </body>
 </html>

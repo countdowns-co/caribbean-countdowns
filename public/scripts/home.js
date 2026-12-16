@@ -518,6 +518,45 @@
     lazyImgs.forEach(loadImg);
   }
 
+  /* ---------- lien profond : /#<slug> ouvre la carte de l'événement ---------- */
+  var linkedTimer = 0;
+  var linkedCard = null;
+  function openFromHash() {
+    var id;
+    try {
+      id = decodeURIComponent(location.hash.slice(1));
+    } catch {
+      return;
+    }
+    if (!id || document.getElementById(id) || !window.CCSlug) return;
+    var card = window.CCSlug.bySlug(cards, id);
+    if (!card) return;
+    clearAll();
+    /* état actuel de la carte (tick() pose .ended), pas sa place dans le HTML : un événement terminé depuis la dernière
+       construction est encore dans sa section du mois, mais caché tant que le filtre « Terminés » est éteint */
+    if (card.classList.contains("ended") && !filters.ended) {
+      /* même état que le clic sur la pastille « Terminés », sans son défilement */
+      filters.ended = true;
+      autoEnded = false;
+      syncChip("ended", true);
+      applyFilters();
+    }
+    card.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+    clearTimeout(linkedTimer);
+    if (linkedCard) linkedCard.classList.remove("is-linked");
+    void card.offsetWidth;
+    card.classList.add("is-linked");
+    linkedCard = card;
+    linkedTimer = setTimeout(function () {
+      card.classList.remove("is-linked");
+      linkedCard = null;
+    }, 3000);
+    var link = card.querySelector(".dname a");
+    if (link) link.focus({ preventScroll: true });
+  }
+  window.addEventListener("hashchange", openFromHash);
+
   tick();
   setInterval(tick, 1000);
+  openFromHash();
 })();
