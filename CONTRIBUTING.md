@@ -5,7 +5,7 @@ Thank you for your interest in contributing to Caribbean Countdowns. This docume
 ## Ways to contribute
 
 - **Report a bug** — open a GitHub issue describing what you observed and what you expected
-- **Suggest a festival** — use the [suggest-event form](https://caribbean.countdowns.co/suggest-event/) on the live site
+- **Suggest an event** — use the [suggest-event form](https://caribbean.countdowns.co/suggest-event/) on the live site
 - **Propose a feature** — open an issue before writing code; discuss the approach first
 - **Submit a pull request** — see the workflow below
 
@@ -111,7 +111,7 @@ Everyone with write access to this repository is expected to protect their GitHu
 By submitting a pull request you certify that you have the right to contribute the code under the project's MIT licence, and you agree to the [Developer Certificate of Origin](https://developercertificate.org). Add a sign-off line to your commits:
 
 ```
-git commit -s -m "feat: add Crop Over festival"
+git commit -s -m "feat: add Crop Over event"
 ```
 
 This adds `Signed-off-by: Your Name <your@email.com>` to the commit message automatically.

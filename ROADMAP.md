@@ -4,11 +4,11 @@ This document outlines the planned technical direction for Caribbean Countdowns.
 
 ## Current state (v2026.05)
 
-- Festival countdown timers for Caribbean and French Guiana events
+- Event countdown timers for Caribbean and French Guiana events
 - 4 languages: English, French, Kréyol haïtien, Spanish
-- Eco-evaluator — sustainability self-assessment for festival organisers
+- Eco-evaluator — sustainability self-assessment for event organisers
 - NGO spotlight — community progress tracker with gamification
-- Suggest-a-festival wizard — 12-step submission form
+- Suggest-an-event wizard — 12-step submission form
 - Fully static site: no server, no database, edge-served
 - CI/CD pipeline with type checking, linting, dependency audit, and automated deploy
 - OpenSSF Scorecard 8.9/10, OpenSSF Best Practices Silver badge
@@ -16,7 +16,7 @@ This document outlines the planned technical direction for Caribbean Countdowns.
 
 ## Near term (next 3 months)
 
-- **Festival data expansion** — ongoing additions for 2026 and early 2027 events
+- **Event data expansion** — ongoing additions for 2026 and early 2027 events
 - **Missing event images** — Sandy Ground Village Festival, Éko Festival Péyi, Festival Lannuit, KRÉYÒL PRIDE
 - **OpenSSF Best Practices gold level** — assess feasibility of the remaining criteria
 - **Automated deploy trigger** — data update in private storage triggers build automatically, removing the manual step
@@ -24,7 +24,7 @@ This document outlines the planned technical direction for Caribbean Countdowns.
 
 ## Medium term (3–9 months)
 
-- **Search and filter** — filter festivals by island, type, or month without a server
+- **Search and filter** — filter events by island, type, or month without a server
 - **iCal export** — generate `.ics` files client-side for add-to-calendar functionality
 - **Expanded NGO section** — additional partner organisations, additional data fields
 

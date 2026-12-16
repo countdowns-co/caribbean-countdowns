@@ -217,7 +217,7 @@ var STEPS = [
     question:{ en:"What's the ticket price range?",       fr:"Quelle est la fourchette de prix des billets ?", kr:"Ki fouchèt pri tikè yo ?",       es:"¿Cuál es el rango de precios de las entradas?" },
     hint:    { en:"e.g. €25-60, or \"Free\"",             fr:"ex. 25-60 €, ou « Gratuit »",             kr:"egz. €25-60, oswa \"Gratis\"",       es:"ej. €25-60, o \"Gratis\"" } },
   { id:"eco",         required:false, type:"eco",
-    question:{ en:"Does this festival have any of these practices?",          fr:"Ce festival applique-t-il certaines de ces pratiques ?",       kr:"Èske fèstival sa a gen okenn nan pratik sa yo ?",          es:"¿Este festival tiene alguna de estas prácticas?" },
+    question:{ en:"Does this event have any of these practices?",          fr:"Cet événement applique-t-il certaines de ces pratiques ?",       kr:"Èske évènman sa a gen okenn nan pratik sa yo ?",          es:"¿Este evento tiene alguna de estas prácticas?" },
     hint:    { en:"Select only what you know for certain — skip if unsure",   fr:"Cochez uniquement ce que vous savez avec certitude",           kr:"Chwazi sèlman sa ou konnen avèk sèten — pase si pa sèten", es:"Selecciona solo lo que sepas con certeza — omite si no estás seguro" } },
   { id:"notes",       required:false, type:"textarea",
     question:{ en:"Anything else to tell us?",            fr:"Autre chose à nous dire ?",               kr:"Eske gen lòt bagay ou vle di nou ?",   es:"¿Algo más que quieras decirnos?" },

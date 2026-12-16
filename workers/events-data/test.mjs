@@ -32,7 +32,7 @@ function get(path, headers = {}) {
 }
 
 const MAIN_EVENT = {
-  name: "Test Fest", website: "https://example.com", description: "A test festival.",
+  name: "Test Fest", website: "https://example.com", description: "A test event.",
   startDate: "2026-08-01", endDate: "2026-08-02", city: "Le Moule",
   country: "Guadeloupe", timezone: "America/Guadeloupe", type: "music",
   details: ["zouk"], image: "https://example.com/img.webp",

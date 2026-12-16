@@ -15,9 +15,9 @@ Live countdowns to the Caribbean events worth showing up for — sport, festival
 
 - ⏳ Tracks deadlines for Caribbean events across years
 - 🌐 4 languages: English, French, Kréyol haïtien, Spanish
-- 🌿 Eco-evaluator — sustainability self-assessment tool for festival organisers
+- 🌿 Eco-evaluator — sustainability self-assessment tool for event organisers
 - 🤝 NGO spotlight — community progress tracker for the [NGO community](https://caribbean.countdowns.co/ngo/)
-- 📝 Suggest a festival — 12-step submission wizard
+- 📝 Suggest an event — 12-step submission wizard
 - 🛡️ [Security posture](https://caribbean.countdowns.co/security/) — OpenSSF Scorecard, CII Best Practices, and privacy compliance tracked publicly, updated as the project evolves
 - ♿ [Accessibility statement](https://caribbean.countdowns.co/accessibility-statement/) — WCAG 2.1 AA conformance status, automated audit evidence, and known limitations tracked publicly
 - 🔒 Privacy-first visit counter — first-party only, no third-party analytics or tracking scripts
@@ -32,7 +32,7 @@ We are happy to share technical details with anyone curious about the approach �
 
 The site follows a static-first, separation-of-concerns design:
 
-**Build pipeline** — Source code and festival data are kept separate. Data is fetched from private storage at build time, merged with templates, and output as a fully static site. No data is committed to the repository.
+**Build pipeline** — Source code and event data are kept separate. Data is fetched from private storage at build time, merged with templates, and output as a fully static site. No data is committed to the repository.
 
 **Hosting and delivery** — The built site is served as static files through a CDN with security headers, TLS, and edge caching. No application server runs between deploys.
 
