@@ -52,7 +52,7 @@ The site is a public-facing static website with one stateful endpoint (community
 
 - **Web attacks** (XSS, injection, clickjacking) targeting site visitors
 - **Supply chain compromise** via malicious or vulnerable npm dependencies or CI actions
-- **Data tampering** via unauthorised modification of festival data or community stats
+- **Data tampering** via unauthorised modification of event data or community stats
 - **Denial of service** via abusive requests to the community API
 
 Data exfiltration and authentication bypass are not applicable — the site stores no personal data and has no login system.
@@ -72,7 +72,7 @@ Data exfiltration and authentication bypass are not applicable — the site stor
 - **Fail-safe defaults** — CSP denies all inline scripts and non-origin resources by default; the API returns errors on unexpected input
 - **Economy of mechanism** — fully static architecture; no server, no database, minimal moving parts
 - **Least privilege** — CI credentials are scoped to deployment only; no write access to the repository from the API
-- **Separation of privilege** — festival data is separated from source code; all code changes require a reviewed pull request
+- **Separation of privilege** — event data is separated from source code; all code changes require a reviewed pull request
 - **Complete mediation** — every dependency change is audited automatically; every code change is reviewed before reaching production
 
 ### Common implementation weaknesses countered
