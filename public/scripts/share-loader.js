@@ -10,7 +10,7 @@
   var COULD_NOT_SHARE = {
     en: "Could not share this event",
     fr: "Impossible de partager cet événement",
-    kr: "Nou pa té pé patajé évènman-sa",
+    kr: "Nou pa rivé patajé évènman an",
     es: "No se pudo compartir este evento",
   };
 
