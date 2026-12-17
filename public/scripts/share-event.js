@@ -14,9 +14,7 @@
   var SAFE_BOTTOM = 1536; // 80 % of 1920
   var MARGIN_X = 48; // photo strip and text column start
   var COL_W = W - 2 * MARGIN_X; // 984
-  var LINK_TEXT = "caribbean.countdowns.co"; // the only place the site address appears, at the top
-  var LINK_Y = 304;
-  var LINK_SIZE = 40;
+  var STATE_Y = 304; // "starts in" / "ends in", same wording as the card on the website
   var NUM_BASELINE = 640; // alphabetic baseline of the big number (digit tops near y 395)
   var NUM_SIZE = 340;
   var NUM_MAX_W = COL_W; // a 4-digit count is squeezed to fit
@@ -45,8 +43,22 @@
   var NAME_TO_PLACE = 70; // last name baseline to place baseline
   var INFO_SIZE = 40;
   var INFO_LINE_H = 58; // place baseline to dates baseline
-  var CTA_Y = 1610; // call to action, low in the bottom zone: nice to have, not needed to read the card
+  var CTA_Y = 1590; // call to action, low in the bottom zone: nice to have, not needed to read the card
   var CTA_SIZE = 56;
+  var VISIT_Y = 1668; // site address, after the call to action
+  var VISIT_SIZE = 40;
+  // Faint stopwatch watermark behind everything: a bezel with ticks around the countdown, then rings of the site address
+  // out to the edges, so a crop still carries the address. Drawn first, at low opacity.
+  var MARK_TEXT = "caribbean.countdowns.co";
+  var MARK_ALPHA = 0.05;
+  var MARK_CY = 600; // centre of the rings, on the big number
+  var MARK_TEXT_SIZE = 44;
+  var MARK_RINGS = [480, 600, 720, 840, 960, 1080, 1200, 1320, 1440, 1560, 1680]; // radii of the address rings
+  var MARK_BEZEL_R = 330;
+  var MARK_BEZEL_R2 = 360;
+  var MARK_TICK_FROM = 380;
+  var MARK_TICK_TO = 420;
+  var MARK_TICKS = 60;
   var FONTS_TIMEOUT_MS = 2000;
   var IMAGE_TIMEOUT_MS = 3000; // keep the wait short: the share sheet needs the tap gesture to still count
   var TOAST_MS = 3000;
@@ -72,64 +84,60 @@
 
   var LABELS = {
     en: {
-      daysToGo: "DAYS TO GO",
-      dayToGo: "DAY TO GO",
-      hoursToGo: "HOURS TO GO",
-      hourToGo: "HOUR TO GO",
-      daysLeft: "DAYS LEFT",
-      dayLeft: "DAY LEFT",
-      hoursLeft: "HOURS LEFT",
-      hourLeft: "HOUR LEFT",
+      days: "DAYS",
+      day: "DAY",
+      hours: "HOURS",
+      hour: "HOUR",
+      startsIn: "STARTS IN",
+      endsIn: "ENDS IN",
       liveNow: "LIVE NOW",
       savedAndCopied: "Image saved, link copied",
       imageSaved: "Image saved",
       couldNotShare: "Could not share this event",
       wantToGo: "Want to go?",
+      visit: "More details on caribbean.countdowns.co",
     },
     fr: {
-      daysToGo: "JOURS RESTANTS",
-      dayToGo: "JOUR RESTANT",
-      hoursToGo: "HEURES RESTANTES",
-      hourToGo: "HEURE RESTANTE",
-      daysLeft: "JOURS RESTANTS",
-      dayLeft: "JOUR RESTANT",
-      hoursLeft: "HEURES RESTANTES",
-      hourLeft: "HEURE RESTANTE",
+      days: "JOURS",
+      day: "JOUR",
+      hours: "HEURES",
+      hour: "HEURE",
+      startsIn: "COMMENCE DANS",
+      endsIn: "SE TERMINE DANS",
       liveNow: "EN DIRECT",
       savedAndCopied: "Image enregistrée, lien copié",
       imageSaved: "Image enregistrée",
       couldNotShare: "Impossible de partager cet événement",
       wantToGo: "Envie d’y aller ?",
+      visit: "Plus de détails sur caribbean.countdowns.co",
     },
     kr: {
-      daysToGo: "JOU AVAN I KOUMANSÉ",
-      dayToGo: "JOU AVAN I KOUMANSÉ",
-      hoursToGo: "LÈ AVAN I KOUMANSÉ",
-      hourToGo: "LÈ AVAN I KOUMANSÉ",
-      daysLeft: "JOU KI RÉTÉ",
-      dayLeft: "JOU KI RÉTÉ",
-      hoursLeft: "LÈ KI RÉTÉ",
-      hourLeft: "LÈ KI RÉTÉ",
+      days: "JOU",
+      day: "JOU",
+      hours: "LÈ",
+      hour: "LÈ",
+      startsIn: "KA KOUMANSÉ ADAN",
+      endsIn: "KA FINI ADAN",
       liveNow: "AN DIRÈK",
       savedAndCopied: "Imaj anrejistré, lyen kopyé",
       imageSaved: "Imaj anrejistré",
       couldNotShare: "Nou pa rivé patajé évènman an",
       wantToGo: "An nou alé ?",
+      visit: "Plis détay asi caribbean.countdowns.co",
     },
     es: {
-      daysToGo: "DÍAS PARA EMPEZAR",
-      dayToGo: "DÍA PARA EMPEZAR",
-      hoursToGo: "HORAS PARA EMPEZAR",
-      hourToGo: "HORA PARA EMPEZAR",
-      daysLeft: "DÍAS RESTANTES",
-      dayLeft: "DÍA RESTANTE",
-      hoursLeft: "HORAS RESTANTES",
-      hourLeft: "HORA RESTANTE",
+      days: "DÍAS",
+      day: "DÍA",
+      hours: "HORAS",
+      hour: "HORA",
+      startsIn: "EMPIEZA EN",
+      endsIn: "TERMINA EN",
       liveNow: "EN VIVO",
       savedAndCopied: "Imagen guardada, enlace copiado",
       imageSaved: "Imagen guardada",
       couldNotShare: "No se pudo compartir este evento",
       wantToGo: "¿Vamos?",
+      visit: "Más detalles en caribbean.countdowns.co",
     },
   };
 
@@ -416,13 +424,8 @@
   }
 
   function countLabel(model, L) {
-    var live = model.state === "live";
-    if (model.unit === "h") {
-      if (model.n === 1) return live ? L.hourLeft : L.hourToGo;
-      return live ? L.hoursLeft : L.hoursToGo;
-    }
-    if (model.n === 1) return live ? L.dayLeft : L.dayToGo;
-    return live ? L.daysLeft : L.daysToGo;
+    if (model.unit === "h") return model.n === 1 ? L.hour : L.hours;
+    return model.n === 1 ? L.day : L.days;
   }
 
   function drawPhoto(ctx, img, model, P) {
@@ -484,6 +487,58 @@
     drawSpaced(ctx, text, x + PILL_PAD_X + dotW + textW / 2, PILL_Y, PILL_SPACING, textW);
   }
 
+  // Address along a circle of radius r around the origin; the unit repeats until it fills the circumference.
+  function ringText(ctx, r, rot) {
+    var unit = MARK_TEXT + "   ·   ";
+    var txt = unit;
+    while (ctx.measureText(txt).width < 2 * Math.PI * r) txt += unit;
+    var total = ctx.measureText(txt).width;
+    var pos = 0;
+    for (var i = 0; i < txt.length; i++) {
+      var cw = ctx.measureText(txt[i]).width;
+      ctx.save();
+      ctx.rotate(((pos + cw / 2) / total) * 2 * Math.PI + rot);
+      ctx.translate(0, -r);
+      ctx.fillText(txt[i], 0, 0);
+      ctx.restore();
+      pos += cw;
+    }
+  }
+
+  function drawWatermark(ctx, P) {
+    ctx.save();
+    ctx.globalAlpha = MARK_ALPHA;
+    ctx.fillStyle = P.text;
+    ctx.strokeStyle = P.text;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.lineCap = "round";
+    ctx.translate(W / 2, MARK_CY);
+    [
+      [MARK_BEZEL_R, 10],
+      [MARK_BEZEL_R2, 4],
+    ].forEach(function (c) {
+      ctx.lineWidth = c[1];
+      ctx.beginPath();
+      ctx.arc(0, 0, c[0], 0, Math.PI * 2);
+      ctx.stroke();
+    });
+    for (var i = 0; i < MARK_TICKS; i++) {
+      var major = i % 5 === 0;
+      var a = (i / MARK_TICKS) * 2 * Math.PI;
+      ctx.lineWidth = major ? 7 : 3;
+      ctx.beginPath();
+      ctx.moveTo(Math.sin(a) * (major ? MARK_TICK_FROM : MARK_TICK_FROM + 12), -Math.cos(a) * (major ? MARK_TICK_FROM : MARK_TICK_FROM + 12));
+      ctx.lineTo(Math.sin(a) * MARK_TICK_TO, -Math.cos(a) * MARK_TICK_TO);
+      ctx.stroke();
+    }
+    ctx.font = font(800, MARK_TEXT_SIZE, P.font);
+    MARK_RINGS.forEach(function (r, k) {
+      ringText(ctx, r, k < 3 ? [0, 0.4, 0.9][k] : r * 0.01);
+    });
+    ctx.restore();
+  }
+
   function paint(canvas, model, L, img, P) {
     var ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("canvas");
@@ -499,11 +554,13 @@
       ctx.fillRect(0, GLOW_Y - GLOW_R, W, GLOW_R * 2);
     }
 
+    drawWatermark(ctx, P);
+
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillStyle = P.accent;
-    ctx.font = font(800, LINK_SIZE, P.font);
-    ctx.fillText(LINK_TEXT, W / 2, LINK_Y, COL_W);
+    ctx.fillStyle = P.text;
+    ctx.font = font(600, LABEL_SIZE, P.font);
+    drawSpaced(ctx, live ? L.endsIn : L.startsIn, W / 2, STATE_Y, LABEL_SPACING, COL_W);
 
     ctx.textBaseline = "alphabetic";
     ctx.fillStyle = live ? P.liveCd : P.accent;
@@ -550,6 +607,9 @@
     ctx.fillStyle = P.text;
     ctx.font = font(800, CTA_SIZE, P.font);
     ctx.fillText(L.wantToGo, W / 2, CTA_Y, COL_W);
+    ctx.fillStyle = P.accent;
+    ctx.font = font(800, VISIT_SIZE, P.font);
+    ctx.fillText(L.visit, W / 2, VISIT_Y, COL_W);
     return canvas;
   }
 

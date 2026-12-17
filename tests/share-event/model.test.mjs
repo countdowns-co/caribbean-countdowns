@@ -109,20 +109,46 @@ test("readCard src wins, null without img, live counts to end", () => {
 test("LABELS complete in 4 languages", () => {
   const S = load();
   const keys = Object.keys(S.LABELS.en).sort();
-  assert.equal(keys.length, 13);
-  for (const k of ["hourToGo", "hourLeft", "imageSaved", "wantToGo"]) assert.ok(keys.includes(k), k);
+  assert.equal(keys.length, 12);
+  for (const k of ["hour", "startsIn", "endsIn", "imageSaved", "wantToGo", "visit"]) assert.ok(keys.includes(k), k);
   for (const l of ["en", "fr", "kr", "es"]) {
     assert.deepEqual(Object.keys(S.LABELS[l]).sort(), keys);
     for (const k of keys) assert.ok(typeof S.LABELS[l][k] === "string" && S.LABELS[l][k].trim() !== "", l + "." + k);
   }
-  assert.equal(S.LABELS.en.daysToGo, "DAYS TO GO");
+  assert.equal(S.LABELS.en.days, "DAYS");
+  assert.equal(S.LABELS.en.startsIn, "STARTS IN");
+  assert.equal(S.LABELS.en.endsIn, "ENDS IN");
   assert.equal(S.LABELS.en.savedAndCopied, "Image saved, link copied");
-  assert.equal(S.LABELS.en.hourToGo, "HOUR TO GO");
-  assert.equal(S.LABELS.en.hourLeft, "HOUR LEFT");
+  assert.equal(S.LABELS.en.hour, "HOUR");
   assert.deepEqual(
     ["en", "fr", "kr", "es"].map((l) => S.LABELS[l].wantToGo),
     ["Want to go?", "Envie d’y aller ?", "An nou alé ?", "¿Vamos?"],
   );
+  assert.deepEqual(
+    ["en", "fr", "kr", "es"].map((l) => S.LABELS[l].visit),
+    [
+      "More details on caribbean.countdowns.co",
+      "Plus de détails sur caribbean.countdowns.co",
+      "Plis détay asi caribbean.countdowns.co",
+      "Más detalles en caribbean.countdowns.co",
+    ],
+  );
+});
+
+test("startsIn / endsIn are the same words as the countdown label on the website card (EventCard.astro)", () => {
+  const S = load();
+  const card = fs.readFileSync(path.join(ROOT, "src/components/EventCard.astro"), "utf8");
+  for (const l of ["en", "fr", "kr", "es"]) {
+    for (const [cls, key] of [
+      ["lb-start", "startsIn"],
+      ["lb-end", "endsIn"],
+    ]) {
+      const block = card.slice(card.indexOf(cls));
+      const m = block.match(new RegExp('<span class="t-' + l + '">([^<]+)</span>'));
+      assert.ok(m, l + " " + cls);
+      assert.equal(S.LABELS[l][key], m[1].toUpperCase(), l + " " + key);
+    }
+  }
 });
 
 test("getLang guarded", () => {

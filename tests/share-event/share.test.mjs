@@ -438,19 +438,19 @@ test("the checks above catch a forbidden call on a success path (fetch from insi
 
 // ---- carry-over items
 
-test("countLabel uses the singular hour labels when n === 1 and unit is h", () => {
+test("countLabel gives the unit only, singular when n === 1, whatever the state", () => {
   const { S } = env();
   for (const l of ["en", "fr", "kr", "es"]) {
     const L = S.LABELS[l];
-    assert.equal(S.countLabel({ state: "upcoming", n: 1, unit: "h" }, L), L.hourToGo);
-    assert.equal(S.countLabel({ state: "live", n: 1, unit: "h" }, L), L.hourLeft);
-    assert.equal(S.countLabel({ state: "upcoming", n: 5, unit: "h" }, L), L.hoursToGo);
-    assert.equal(S.countLabel({ state: "live", n: 5, unit: "h" }, L), L.hoursLeft);
-    assert.equal(S.countLabel({ state: "upcoming", n: 1, unit: "d" }, L), L.dayToGo);
-    assert.equal(S.countLabel({ state: "live", n: 2, unit: "d" }, L), L.daysLeft);
+    for (const state of ["upcoming", "live"]) {
+      assert.equal(S.countLabel({ state, n: 1, unit: "h" }, L), L.hour);
+      assert.equal(S.countLabel({ state, n: 5, unit: "h" }, L), L.hours);
+      assert.equal(S.countLabel({ state, n: 1, unit: "d" }, L), L.day);
+      assert.equal(S.countLabel({ state, n: 2, unit: "d" }, L), L.days);
+    }
   }
-  assert.equal(S.LABELS.en.hourToGo, "HOUR TO GO");
-  assert.equal(S.LABELS.en.hourLeft, "HOUR LEFT");
+  assert.equal(S.LABELS.en.hour, "HOUR");
+  assert.equal(S.LABELS.en.days, "DAYS");
 });
 
 test("image load timeout: src cleared and handlers detached, drawing goes on with the fallback", async () => {
