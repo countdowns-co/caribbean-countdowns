@@ -109,8 +109,8 @@ test("readCard src wins, null without img, live counts to end", () => {
 test("LABELS complete in 4 languages", () => {
   const S = load();
   const keys = Object.keys(S.LABELS.en).sort();
-  assert.equal(keys.length, 12);
-  for (const k of ["hourToGo", "hourLeft", "imageSaved"]) assert.ok(keys.includes(k), k);
+  assert.equal(keys.length, 13);
+  for (const k of ["hourToGo", "hourLeft", "imageSaved", "wantToGo"]) assert.ok(keys.includes(k), k);
   for (const l of ["en", "fr", "kr", "es"]) {
     assert.deepEqual(Object.keys(S.LABELS[l]).sort(), keys);
     for (const k of keys) assert.ok(typeof S.LABELS[l][k] === "string" && S.LABELS[l][k].trim() !== "", l + "." + k);
@@ -119,6 +119,10 @@ test("LABELS complete in 4 languages", () => {
   assert.equal(S.LABELS.en.savedAndCopied, "Image saved, link copied");
   assert.equal(S.LABELS.en.hourToGo, "HOUR TO GO");
   assert.equal(S.LABELS.en.hourLeft, "HOUR LEFT");
+  assert.deepEqual(
+    ["en", "fr", "kr", "es"].map((l) => S.LABELS[l].wantToGo),
+    ["Want to go?", "Envie d’y aller ?", "An nou alé ?", "¿Vamos?"],
+  );
 });
 
 test("getLang guarded", () => {
