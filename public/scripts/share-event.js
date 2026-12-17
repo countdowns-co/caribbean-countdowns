@@ -14,10 +14,9 @@
   var SAFE_BOTTOM = 1536; // 80 % of 1920
   var MARGIN_X = 48; // photo strip and text column start
   var COL_W = W - 2 * MARGIN_X; // 984
-  var BRAND_TEXT = "CARIBBEAN COUNTDOWNS";
-  var BRAND_Y = 304;
-  var BRAND_SIZE = 30;
-  var BRAND_SPACING = 10;
+  var LINK_TEXT = "caribbean.countdowns.co"; // the only place the site address appears, at the top
+  var LINK_Y = 304;
+  var LINK_SIZE = 40;
   var NUM_BASELINE = 640; // alphabetic baseline of the big number (digit tops near y 395)
   var NUM_SIZE = 340;
   var NUM_MAX_W = COL_W; // a 4-digit count is squeezed to fit
@@ -46,9 +45,8 @@
   var NAME_TO_PLACE = 70; // last name baseline to place baseline
   var INFO_SIZE = 40;
   var INFO_LINE_H = 58; // place baseline to dates baseline
-  var FOOTER_TEXT = "caribbean.countdowns.co";
-  var FOOTER_Y = 1640; // in the bottom safe zone on purpose: not important content
-  var FOOTER_SIZE = 34;
+  var CTA_Y = 1610; // call to action, low in the bottom zone: nice to have, not needed to read the card
+  var CTA_SIZE = 56;
   var FONTS_TIMEOUT_MS = 2000;
   var IMAGE_TIMEOUT_MS = 3000; // keep the wait short: the share sheet needs the tap gesture to still count
   var TOAST_MS = 3000;
@@ -86,6 +84,7 @@
       savedAndCopied: "Image saved, link copied",
       imageSaved: "Image saved",
       couldNotShare: "Could not share this event",
+      wantToGo: "Want to go?",
     },
     fr: {
       daysToGo: "JOURS RESTANTS",
@@ -100,6 +99,7 @@
       savedAndCopied: "Image enregistrée, lien copié",
       imageSaved: "Image enregistrée",
       couldNotShare: "Impossible de partager cet événement",
+      wantToGo: "Envie d’y aller ?",
     },
     kr: {
       daysToGo: "JOU AVAN I KOUMANSÉ",
@@ -114,6 +114,7 @@
       savedAndCopied: "Imaj anrejistré, lyen kopyé",
       imageSaved: "Imaj anrejistré",
       couldNotShare: "Nou pa rivé patajé évènman an",
+      wantToGo: "An nou alé ?",
     },
     es: {
       daysToGo: "DÍAS PARA EMPEZAR",
@@ -128,6 +129,7 @@
       savedAndCopied: "Imagen guardada, enlace copiado",
       imageSaved: "Imagen guardada",
       couldNotShare: "No se pudo compartir este evento",
+      wantToGo: "¿Vamos?",
     },
   };
 
@@ -499,9 +501,9 @@
 
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillStyle = P.muted;
-    ctx.font = font(800, BRAND_SIZE, P.font);
-    drawSpaced(ctx, BRAND_TEXT, W / 2, BRAND_Y, BRAND_SPACING, COL_W);
+    ctx.fillStyle = P.accent;
+    ctx.font = font(800, LINK_SIZE, P.font);
+    ctx.fillText(LINK_TEXT, W / 2, LINK_Y, COL_W);
 
     ctx.textBaseline = "alphabetic";
     ctx.fillStyle = live ? P.liveCd : P.accent;
@@ -545,9 +547,9 @@
     if (model.dates) ctx.fillText(fitText(ctx, model.dates, COL_W), W / 2, y);
 
     ctx.textBaseline = "middle";
-    ctx.fillStyle = P.accent;
-    ctx.font = font(600, FOOTER_SIZE, P.font);
-    ctx.fillText(FOOTER_TEXT, W / 2, FOOTER_Y);
+    ctx.fillStyle = P.text;
+    ctx.font = font(800, CTA_SIZE, P.font);
+    ctx.fillText(L.wantToGo, W / 2, CTA_Y, COL_W);
     return canvas;
   }
 
