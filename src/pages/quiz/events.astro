@@ -1,0 +1,421 @@
+---
+import LiveBanner from "../../components/LiveBanner.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import PageFooter from "../../components/PageFooter.astro";
+import f2024 from "../../data/events-2024.json";
+import f2025 from "../../data/events-2025.json";
+import f2026 from "../../data/events-2026.json";
+import f2027 from "../../data/events-2027.json";
+import ecoQuestions from "../../data/eco-quiz-questions.json";
+import { buildEventQuestions } from "../../lib/events-quiz.mjs";
+
+// Event questions are built once per build, from events that ended before the build date.
+const allEvents: any[] = [...(f2024 as any[]), ...(f2025 as any[]), ...(f2026 as any[]), ...(f2027 as any[])];
+const today = new Date().toISOString().slice(0, 10);
+const seed = Number(today.replace(/-/g, ""));
+const eventQuestions = buildEventQuestions(allEvents, today, seed);
+if (eventQuestions.length < 20) {
+  console.warn(`[quiz/events] only ${eventQuestions.length} event questions built (fewer than 20): the quiz falls back to eco questions only`);
+}
+const quizData = { events: eventQuestions, eco: ecoQuestions };
+---
+
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Events quiz — countdowns.co</title>
+  <meta name="description" content="Test your knowledge of Caribbean events and eco practices — 5 questions per round, play as many rounds as you like." />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="/styles/site.css" />
+  <style>.t-fr,.t-kr,.t-es{display:none}</style>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .page { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
+
+
+    .back-link { font-size: 12px; color: var(--muted); text-decoration: underline; }
+    .back-link:hover { color: var(--muted); }
+
+
+    .quiz-page-title { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .quiz-page-sub { font-size: 12px; color: var(--muted); margin-bottom: 24px; max-width: 640px; }
+
+    .quiz-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; align-items: center; }
+
+    .btn-quiz {
+      background: var(--pg-btn);
+      border: none;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 24px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+    .btn-quiz:hover { background: var(--pg-btn-hov); }
+    .btn-quiz:disabled { background: var(--pg-track); color: var(--muted); cursor: default; }
+
+    .btn-donate {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--sp-link);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-donate:hover { background: var(--panel); text-decoration: none; }
+
+    #quiz-section { display: none; }
+    #quiz-section.visible { display: block; }
+
+    .quiz-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .quiz-progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .quiz-step { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+    .quiz-dots { display: flex; gap: 4px; }
+    .quiz-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--pg-track);
+      transition: background 0.2s;
+    }
+    .quiz-dot.active { background: var(--accent2); }
+    .quiz-dot.done { background: var(--eA-fg); }
+
+    .quiz-question {
+      overflow-wrap: anywhere;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .quiz-options { display: flex; flex-direction: column; gap: 16px; }
+
+    .quiz-option {
+      -webkit-appearance: none;
+      appearance: none;
+      background: var(--panel);
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      padding: 20px 24px;
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--pg-text2);
+      text-align: left;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+      width: 100%;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      box-shadow: none;
+    }
+    .quiz-option:hover:not(:disabled) { border-color: var(--accent); color: var(--text); background: var(--pg-teal-bg); }
+    .quiz-option:active:not(:disabled) { transform: scale(0.985); }
+    .quiz-option.correct { background: var(--eA-bg); border-color: var(--eA-fg); color: var(--eA-fg); border-width: 2px; }
+    .quiz-option.wrong { background: var(--eF-bg); border-color: var(--eF-fg); color: var(--eF-fg); border-width: 2px; }
+    .quiz-option:disabled { cursor: default; }
+    .quiz-option:disabled:not(.correct):not(.wrong) { opacity: 0.5; }
+
+    .quiz-feedback {
+      overflow-wrap: anywhere;
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--sp-link);
+      display: none;
+      padding: 10px 14px;
+      background: var(--panel);
+      border-radius: 4px;
+      border: 1px solid var(--eA-bd);
+    }
+    .quiz-feedback.wrong-fb { color: var(--eF-fg); background: var(--eF-bg); border-color: var(--eF-bd); }
+    .quiz-feedback.visible { display: block; }
+
+    .quiz-next {
+      display: none;
+      margin-top: 14px;
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--sp-link);
+      padding: 8px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .quiz-next:hover { background: var(--panel); }
+    .quiz-next.visible { display: inline-block; }
+
+    #quiz-result { display: none; }
+    #quiz-result.visible { display: block; }
+
+    .result-box {
+      background: var(--panel);
+      border: 1px solid var(--eA-bd);
+      border-radius: 6px;
+      padding: 28px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .result-score { font-size: 36px; font-weight: 700; color: var(--eA-fg); margin-bottom: 8px; }
+    .result-label { font-size: 13px; color: var(--sp-link); margin-bottom: 8px; }
+    .result-round-label { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+    .result-contribution {
+      display: inline-block;
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      padding: 8px 20px;
+      font-size: 13px;
+      color: var(--sp-link);
+      margin-bottom: 20px;
+    }
+
+    .result-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-replay {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 8px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .btn-replay:hover { border-color: var(--pg-line2); color: var(--text); }
+
+    .beat-banner, .beat-outcome {
+      display: none;
+      overflow-wrap: anywhere;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      background: var(--panel);
+      color: var(--sp-link);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      padding: 10px 16px;
+      margin-bottom: 20px;
+    }
+    .beat-banner.visible, .beat-outcome.visible { display: block; }
+    .beat-outcome { display: none; margin: 0 auto 20px; max-width: 420px; }
+    .btn-share {
+      background: var(--pg-btn);
+      border: none;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+    .btn-share:hover { background: var(--pg-btn-hov); }
+
+  </style>
+  <style is:global>
+    /* Quiz elements created dynamically by events-quiz.js — must be global to receive styles */
+    .quiz-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pg-track); transition: background 0.2s; }
+    .quiz-dot.active { background: var(--accent2); }
+    .quiz-dot.done { background: var(--eA-fg); }
+
+    .quiz-option {
+      -webkit-appearance: none;
+      appearance: none;
+      background: var(--panel);
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      padding: 0;
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--pg-text2);
+      text-align: left;
+      font-family: var(--font);
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+      width: 100%;
+      display: flex;
+      align-items: stretch;
+      overflow: hidden;
+    }
+    .opt-letter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 52px;
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      border-right: 1px solid var(--line);
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .opt-text {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+    }
+    .quiz-option:hover:not(:disabled) { border-color: var(--accent); background: var(--pg-teal-bg); color: var(--text); }
+    .quiz-option:hover:not(:disabled) .opt-letter { color: var(--sp-link); border-right-color: var(--accent); }
+    .quiz-option:active:not(:disabled) { transform: scale(0.99); }
+    .quiz-option.correct { background: var(--eA-bg); border-color: var(--eA-fg); color: var(--eA-fg); }
+    .quiz-option.correct .opt-letter { color: var(--eA-fg); border-right-color: var(--eA-fg); }
+    .quiz-option.wrong { background: var(--eF-bg); border-color: var(--eF-fg); color: var(--eF-fg); }
+    .quiz-option.wrong .opt-letter { color: var(--eF-fg); border-right-color: var(--eF-fg); }
+    .quiz-option:disabled { cursor: default; }
+    .quiz-option:disabled:not(.correct):not(.wrong) { opacity: 0.4; }
+    /* Short message after sharing (created by quiz-share.js), same rules as the home page */
+    .cc-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom, 0px));z-index:1000;box-sizing:border-box;width:max-content;max-width:min(420px,calc(100vw - 32px));padding:10px 16px;border-radius:10px;background:var(--text);color:var(--bg);font-weight:600;font-size:14px;line-height:1.35;font-family:inherit;text-align:center;box-shadow:0 6px 24px #0006;pointer-events:none;transform:translateX(-50%);animation:cc-toast-in .2s ease-out}
+    @keyframes cc-toast-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+    @media (prefers-reduced-motion: reduce){.cc-toast{animation:none}}
+  </style>
+</head>
+<body>
+<LiveBanner variant="alert" />
+<SiteHeader />
+<main class="page">
+
+  <div class="back-row">
+    <a class="back-link" href="/quiz/">
+      <span class="t-en">← Back</span>
+      <span class="t-fr">← Retour</span>
+      <span class="t-kr">← Retounen</span>
+      <span class="t-es">← Volver</span>
+    </a>
+  </div>
+
+
+
+  <h1 class="quiz-page-title">
+    <span class="t-en">🎉 Events quiz</span>
+    <span class="t-fr">🎉 Quiz des événements</span>
+    <span class="t-kr">🎉 Kwiz evènman yo</span>
+    <span class="t-es">🎉 Quiz de eventos</span>
+  </h1>
+  <div class="quiz-page-sub">
+    <span class="t-en">Test what you know about Caribbean events and eco practices: 5 questions per round, 3 on past events and 2 on eco practices. Play as many rounds as you like.</span>
+    <span class="t-fr">Testez vos connaissances sur les événements caribéens et les pratiques écologiques : 5 questions par manche, 3 sur des événements passés et 2 sur l'écologie. Jouez autant de manches que vous voulez.</span>
+    <span class="t-kr">Teste sa ou konnen sou evènman Karayib yo ak pratik ekolojik yo : 5 kèstyon pa manche, 3 sou evènman ki pase yo ak 2 sou ekoloji. Jwe otan manche ou vle.</span>
+    <span class="t-es">Pon a prueba lo que sabes sobre los eventos del Caribe y las prácticas ecológicas: 5 preguntas por ronda, 3 sobre eventos pasados y 2 sobre ecología. Juega todas las rondas que quieras.</span>
+  </div>
+
+  <div class="beat-banner" id="quiz-beat-banner" role="status"></div>
+
+  <div class="quiz-cta">
+    <button class="btn-quiz" id="btn-start-quiz">
+      <span class="t-en">🎉 Take the quiz</span>
+      <span class="t-fr">🎉 Faire le quiz</span>
+      <span class="t-kr">🎉 Fè kwiz la</span>
+      <span class="t-es">🎉 Hacer el quiz</span>
+    </button>
+  </div>
+
+  <!-- Quiz question flow, driven by public/scripts/events-quiz.js -->
+  <div id="quiz-section">
+    <div class="quiz-box">
+      <div class="quiz-progress">
+        <div class="quiz-step" id="quiz-step-label">
+          <span class="t-en">Question 1 of 5</span>
+          <span class="t-fr">Question 1 sur 5</span>
+          <span class="t-kr">Kèstyon 1 sou 5</span>
+          <span class="t-es">Pregunta 1 de 5</span>
+        </div>
+        <div class="quiz-dots" id="quiz-dots"></div>
+      </div>
+      <div class="quiz-question" id="quiz-question"></div>
+      <div class="quiz-options" id="quiz-options"></div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+      <button class="quiz-next" id="quiz-next">
+        <span class="t-en">Next →</span>
+        <span class="t-fr">Suivant →</span>
+        <span class="t-kr">Swivan →</span>
+        <span class="t-es">Siguiente →</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="quiz-result">
+    <div class="result-box">
+      <div class="result-score" id="result-score">0/5</div>
+      <div class="result-label" id="result-label"></div>
+      <div class="beat-outcome" id="quiz-beat-outcome" role="status"></div>
+      <div class="result-round-label" id="result-round-label"></div>
+      <div class="result-actions">
+        <button class="btn-share" id="btn-share">
+          <span class="t-en">Share my score</span>
+          <span class="t-fr">Partager mon score</span>
+          <span class="t-kr">Pataje rezilta mwen</span>
+          <span class="t-es">Compartir mi puntuación</span>
+        </button>
+        <button class="btn-replay" id="btn-replay">
+          <span class="t-en">Play again</span>
+          <span class="t-fr">Rejouer</span>
+          <span class="t-kr">Jwe ankò</span>
+          <span class="t-es">Jugar de nuevo</span>
+        </button>
+        <a class="btn-donate" href="/quiz/">
+          <span class="t-en">All quizzes →</span>
+          <span class="t-fr">Tous les quiz →</span>
+          <span class="t-kr">Tout kwiz yo →</span>
+          <span class="t-es">Todos los quiz →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<div id="quiz-data" hidden data-questions={JSON.stringify(quizData)}></div>
+<script is:inline src="/scripts/quiz-share.js" defer></script>
+<script is:inline src="/scripts/events-quiz.js" defer></script>
+<script is:inline src="/scripts/theme.js" defer></script>
+<PageFooter />
+</body>
+</html>

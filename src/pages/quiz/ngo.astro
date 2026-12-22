@@ -1,10 +1,10 @@
 ---
-import LiveBanner from "../components/LiveBanner.astro";
-import SiteHeader from "../components/SiteHeader.astro";
-import PageFooter from "../components/PageFooter.astro";
-import ngos from "../data/ngos.json";
+import LiveBanner from "../../components/LiveBanner.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import PageFooter from "../../components/PageFooter.astro";
+import ngos from "../../data/ngos.json";
 const { ngo } = ngos;
-import quizQuestions from "../data/quiz-questions.json";
+import quizQuestions from "../../data/quiz-questions.json";
 ---
 
 <html lang="en" data-theme="auto">
@@ -211,6 +211,35 @@ import quizQuestions from "../data/quiz-questions.json";
     }
     .btn-replay:hover { border-color: var(--pg-line2); color: var(--text); }
 
+    .beat-banner, .beat-outcome {
+      display: none;
+      overflow-wrap: anywhere;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      background: var(--panel);
+      color: var(--sp-link);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      padding: 10px 16px;
+      margin-bottom: 20px;
+    }
+    .beat-banner.visible, .beat-outcome.visible { display: block; }
+    .beat-outcome { display: none; margin: 0 auto 20px; max-width: 420px; }
+    .btn-share {
+      background: var(--pg-btn);
+      border: none;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+    .btn-share:hover { background: var(--pg-btn-hov); }
+
   </style>
   <style is:global>
     /* Quiz elements created dynamically by ngo-quiz.js — must be global to receive styles */
@@ -265,6 +294,10 @@ import quizQuestions from "../data/quiz-questions.json";
     .quiz-option.wrong .opt-letter { color: var(--eF-fg); border-right-color: var(--eF-fg); }
     .quiz-option:disabled { cursor: default; }
     .quiz-option:disabled:not(.correct):not(.wrong) { opacity: 0.4; }
+    /* Short message after sharing (created by quiz-share.js), same rules as the home page */
+    .cc-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom, 0px));z-index:1000;box-sizing:border-box;width:max-content;max-width:min(420px,calc(100vw - 32px));padding:10px 16px;border-radius:10px;background:var(--text);color:var(--bg);font-weight:600;font-size:14px;line-height:1.35;font-family:inherit;text-align:center;box-shadow:0 6px 24px #0006;pointer-events:none;transform:translateX(-50%);animation:cc-toast-in .2s ease-out}
+    @keyframes cc-toast-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+    @media (prefers-reduced-motion: reduce){.cc-toast{animation:none}}
   </style>
 </head>
 <body>
@@ -290,11 +323,13 @@ import quizQuestions from "../data/quiz-questions.json";
     <span class="t-es">🧠 Quiz de ecología marina</span>
   </h1>
   <div class="quiz-page-sub">
-    <span class="t-en">Test what you know about Caribbean marine ecosystems: 5 questions per round, up to 3 rounds.</span>
-    <span class="t-fr">Testez vos connaissances sur les écosystèmes marins de la Caraïbe : 5 questions par manche, jusqu'à 3 manches.</span>
-    <span class="t-kr">Teste sa ou konnen sou ekosistèm maren Karayib la : 5 kèstyon pa manche, jiska 3 manche.</span>
-    <span class="t-es">Pon a prueba lo que sabes sobre los ecosistemas marinos del Caribe: 5 preguntas por ronda, hasta 3 rondas.</span>
+    <span class="t-en">Test what you know about Caribbean marine ecosystems: 5 questions per round. Play as many rounds as you like.</span>
+    <span class="t-fr">Testez vos connaissances sur les écosystèmes marins de la Caraïbe : 5 questions par manche. Jouez autant de manches que vous voulez.</span>
+    <span class="t-kr">Teste sa ou konnen sou ekosistèm maren Karayib la : 5 kèstyon pa manche. Jwe otan manche ou vle.</span>
+    <span class="t-es">Pon a prueba lo que sabes sobre los ecosistemas marinos del Caribe: 5 preguntas por ronda. Juega todas las rondas que quieras.</span>
   </div>
+
+  <div class="beat-banner" id="quiz-beat-banner" role="status"></div>
 
   <div class="quiz-cta">
     <button class="btn-quiz" id="btn-start-quiz">
@@ -336,8 +371,15 @@ import quizQuestions from "../data/quiz-questions.json";
       <div class="result-score" id="result-score">0/5</div>
       <div class="result-label" id="result-label"></div>
       <div class="result-contribution" id="result-contribution"></div>
+      <div class="beat-outcome" id="quiz-beat-outcome" role="status"></div>
       <div class="result-round-label" id="result-round-label"></div>
       <div class="result-actions">
+        <button class="btn-share" id="btn-share">
+          <span class="t-en">Share my score</span>
+          <span class="t-fr">Partager mon score</span>
+          <span class="t-kr">Pataje rezilta mwen</span>
+          <span class="t-es">Compartir mi puntuación</span>
+        </button>
         <button class="btn-replay" id="btn-replay">
           <span class="t-en">Play again</span>
           <span class="t-fr">Rejouer</span>
@@ -357,6 +399,7 @@ import quizQuestions from "../data/quiz-questions.json";
 </main>
 
 <div id="quiz-data" hidden data-questions={JSON.stringify(quizQuestions)}></div>
+<script is:inline src="/scripts/quiz-share.js" defer></script>
 <script is:inline src="/scripts/ngo-quiz.js" defer></script>
 <script is:inline src="/scripts/theme.js" defer></script>
 <PageFooter />
