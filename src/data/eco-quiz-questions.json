@@ -1,0 +1,662 @@
+[
+  {
+    "answer": 2,
+    "answerText": "Fan travel to the event",
+    "en": {
+      "q": "What produces far more CO₂ at a typical festival than artist travel, hotels and gear combined?",
+      "opts": [
+        "Printed programmes",
+        "Stage lighting",
+        "Fan travel to the event",
+        "Food packaging"
+      ],
+      "explain": "Fan travel generates 38× more CO₂ than artist travel, hotels and gear combined (REVERB, 2024). That is why shared transport, such as shuttles from relay car parks or a carpool link, is the highest-impact measure."
+    },
+    "fr": {
+      "q": "Qu'est-ce qui produit bien plus de CO₂ dans un festival type que les déplacements des artistes, l'hébergement et le matériel réunis ?",
+      "opts": [
+        "Les programmes imprimés",
+        "L'éclairage de la scène",
+        "Les déplacements du public",
+        "Les emballages alimentaires"
+      ],
+      "explain": "Les déplacements du public pour venir à l'événement génèrent 38× plus de CO₂ que les déplacements des artistes, l'hébergement et le matériel réunis (REVERB, 2024). C'est pourquoi le transport partagé, comme des navettes depuis des parkings relais ou un lien de covoiturage, est la mesure la plus efficace."
+    },
+    "kr": {
+      "q": "Ki sa ki pwodui pi plis CO₂ nan yon festival òdinè pase vwayaj atis yo, lojman ak ekipman ansanm ?",
+      "opts": [
+        "Pwogram enprime yo",
+        "Limyè sèn nan",
+        "Vwayaj moun k ap vin nan evènman an",
+        "Anbalaj manje yo"
+      ],
+      "explain": "Deplasman moun ki vin gade evènman an jenere 38× plis CO₂ pase vwayaj atis yo, lojman ak ekipman ansanm (REVERB, 2024). Se poutèt sa transpò patajé, tankou navèt depi estasyonman relè oswa yon lyen kovoituraj, se mezi ki gen pi gwo enpak la."
+    },
+    "es": {
+      "q": "¿Qué produce mucho más CO₂ en un festival típico que los viajes de los artistas, el alojamiento y el equipo juntos?",
+      "opts": [
+        "Los programas impresos",
+        "La iluminación del escenario",
+        "El viaje del público al evento",
+        "Los envases de comida"
+      ],
+      "explain": "Los desplazamientos del público para llegar al evento generan 38× más CO₂ que los viajes de artistas, alojamiento y equipos combinados (REVERB, 2024). Por eso el transporte compartido, como lanzaderas desde aparcamientos de enlace o un enlace para compartir coche, es la medida de mayor impacto."
+    }
+  },
+  {
+    "answer": 3,
+    "answerText": "Diesel generators",
+    "en": {
+      "q": "What is the single biggest source of emissions at most events?",
+      "opts": [
+        "Paper tickets",
+        "Bicycle parking",
+        "Recycling bins",
+        "Diesel generators"
+      ],
+      "explain": "Diesel generators are the single biggest emission source at most events. Use grid power where available, or rent solar and battery generators."
+    },
+    "fr": {
+      "q": "Quelle est la première source d'émissions dans la plupart des événements ?",
+      "opts": [
+        "Les billets papier",
+        "Le parking à vélos",
+        "Les bacs de recyclage",
+        "Les groupes électrogènes diesel"
+      ],
+      "explain": "Les groupes électrogènes diesel sont souvent la première source d'émissions. Utilisez le réseau électrique ou des générateurs solaires."
+    },
+    "kr": {
+      "q": "Ki pi gwo sous emisyon nan pifò evènman ?",
+      "opts": [
+        "Tikèt papye",
+        "Pakin bisiklèt",
+        "Bak resiklaj",
+        "Jeneratè dyèzèl"
+      ],
+      "explain": "Jeneratè dyèzèl se prensipal sous emisyon nan pifò evènman. Itilize kouran rezo a oswa jeneratè solè."
+    },
+    "es": {
+      "q": "¿Cuál es la mayor fuente de emisiones en la mayoría de los eventos?",
+      "opts": [
+        "Las entradas en papel",
+        "El aparcamiento de bicicletas",
+        "Los contenedores de reciclaje",
+        "Los generadores diésel"
+      ],
+      "explain": "Los generadores diésel son la mayor fuente de emisiones en la mayoría de eventos. Usa la red eléctrica o generadores solares."
+    }
+  },
+  {
+    "answer": 1,
+    "answerText": "About 25%",
+    "en": {
+      "q": "Roughly what share of global greenhouse gas emissions comes from food production?",
+      "opts": [
+        "About 5%",
+        "About 25%",
+        "About 50%",
+        "About 75%"
+      ],
+      "explain": "Food production accounts for roughly 25% of global greenhouse gas emissions. Featuring plant-based dishes, which fit Caribbean cuisine such as rice and peas, breadfruit or plantain, lowers an event's footprint."
+    },
+    "fr": {
+      "q": "Quelle part des émissions mondiales de gaz à effet de serre vient de la production alimentaire ?",
+      "opts": [
+        "Environ 5 %",
+        "Environ 25 %",
+        "Environ 50 %",
+        "Environ 75 %"
+      ],
+      "explain": "La production alimentaire représente environ 25 % des émissions mondiales de gaz à effet de serre. Mettre en avant des plats végétaux, qui vont bien avec la cuisine caribéenne (riz et pois, fruit à pain, banane plantain), réduit l'empreinte d'un événement."
+    },
+    "kr": {
+      "q": "Ki pati emisyon gaz efè de sè mondyal ki soti nan pwodiksyon manje ?",
+      "opts": [
+        "Anviwon 5%",
+        "Anviwon 25%",
+        "Anviwon 50%",
+        "Anviwon 75%"
+      ],
+      "explain": "Pwodiksyon manje reprezante anviwon 25% emisyon gaz efè de sè mondyal yo. Mete pla vèjetal devan, ki mache ak kwizin Karayib la (diri ak pwa, fri lapo, bannann), diminye anprent yon evènman."
+    },
+    "es": {
+      "q": "¿Qué parte de las emisiones mundiales de gases de efecto invernadero procede de la producción de alimentos?",
+      "opts": [
+        "Cerca del 5%",
+        "Cerca del 25%",
+        "Cerca del 50%",
+        "Cerca del 75%"
+      ],
+      "explain": "La producción de alimentos representa aproximadamente el 25% de las emisiones mundiales de gases de efecto invernadero. Destacar platos vegetales, que encajan con la cocina caribeña (arroz y habichuelas, fruto del pan, plátano), reduce la huella de un evento."
+    }
+  },
+  {
+    "answer": 0,
+    "answerText": "Verified ones, such as Label Bas Carbone or Gold Standard",
+    "en": {
+      "q": "Which carbon offset schemes does the guide suggest for compensating unavoidable emissions?",
+      "opts": [
+        "Verified ones, such as Label Bas Carbone or Gold Standard",
+        "Any scheme, as long as it is cheap",
+        "Only schemes the organiser created itself",
+        "Schemes that stay secret from attendees"
+      ],
+      "explain": "Partner with a verified offset scheme (Label Bas Carbone or Gold Standard) to compensate unavoidable emissions, and tell attendees about it."
+    },
+    "fr": {
+      "q": "Quels programmes de compensation carbone sont conseillés pour les émissions inévitables ?",
+      "opts": [
+        "Des programmes certifiés, comme le Label Bas Carbone ou Gold Standard",
+        "N'importe lequel, tant qu'il est bon marché",
+        "Seulement ceux créés par l'organisateur",
+        "Ceux qu'on cache au public"
+      ],
+      "explain": "Associez-vous à un programme certifié (Label Bas Carbone ou Gold Standard) pour compenser les émissions inévitables, et informez le public."
+    },
+    "kr": {
+      "q": "Ki pwogram konpansasyon kabòn yo konseye pou emisyon ki pa ka evite yo ?",
+      "opts": [
+        "Pwogram sètifye, tankou Label Bas Carbone oswa Gold Standard",
+        "Nenpòt pwogram, depi li pa chè",
+        "Sèlman sa òganizatè a kreye li menm",
+        "Sa yo kache pou piblik la"
+      ],
+      "explain": "Asosye ak yon pwogram sètifye (Label Bas Carbone oswa Gold Standard) pou konpanse emisyon ki pa ka evite yo, epi di piblik la sa."
+    },
+    "es": {
+      "q": "¿Qué programas de compensación de carbono se recomiendan para las emisiones inevitables?",
+      "opts": [
+        "Los certificados, como Label Bas Carbone o Gold Standard",
+        "Cualquiera, mientras sea barato",
+        "Solo los creados por el propio organizador",
+        "Los que se ocultan al público"
+      ],
+      "explain": "Asóciate con un programa certificado (Label Bas Carbone o Gold Standard) para compensar las emisiones inevitables, e informa al público."
+    }
+  },
+  {
+    "answer": 2,
+    "answerText": "More CO₂ than all other event transport combined",
+    "en": {
+      "q": "What can one transatlantic flight for a headliner produce?",
+      "opts": [
+        "Less CO₂ than a single shuttle bus",
+        "No CO₂ if the ticket is bought early",
+        "More CO₂ than all other event transport combined",
+        "Exactly the same CO₂ as a regional flight"
+      ],
+      "explain": "A single transatlantic flight can generate more CO₂ than all other event transport combined. Prioritizing Caribbean and regional artists avoids it."
+    },
+    "fr": {
+      "q": "Que peut produire un seul vol transatlantique pour une tête d'affiche ?",
+      "opts": [
+        "Moins de CO₂ qu'une seule navette",
+        "Aucun CO₂ si le billet est acheté tôt",
+        "Plus de CO₂ que tout le reste du transport de l'événement",
+        "Exactement autant qu'un vol régional"
+      ],
+      "explain": "Un seul vol transatlantique peut générer plus de CO₂ que tout le reste du transport de l'événement. Privilégier les artistes caribéens et régionaux permet de l'éviter."
+    },
+    "kr": {
+      "q": "Ki sa yon sèl vòl transatlantik pou yon tèt afich ka pwodui ?",
+      "opts": [
+        "Mwens CO₂ pase yon sèl navèt",
+        "Pa gen CO₂ si ou achte tikèt bonè",
+        "Plis CO₂ pase tout rès transpò evènman an",
+        "Egzakteman menm CO₂ ak yon vòl rejyonal"
+      ],
+      "explain": "Yon sèl vòl transatlantik ka jenere plis CO₂ pase tout rès transpò evènman an. Bay artis Karayib ak rejyonal priyorite pou evite sa."
+    },
+    "es": {
+      "q": "¿Qué puede producir un solo vuelo transatlántico de un cabeza de cartel?",
+      "opts": [
+        "Menos CO₂ que un solo autobús lanzadera",
+        "Nada de CO₂ si el billete se compra pronto",
+        "Más CO₂ que todo el resto del transporte del evento",
+        "Exactamente lo mismo que un vuelo regional"
+      ],
+      "explain": "Un solo vuelo transatlántico puede generar más CO₂ que todo el resto del transporte del evento. Dar prioridad a artistas caribeños y regionales lo evita."
+    }
+  },
+  {
+    "answer": 1,
+    "answerText": "Write it into the vendor contracts",
+    "en": {
+      "q": "What is the best way to make a single-use plastic ban work with food and drink sellers?",
+      "opts": [
+        "Ask them politely on the day",
+        "Write it into the vendor contracts",
+        "Hand out plastic cups for free",
+        "Ban it only for attendees"
+      ],
+      "explain": "Replace plastic cups, straws and cutlery with reusable or certified compostable alternatives, and write the rule into your vendor contracts."
+    },
+    "fr": {
+      "q": "Quel est le meilleur moyen de faire respecter l'interdiction du plastique à usage unique par les vendeurs ?",
+      "opts": [
+        "Le demander poliment le jour même",
+        "L'inscrire dans les contrats des vendeurs",
+        "Distribuer des gobelets plastique gratuits",
+        "L'interdire seulement au public"
+      ],
+      "explain": "Remplacez gobelets, pailles et couverts plastiques par des alternatives réutilisables ou compostables certifiées, et inscrivez la règle dans vos contrats avec les vendeurs."
+    },
+    "kr": {
+      "q": "Ki pi bon fason pou entèdiksyon plastik itilizasyon inik la mache ak vandè yo ?",
+      "opts": [
+        "Mande yo l byen janti jou a",
+        "Ekri l nan kontra vandè yo",
+        "Bay gode plastik gratis",
+        "Entèdi l sèlman pou piblik la"
+      ],
+      "explain": "Ranplase gode, pay ak kiyè plastik ak altènatif reutilizab oswa konpostab sètifye, epi ekri règ la nan kontra vandè yo."
+    },
+    "es": {
+      "q": "¿Cuál es la mejor forma de que la prohibición del plástico de un solo uso funcione con los vendedores?",
+      "opts": [
+        "Pedírselo amablemente el mismo día",
+        "Incluirla en los contratos de los vendedores",
+        "Repartir vasos de plástico gratis",
+        "Prohibirlo solo al público"
+      ],
+      "explain": "Sustituye vasos, pajitas y cubiertos de plástico por alternativas reutilizables o compostables certificadas, y escribe la norma en los contratos con los vendedores."
+    }
+  },
+  {
+    "answer": 3,
+    "answerText": "Recyclable, organic (food) and general waste",
+    "en": {
+      "q": "Which three bin types should an event provide as a minimum?",
+      "opts": [
+        "Glass, metal, paper",
+        "Plastic, plastic, plastic",
+        "Hot, cold, mixed",
+        "Recyclable, organic (food) and general waste"
+      ],
+      "explain": "Place clearly labeled stations with at least 3 bins (recyclable, organic or food, general waste) throughout the venue. People only sort correctly if the right bin is within sight."
+    },
+    "fr": {
+      "q": "Quels trois types de bacs un événement doit-il prévoir au minimum ?",
+      "opts": [
+        "Verre, métal, papier",
+        "Plastique, plastique, plastique",
+        "Chaud, froid, mélangé",
+        "Recyclable, organique (alimentaire) et déchets ordinaires"
+      ],
+      "explain": "Placez des stations clairement signalées avec 3 bacs minimum (recyclable, organique ou alimentaire, déchets ordinaires) partout sur le site. On ne trie bien que si le bon bac est à portée de vue."
+    },
+    "kr": {
+      "q": "Ki twa kalite bak yon evènman dwe gen omwen ?",
+      "opts": [
+        "Vè, metal, papye",
+        "Plastik, plastik, plastik",
+        "Cho, frèt, melanje",
+        "Resiklab, òganik (manje) ak dèchè òdinè"
+      ],
+      "explain": "Mete estasyon byen make ak 3 bak omwen (resiklab, òganik oswa manje, dèchè òdinè) toupatou sou sit la. Moun triye byen sèlman si bon bak la nan je yo."
+    },
+    "es": {
+      "q": "¿Qué tres tipos de contenedores debe ofrecer como mínimo un evento?",
+      "opts": [
+        "Vidrio, metal, papel",
+        "Plástico, plástico, plástico",
+        "Caliente, frío, mezclado",
+        "Reciclable, orgánico (comida) y residuos generales"
+      ],
+      "explain": "Coloca estaciones bien señalizadas con al menos 3 contenedores (reciclable, orgánico o comida, residuos generales) por todo el recinto. La gente solo separa bien si el contenedor adecuado está a la vista."
+    }
+  },
+  {
+    "answer": 3,
+    "answerText": "95% or more",
+    "en": {
+      "q": "What cup return rate has a cup deposit scheme proven to reach?",
+      "opts": [
+        "About 25%",
+        "About 50%",
+        "About 75%",
+        "95% or more"
+      ],
+      "explain": "With a cup deposit scheme, attendees pay a small deposit that is returned when they hand back the cup. It is proven to achieve 95%+ cup return rates."
+    },
+    "fr": {
+      "q": "Quel taux de retour des gobelets un système de consigne a-t-il prouvé pouvoir atteindre ?",
+      "opts": [
+        "Environ 25 %",
+        "Environ 50 %",
+        "Environ 75 %",
+        "95 % ou plus"
+      ],
+      "explain": "Avec une consigne sur les gobelets, le public paie une petite caution rendue quand il rapporte le gobelet. Il est prouvé que cela atteint plus de 95 % de retour."
+    },
+    "kr": {
+      "q": "Ki to retou gode yon sistèm konsiyen pwouve li ka rive ?",
+      "opts": [
+        "Anviwon 25%",
+        "Anviwon 50%",
+        "Anviwon 75%",
+        "95% oswa plis"
+      ],
+      "explain": "Ak yon sistèm konsiyen pou gode, piblik la peye yon ti depo yo remèt lè yo retounen gode a. Li pwouve ke sa rive plis pase 95% retou."
+    },
+    "es": {
+      "q": "¿Qué tasa de devolución de vasos ha demostrado alcanzar un sistema de depósito?",
+      "opts": [
+        "Cerca del 25%",
+        "Cerca del 50%",
+        "Cerca del 75%",
+        "El 95% o más"
+      ],
+      "explain": "Con un sistema de depósito, el público paga una pequeña fianza que se devuelve al entregar el vaso. Está demostrado que logra más del 95% de devolución."
+    }
+  },
+  {
+    "answer": 0,
+    "answerText": "Free water refill stations on site",
+    "en": {
+      "q": "Which single measure dramatically reduces demand for single-use water bottles?",
+      "opts": [
+        "Free water refill stations on site",
+        "Selling bottles at a higher price",
+        "Hiding the tap water",
+        "Shortening the event"
+      ],
+      "explain": "Installing refill points, at minimum one on the site, dramatically reduces single-use bottle demand and shows commitment to attendee wellbeing."
+    },
+    "fr": {
+      "q": "Quelle mesure réduit fortement la demande de bouteilles d'eau à usage unique ?",
+      "opts": [
+        "Des points de remplissage d'eau gratuits sur le site",
+        "Vendre les bouteilles plus cher",
+        "Cacher l'eau du robinet",
+        "Raccourcir l'événement"
+      ],
+      "explain": "Installer des points de remplissage, au minimum un sur le site, réduit fortement la demande de bouteilles à usage unique et montre l'attention portée au public."
+    },
+    "kr": {
+      "q": "Ki yon sèl mezi ki diminye anpil demann bouteye dlo itilizasyon inik ?",
+      "opts": [
+        "Estasyon gratis pou ranpli dlo sou sit la",
+        "Vann bouteye pi chè",
+        "Kache dlo tiyo a",
+        "Rakousi evènman an"
+      ],
+      "explain": "Enstale pwen pou ranpli dlo, omwen youn sou sit la, diminye anpil demann bouteye itilizasyon inik epi montre angajman pou byennèt piblik la."
+    },
+    "es": {
+      "q": "¿Qué medida reduce mucho la demanda de botellas de agua de un solo uso?",
+      "opts": [
+        "Puntos gratuitos para rellenar agua en el recinto",
+        "Vender las botellas más caras",
+        "Esconder el agua del grifo",
+        "Acortar el evento"
+      ],
+      "explain": "Instalar puntos de rellenado, como mínimo uno en el recinto, reduce mucho la demanda de botellas de un solo uso y muestra compromiso con el bienestar del público."
+    }
+  },
+  {
+    "answer": 2,
+    "answerText": "Reusable bottles or branded cups",
+    "en": {
+      "q": "What can an event sell instead of single-use plastic water bottles?",
+      "opts": [
+        "Smaller plastic bottles",
+        "Bottles in a cardboard box",
+        "Reusable bottles or branded cups",
+        "Nothing at all"
+      ],
+      "explain": "Ban plastic bottle sales site-wide and sell reusable bottles or branded cups instead. This creates revenue while reducing waste."
+    },
+    "fr": {
+      "q": "Que peut vendre un événement à la place des bouteilles d'eau en plastique à usage unique ?",
+      "opts": [
+        "Des bouteilles plastique plus petites",
+        "Des bouteilles dans un carton",
+        "Des gourdes réutilisables ou des gobelets à son nom",
+        "Rien du tout"
+      ],
+      "explain": "Interdisez la vente de bouteilles en plastique sur tout le site et vendez plutôt des gourdes réutilisables ou des gobelets à votre marque. Cela génère des revenus tout en réduisant les déchets."
+    },
+    "kr": {
+      "q": "Ki sa yon evènman ka vann ranplase bouteye dlo plastik itilizasyon inik ?",
+      "opts": [
+        "Pi piti bouteye plastik",
+        "Bouteye nan yon bwat katon",
+        "Bouteye reutilizab oswa gode ak non evènman an",
+        "Anyen ditou"
+      ],
+      "explain": "Entèdi vant bouteye plastik sou tout sit la epi vann bouteye reutilizab oswa gode ak non evènman an. Sa kreye revni pandan l ap diminye dèchè."
+    },
+    "es": {
+      "q": "¿Qué puede vender un evento en lugar de botellas de agua de plástico de un solo uso?",
+      "opts": [
+        "Botellas de plástico más pequeñas",
+        "Botellas en una caja de cartón",
+        "Botellas reutilizables o vasos con la marca del evento",
+        "Nada en absoluto"
+      ],
+      "explain": "Prohíbe la venta de botellas de plástico en todo el recinto y vende en su lugar botellas reutilizables o vasos con tu marca. Así se generan ingresos y se reducen los residuos."
+    }
+  },
+  {
+    "answer": 1,
+    "answerText": "Artificial light disorients nesting sea turtles",
+    "en": {
+      "q": "Why should an event avoid upward-pointing spotlights near a beach?",
+      "opts": [
+        "They cost more to run",
+        "Artificial light disorients nesting sea turtles",
+        "They attract mosquitoes",
+        "They hide the stars from the crowd"
+      ],
+      "explain": "Use downward-facing, warm-toned lighting and avoid upward-pointing spotlights near beaches: artificial light disorients nesting sea turtles."
+    },
+    "fr": {
+      "q": "Pourquoi éviter les projecteurs dirigés vers le haut près d'une plage ?",
+      "opts": [
+        "Ils coûtent plus cher",
+        "La lumière artificielle désoriente les tortues marines qui pondent",
+        "Ils attirent les moustiques",
+        "Ils cachent les étoiles au public"
+      ],
+      "explain": "Utilisez un éclairage dirigé vers le bas et de teinte chaude et évitez les projecteurs vers le haut près des plages : la lumière artificielle désoriente les tortues marines qui pondent."
+    },
+    "kr": {
+      "q": "Poukisa yon evènman dwe evite pwojektè ki gade anlè toupre yon plaj ?",
+      "opts": [
+        "Yo koute pi chè",
+        "Limyè atifisyèl dezoryante tòti lanmè k ap ponn",
+        "Yo rale marengwen",
+        "Yo kache zetwal yo pou piblik la"
+      ],
+      "explain": "Itilize limyè ki gade anba ak koulè cho epi evite pwojektè ki gade anlè toupre plaj : limyè atifisyèl dezoryante tòti lanmè k ap ponn."
+    },
+    "es": {
+      "q": "¿Por qué evitar focos que apuntan hacia arriba cerca de una playa?",
+      "opts": [
+        "Cuestan más",
+        "La luz artificial desorienta a las tortugas marinas que anidan",
+        "Atraen mosquitos",
+        "Ocultan las estrellas al público"
+      ],
+      "explain": "Usa iluminación dirigida hacia abajo y de tono cálido y evita los focos hacia arriba cerca de las playas: la luz artificial desorienta a las tortugas marinas que anidan."
+    }
+  },
+  {
+    "answer": 0,
+    "answerText": "March to September",
+    "en": {
+      "q": "In which months do sea turtles nest, according to the guide?",
+      "opts": [
+        "March to September",
+        "December to January",
+        "Only in July",
+        "All year, in equal numbers"
+      ],
+      "explain": "Sea turtles nest from March to September. Organisers should check which species are active on their event dates and brief crew, vendors and attendees before the event."
+    },
+    "fr": {
+      "q": "Selon le guide, à quelle période les tortues marines pondent-elles ?",
+      "opts": [
+        "De mars à septembre",
+        "De décembre à janvier",
+        "Seulement en juillet",
+        "Toute l'année, en nombre égal"
+      ],
+      "explain": "Les tortues marines pondent de mars à septembre. Les organisateurs doivent vérifier quelles espèces sont actives à la date de l'événement et informer équipe, vendeurs et public avant."
+    },
+    "kr": {
+      "q": "Dapre gid la, ki mwa tòti lanmè ponn ?",
+      "opts": [
+        "Depi mas jiska sèptanm",
+        "Desanm ak janvye",
+        "Sèlman an jiyè",
+        "Tout lanne, menm kantite"
+      ],
+      "explain": "Tòti lanmè ponn depi mas jiska sèptanm. Òganizatè yo dwe verifye ki espès ki aktif nan dat evènman an epi enfòme ekip, vandè ak piblik la anvan."
+    },
+    "es": {
+      "q": "Según la guía, ¿en qué meses anidan las tortugas marinas?",
+      "opts": [
+        "De marzo a septiembre",
+        "De diciembre a enero",
+        "Solo en julio",
+        "Todo el año, en igual número"
+      ],
+      "explain": "Las tortugas marinas anidan de marzo a septiembre. Los organizadores deben comprobar qué especies están activas en las fechas del evento e informar al equipo, vendedores y público antes."
+    }
+  },
+  {
+    "answer": 3,
+    "answerText": "Set up a strict buffer zone, brief staff and keep attendees out of sensitive zones",
+    "en": {
+      "q": "A venue is within 500 m of a protected natural area. What does the guide advise?",
+      "opts": [
+        "Nothing, 500 m is far enough",
+        "Move the stage closer to the water",
+        "Only ask guests to be quiet",
+        "Set up a strict buffer zone, brief staff and keep attendees out of sensitive zones"
+      ],
+      "explain": "Within 500 m of a protected area (national park, nature reserve, marine protected area, mangrove, coral reef and more), establish a strict buffer zone, brief all staff on its boundaries and prohibit attendee access to sensitive zones."
+    },
+    "fr": {
+      "q": "Un site est à moins de 500 m d'une zone naturelle protégée. Que conseille le guide ?",
+      "opts": [
+        "Rien, 500 m c'est assez loin",
+        "Rapprocher la scène de l'eau",
+        "Demander seulement au public de rester discret",
+        "Créer une zone tampon stricte, informer le personnel et interdire l'accès aux zones sensibles"
+      ],
+      "explain": "À moins de 500 m d'une zone protégée (parc national, réserve naturelle, aire marine protégée, mangrove, récif corallien, etc.), établissez une zone tampon stricte, informez tout le personnel de ses limites et interdisez l'accès du public aux zones sensibles."
+    },
+    "kr": {
+      "q": "Yon sit la nan mwens pase 500 m yon zòn natirèl pwoteje. Ki sa gid la konseye ?",
+      "opts": [
+        "Anyen, 500 m se ase lwen",
+        "Rapwoche sèn nan bò dlo a",
+        "Mande piblik la fè silans sèlman",
+        "Kreye yon zòn tanpon strik, enfòme pèsonèl la epi entèdi piblik la antre nan zòn sansib yo"
+      ],
+      "explain": "Nan mwens pase 500 m yon zòn pwoteje (pak nasyonal, rezèv natirèl, zòn maren pwoteje, mangrov, rekif koray elatriye), etabli yon zòn tanpon strik, enfòme tout pèsonèl la sou limit li yo epi entèdi piblik la antre nan zòn sansib yo."
+    },
+    "es": {
+      "q": "Un recinto está a menos de 500 m de un espacio natural protegido. ¿Qué aconseja la guía?",
+      "opts": [
+        "Nada, 500 m es suficientemente lejos",
+        "Acercar el escenario al agua",
+        "Solo pedir al público que haga poco ruido",
+        "Crear una zona de amortiguación estricta, informar al personal y prohibir el acceso a las zonas sensibles"
+      ],
+      "explain": "A menos de 500 m de un espacio protegido (parque nacional, reserva natural, área marina protegida, manglar, arrecife de coral, etc.), establece una zona de amortiguación estricta, informa a todo el personal de sus límites y prohíbe el acceso del público a las zonas sensibles."
+    }
+  },
+  {
+    "answer": 2,
+    "answerText": "Even 1%",
+    "en": {
+      "q": "What share of ticket revenue does the guide say is enough to start supporting an NGO?",
+      "opts": [
+        "It must be at least 50%",
+        "Nothing, only donations count",
+        "Even 1%",
+        "Exactly 100%"
+      ],
+      "explain": "Allocate a percentage of ticket revenue, even 1%, to an environmental or social NGO, and communicate it clearly: attendees want their ticket to mean something."
+    },
+    "fr": {
+      "q": "Quelle part des recettes de billetterie suffit, selon le guide, pour commencer à soutenir une ONG ?",
+      "opts": [
+        "Au moins 50 %",
+        "Rien, seuls les dons comptent",
+        "Même 1 %",
+        "Exactement 100 %"
+      ],
+      "explain": "Consacrez un pourcentage des recettes de billetterie, même 1 %, à une ONG environnementale ou sociale, et communiquez-le clairement : le public veut que son billet ait du sens."
+    },
+    "kr": {
+      "q": "Ki pati lajan tikèt ki ase, dapre gid la, pou kòmanse sipòte yon ONG ?",
+      "opts": [
+        "Omwen 50%",
+        "Anyen, sèlman don konte",
+        "Menm 1%",
+        "Egzakteman 100%"
+      ],
+      "explain": "Bay yon pousantaj lajan tikèt, menm 1%, bay yon ONG anviwònman oswa sosyal, epi kominike sa klèman : piblik la vle tikèt li gen sans."
+    },
+    "es": {
+      "q": "¿Qué parte de los ingresos de las entradas basta, según la guía, para empezar a apoyar a una ONG?",
+      "opts": [
+        "Al menos el 50%",
+        "Nada, solo cuentan las donaciones",
+        "Incluso el 1%",
+        "Exactamente el 100%"
+      ],
+      "explain": "Destina un porcentaje de los ingresos de las entradas, incluso el 1%, a una ONG ambiental o social y comunícalo claramente: el público quiere que su entrada signifique algo."
+    }
+  },
+  {
+    "answer": 1,
+    "answerText": "Cut transport emissions and keep revenue in the community",
+    "en": {
+      "q": "What do local food and craft vendors help an event do?",
+      "opts": [
+        "Increase transport emissions",
+        "Cut transport emissions and keep revenue in the community",
+        "Avoid any quota",
+        "Replace all artists"
+      ],
+      "explain": "Set a local vendor quota in your vendor selection criteria (the guide's benchmark is over 50%). Local supply chains reduce transport emissions and keep revenue in the community."
+    },
+    "fr": {
+      "q": "Que permettent les vendeurs locaux de nourriture et d'artisanat à un événement ?",
+      "opts": [
+        "Augmenter les émissions de transport",
+        "Réduire les émissions de transport et garder les revenus dans la communauté",
+        "Éviter tout quota",
+        "Remplacer tous les artistes"
+      ],
+      "explain": "Fixez un quota de vendeurs locaux dans vos critères de sélection (le repère du guide : plus de 50 %). Les circuits d'approvisionnement locaux réduisent les émissions de transport et gardent les revenus dans la communauté."
+    },
+    "kr": {
+      "q": "Ki sa vandè manje ak atizana lokal ede yon evènman fè ?",
+      "opts": [
+        "Ogmante emisyon transpò",
+        "Diminye emisyon transpò epi kenbe lajan nan kominote a",
+        "Evite nenpòt kota",
+        "Ranplase tout atis yo"
+      ],
+      "explain": "Mete yon kota vandè lokal nan kritè chwa vandè yo (referans gid la : plis pase 50%). Chèn apwovizyònman lokal diminye emisyon transpò epi kenbe lajan nan kominote a."
+    },
+    "es": {
+      "q": "¿Qué ayudan a hacer los vendedores locales de comida y artesanía a un evento?",
+      "opts": [
+        "Aumentar las emisiones del transporte",
+        "Reducir las emisiones del transporte y dejar los ingresos en la comunidad",
+        "Evitar cualquier cuota",
+        "Sustituir a todos los artistas"
+      ],
+      "explain": "Fija una cuota de vendedores locales en tus criterios de selección (la referencia de la guía: más del 50%). Las cadenas de suministro locales reducen las emisiones del transporte y mantienen los ingresos en la comunidad."
+    }
+  }
+]

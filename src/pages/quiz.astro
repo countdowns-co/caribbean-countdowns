@@ -1,0 +1,85 @@
+---
+import LiveBanner from "../components/LiveBanner.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import PageFooter from "../components/PageFooter.astro";
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz — countdowns.co</title>
+  <meta name="description" content="Pick a quiz. Test what you know about the Caribbean NGO and its marine life, or about past Caribbean events." />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="/styles/site.css" />
+  <style>.t-fr,.t-kr,.t-es{display:none}</style>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; line-height: 1.6; min-height: 100vh; }
+    .page { max-width: 820px; margin: 0 auto; padding: 40px 24px 80px; }
+    h1 { font-size: 30px; line-height: 1.2; font-weight: 800; margin-bottom: 10px; }
+    .lead { color: var(--muted); max-width: 640px; margin-bottom: 22px; font-size: 15px; }
+    .choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 620px) { .choice { grid-template-columns: 1fr; } .page { padding: 28px 16px 70px; } h1 { font-size: 26px; } }
+    .card { background: var(--panel); border: 2px solid var(--line); border-radius: 14px; padding: 18px; text-align: left; color: var(--text); font: inherit; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; width: 100%; text-decoration: none; }
+    .card:hover { border-color: var(--accent); }
+    .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .card-ic { font-size: 26px; display: block; }
+    .card-nm { font-size: 18px; font-weight: 600; margin: 6px 0 4px; display: block; }
+    .card-ds { color: var(--muted); font-size: 13px; display: block; }
+  </style>
+</head>
+<body>
+<LiveBanner variant="alert" />
+<SiteHeader />
+<main class="page">
+  <h1>
+    <span class="t-en">Quiz</span>
+    <span class="t-fr">Quiz</span>
+    <span class="t-kr">Kwiz</span>
+    <span class="t-es">Quiz</span>
+  </h1>
+  <p class="lead">
+    <span class="t-en">Pick a quiz. Each round has 5 questions.</span>
+    <span class="t-fr">Choisissez un quiz. Chaque manche compte 5 questions.</span>
+    <span class="t-kr">Chwazi yon kwiz. Chak won gen 5 kesyon.</span>
+    <span class="t-es">Elige un quiz. Cada ronda tiene 5 preguntas.</span>
+  </p>
+  <div class="choice">
+    <a class="card" href="/quiz/ngo/">
+      <span class="card-ic" aria-hidden="true">🐢</span>
+      <span class="card-nm">
+        <span class="t-en">Quiz about the NGO</span>
+        <span class="t-fr">Quiz sur l'ONG</span>
+        <span class="t-kr">Kwiz sou ONG la</span>
+        <span class="t-es">Quiz sobre la ONG</span>
+      </span>
+      <span class="card-ds">
+        <span class="t-en">Marine life and the cause. No donation needed.</span>
+        <span class="t-fr">La vie marine et la cause. Aucun don requis.</span>
+        <span class="t-kr">Lavi lanmè ak koz la. Pa bezwen bay don.</span>
+        <span class="t-es">Vida marina y la causa. Sin donación.</span>
+      </span>
+    </a>
+    <a class="card" href="/quiz/events/">
+      <span class="card-ic" aria-hidden="true">🎉</span>
+      <span class="card-nm">
+        <span class="t-en">Quiz about the events</span>
+        <span class="t-fr">Quiz sur les événements</span>
+        <span class="t-kr">Kwiz sou evènman yo</span>
+        <span class="t-es">Quiz sobre los eventos</span>
+      </span>
+      <span class="card-ds">
+        <span class="t-en">Questions on past Caribbean events, plus 2 on eco-friendly events.</span>
+        <span class="t-fr">Des questions sur des événements passés de la Caraïbe, plus 2 sur l'éco-responsabilité.</span>
+        <span class="t-kr">Kesyon sou evènman pase nan Karayib la, plis 2 sou evènman ki respekte anviwònman an.</span>
+        <span class="t-es">Preguntas sobre eventos pasados del Caribe, más 2 sobre eventos ecológicos.</span>
+      </span>
+    </a>
+  </div>
+</main>
+<script is:inline src="/scripts/lang.js" defer></script>
+<script is:inline src="/scripts/theme.js" defer></script>
+<PageFooter />
+</body>
+</html>

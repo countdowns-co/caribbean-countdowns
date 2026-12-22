@@ -24,8 +24,22 @@
   </url>
 
   <url>
-    <loc>https://caribbean.countdowns.co/ngo-quiz/</loc>
-    <lastmod>2026-09-22</lastmod>
+    <loc>https://caribbean.countdowns.co/quiz/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://caribbean.countdowns.co/quiz/ngo/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://caribbean.countdowns.co/quiz/events/</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

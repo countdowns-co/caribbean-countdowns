@@ -1,4 +1,4 @@
-/* ngo-quiz.js — caribbean.countdowns.co/ngo-quiz/ */
+/* ngo-quiz.js — caribbean.countdowns.co/quiz/ngo/ */
 
 // ─── Language ───────────────────────────────────────────────────────────────
 
@@ -22,6 +22,10 @@ window.setLang = function(l) {
   localStorage.setItem("lang", lang);
   applyLang();
   renderQuizQuestion(); // re-render current question in new lang
+  if (window.CCQuizShare) {
+    window.CCQuizShare.challengeBanner(lang);
+    if (lastRound) window.CCQuizShare.resultLine(lastRound.score, lang);
+  }
 };
 
 document.querySelectorAll(".lang-btn").forEach(function(btn) {
@@ -56,9 +60,10 @@ function postRoundResult(score, total) {
 var QUESTIONS = JSON.parse(document.getElementById("quiz-data").getAttribute("data-questions"));
 
 var QUESTIONS_PER_SESSION = 5;
-var MAX_SESSIONS = 3;
 var sessionQuestions = [];
 var sessionCurrentIndices = [];
+var marks = []; // right/wrong per question of the current round
+var lastRound = null; // data of the finished round, for the share button
 
 function shuffle(arr) {
   var a = arr.slice();
@@ -84,44 +89,31 @@ function saveSessionComplete(indices) {
   localStorage.setItem("ngo_quiz_sessions", getSessionCount() + 1);
 }
 
-function updateQuizButton() {
-  var sessions = getSessionCount();
-  var btn = document.getElementById("btn-start-quiz");
-  if (sessions >= MAX_SESSIONS) {
-    btn.disabled = true;
-    btn.textContent = "";
-    btn.appendChild(Object.assign(document.createElement("span"), { className: "t-en", textContent: "Quiz completed — thank you! 🌊" }));
-    btn.appendChild(Object.assign(document.createElement("span"), { className: "t-fr", textContent: "Quiz terminé — merci ! 🌊" }));
-    btn.appendChild(Object.assign(document.createElement("span"), { className: "t-kr", textContent: "Quiz fini — mèsi ! 🌊" }));
-    btn.appendChild(Object.assign(document.createElement("span"), { className: "t-es", textContent: "Quiz completado — ¡gracias! 🌊" }));
-    applyLang();
-  }
-}
-
 // ─── Quiz state ───────────────────────────────────────────────────────────────
 
 var quizState = {
   current: 0,
   score: 0,
   answered: false,
+  chosen: -1,
   active: false
 };
 
 function startQuiz() {
-  if (getSessionCount() >= MAX_SESSIONS) return;
-
   // Quiz auto-starts on page load (see Init below) — the "Take the quiz" button
-  // is now redundant once a session actually begins. Hidden here rather than in
-  // the early-return above so a maxed-out visitor still sees the disabled button
-  // + "Quiz completed" message from updateQuizButton().
+  // is redundant once a round begins, so it is hidden.
   var quizCta = document.querySelector(".quiz-cta");
   if (quizCta) quizCta.style.display = "none";
 
+  var all = QUESTIONS.map(function(_, i) { return i; });
   var shown = getShownIndices();
-  var unseen = shuffle(
-    QUESTIONS.map(function(_, i) { return i; })
-      .filter(function(i) { return shown.indexOf(i) === -1; })
-  ).slice(0, QUESTIONS_PER_SESSION);
+  var unseenAll = all.filter(function(i) { return shown.indexOf(i) === -1; });
+  if (unseenAll.length < QUESTIONS_PER_SESSION) {
+    // Fewer than a full round left: start the cycle again so a round always has 5 questions.
+    localStorage.setItem("ngo_quiz_shown", "[]");
+    unseenAll = all;
+  }
+  var unseen = shuffle(unseenAll).slice(0, QUESTIONS_PER_SESSION);
 
   sessionCurrentIndices = unseen;
   sessionQuestions = unseen.map(function(i) { return QUESTIONS[i]; });
@@ -129,7 +121,10 @@ function startQuiz() {
   quizState.current = 0;
   quizState.score = 0;
   quizState.answered = false;
+  quizState.chosen = -1;
   quizState.active = true;
+  marks = [];
+  lastRound = null;
 
   document.getElementById("quiz-section").classList.add("visible");
   document.getElementById("quiz-result").classList.remove("visible");
@@ -213,24 +208,35 @@ function renderQuizQuestion() {
   nextBtn.className = "quiz-next";
 
   updateDots();
+  if (quizState.answered) paintAnswer();
 }
 
 function selectAnswer(chosen) {
+  var q = sessionQuestions[quizState.current];
+  var isCorrect = chosen === q.answer;
   quizState.answered = true;
+  quizState.chosen = chosen;
+  if (isCorrect) quizState.score++;
+  marks.push(isCorrect);
+  paintAnswer();
+}
+
+// Draws the answered state of the current question in the current language
+// (also used after a language switch).
+function paintAnswer() {
   var idx = quizState.current;
   var q = sessionQuestions[idx];
   var data = q[lang] || q.en;
   var correct = q.answer;
+  var chosen = quizState.chosen;
   var isCorrect = chosen === correct;
 
-  if (isCorrect) quizState.score++;
-
-  var opts = document.querySelectorAll(".quiz-option");
-  opts.forEach(function(btn, i) {
-    btn.disabled = true;
-    if (i === correct) btn.classList.add("correct");
-    else if (i === chosen && !isCorrect) btn.classList.add("wrong");
-  });
+  var opts = document.getElementById("quiz-options").children;
+  for (var i = 0; i < opts.length; i++) {
+    opts[i].disabled = true;
+    if (i === correct) opts[i].classList.add("correct");
+    else if (i === chosen && !isCorrect) opts[i].classList.add("wrong");
+  }
 
   var feedback = document.getElementById("quiz-feedback");
   var correctTexts = {
@@ -242,7 +248,7 @@ function selectAnswer(chosen) {
   var wrongTexts = {
     en: "Not quite. ",
     fr: "Pas tout à fait. ",
-    kr: "Pa tout a fè. ",
+    kr: "Pa egzakteman. ",
     es: "No del todo. "
   };
   var prefix = isCorrect ? (correctTexts[lang] || correctTexts.en) : (wrongTexts[lang] || wrongTexts.en);
@@ -260,6 +266,7 @@ function selectAnswer(chosen) {
 
 function nextQuestion() {
   quizState.answered = false;
+  quizState.chosen = -1;
   quizState.current++;
 
   if (quizState.current >= sessionQuestions.length) {
@@ -283,7 +290,6 @@ function showResult() {
   saveSessionComplete(sessionCurrentIndices);
 
   var sessionsNow = getSessionCount();
-  var sessionsLeft = MAX_SESSIONS - sessionsNow;
 
   document.getElementById("result-score").textContent = score + "/" + total;
 
@@ -305,26 +311,19 @@ function showResult() {
 
   var roundLabel = document.getElementById("result-round-label");
   if (roundLabel) {
-    var roundTexts = sessionsLeft > 0
-      ? {
-          en: "Round " + sessionsNow + " of " + MAX_SESSIONS + " — " + sessionsLeft + " round" + (sessionsLeft > 1 ? "s" : "") + " remaining.",
-          fr: "Manche " + sessionsNow + " sur " + MAX_SESSIONS + " — " + sessionsLeft + " manche" + (sessionsLeft > 1 ? "s" : "") + " restante" + (sessionsLeft > 1 ? "s" : "") + ".",
-          kr: "Manche " + sessionsNow + " sou " + MAX_SESSIONS + " — " + sessionsLeft + " manche " + (sessionsLeft > 1 ? "rete yo" : "rete") + ".",
-          es: "Ronda " + sessionsNow + " de " + MAX_SESSIONS + " — " + sessionsLeft + " ronda" + (sessionsLeft > 1 ? "s" : "") + " restante" + (sessionsLeft > 1 ? "s" : "") + "."
-        }
-      : {
-          en: "You've completed all " + MAX_SESSIONS + " rounds — thank you for learning with us! 🌊",
-          fr: "Vous avez terminé les " + MAX_SESSIONS + " manches — merci d'avoir appris avec nous ! 🌊",
-          kr: "Ou fini tout " + MAX_SESSIONS + " manche yo — mèsi pou aprann ansanm ak nou ! 🌊",
-          es: "Has completado las " + MAX_SESSIONS + " rondas — ¡gracias por aprender con nosotros! 🌊"
-        };
+    var roundTexts = {
+      en: "Round " + sessionsNow,
+      fr: "Manche " + sessionsNow,
+      kr: "Manche " + sessionsNow,
+      es: "Ronda " + sessionsNow
+    };
     roundLabel.textContent = roundTexts[lang] || roundTexts.en;
   }
 
-  var replayBtn = document.getElementById("btn-replay");
-  if (replayBtn) replayBtn.style.display = sessionsLeft > 0 ? "" : "none";
+  document.getElementById("btn-start-quiz").disabled = false;
 
-  updateQuizButton();
+  lastRound = { quiz: "ngo", score: score, total: total, marks: marks.slice(), passed: passed };
+  if (window.CCQuizShare) window.CCQuizShare.resultLine(score, lang);
 
   postRoundResult(score, total);
   var contributionTexts = passed
@@ -357,17 +356,18 @@ document.getElementById("quiz-next").addEventListener("click", function() {
   nextQuestion();
 });
 
+document.getElementById("btn-share").addEventListener("click", function() {
+  if (window.CCQuizShare && lastRound) window.CCQuizShare.share(lastRound, lang);
+});
+
 document.getElementById("btn-replay").addEventListener("click", function() {
-  if (getSessionCount() >= MAX_SESSIONS) return;
   document.getElementById("quiz-result").classList.remove("visible");
   startQuiz();
 });
 
 // ─── Init ─────────────────────────────────────────────────────────────────────
 
-updateQuizButton();
+if (window.CCQuizShare) window.CCQuizShare.challengeBanner(lang);
 
 // Auto-start: question 1 is ready the moment the page loads, no click needed.
-// No-ops via the existing session-limit check if this visitor already used all
-// MAX_SESSIONS rounds — updateQuizButton() above already covers that state.
 startQuiz();
