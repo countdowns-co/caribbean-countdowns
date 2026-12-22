@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const SRC = fs.readFileSync(path.join(ROOT, "public/scripts/share-event.js"), "utf8");
 const DAY = 86400000;
+const HOUR = 3600000;
 const ORIGIN = "https://caribbean.countdowns.co";
 
 // Unhandled rejections from the vm realm reach this process: collect them and fail the test that caused one.
@@ -30,13 +31,21 @@ function thrower(name) {
 }
 
 // A canvas 2D context that accepts every call; measureText is 10 px per character.
-function makeCtx() {
+function makeCtx(log) {
+  // With a log, text and rect calls are recorded at their absolute y: translate/save/restore are followed (drawSpaced translates, then draws at 0).
+  const off = { x: 0, y: 0 };
+  const stack = [];
   return new Proxy(
     {},
     {
       get(t, k) {
         if (k in t) return t[k];
         if (k === "measureText") return (s) => ({ width: String(s).length * 10 });
+        if (log && k === "save") return () => stack.push({ ...off });
+        if (log && k === "restore") return () => Object.assign(off, stack.pop() || { x: 0, y: 0 });
+        if (log && k === "translate") return (x, y) => { off.x += x; off.y += y; };
+        if (log && k === "fillText") return (text, x, y) => log.push({ kind: "text", text: String(text), x: x + off.x, y: y + off.y, font: t.font });
+        if (log && k === "fillRect") return (x, y, w, h) => log.push({ kind: "rect", x: x + off.x, y: y + off.y, w, h });
         if (typeof k === "string" && k.startsWith("create")) return () => ({ addColorStop() {} });
         return () => {};
       },
@@ -105,7 +114,7 @@ function env(opts = {}) {
       },
     };
     if (tag === "canvas") {
-      e.getContext = () => (opts.noCtx ? null : makeCtx());
+      e.getContext = () => (opts.noCtx ? null : makeCtx(opts.log));
       e.toBlob = (cb, type) => {
         if (opts.toBlobThrows) throw new Error("SecurityError");
         cb(opts.blobNull ? null : new Blob(["\x89PNG"], { type }));
@@ -487,3 +496,35 @@ test("font preload weights match the weights the drawing code uses", async () =>
   assert.deepEqual(loaded, used);
   await noUnhandled();
 });
+
+// Layout A (event first): poster, type pill, name, place, dates, then "starts in" + number + unit, then the question and the address.
+// The y order is the reading order, so a phone shows: name of the event, when it starts or ends, "Want to go?", link.
+for (const [state, startOffset, endOffset] of [["upcoming", 3 * DAY, 5 * DAY], ["live", -2 * DAY, 3 * HOUR]]) {
+  test(`${state} image reads top to bottom: poster, name, place, dates, state, number, unit, question, address`, async () => {
+    const log = [];
+    const { S } = env({ log });
+    const start = Date.now() + startOffset;
+    const model = S.readCard(makeCard({ start, end: Date.now() + endOffset }), "en", Date.now());
+    await S.drawImage(model, "en");
+    const L = S.LAYOUT;
+    const first = (pred) => log.find(pred);
+    const photo = first((c) => c.kind === "rect" && c.w === 984 && c.h === 327);
+    assert.ok(photo, "poster strip drawn");
+    assert.ok(photo.y >= L.SAFE_TOP, "poster starts below the story apps' top bar");
+    const name = first((c) => c.kind === "text" && c.text === "Nine Nights of Lights");
+    const place = first((c) => c.kind === "text" && c.text === "Pointe-à-Pitre, Guadeloupe");
+    const dates = first((c) => c.kind === "text" && c.text === "Dec 20–22, 2026");
+    const stateChars = log.filter((c) => c.kind === "text" && c.text.length === 1 && c.y > dates.y && c.y < 1200 && /[A-Z]/.test(c.text));
+    const num = first((c) => c.kind === "text" && c.text === String(model.n));
+    const want = first((c) => c.kind === "text" && c.text === "Want to go?");
+    const visit = first((c) => c.kind === "text" && c.text.startsWith("More details on"));
+    for (const [label, v] of Object.entries({ name, place, dates, num, want, visit })) assert.ok(v, label + " drawn");
+    assert.ok(stateChars.length >= 6, "state label drawn after the dates");
+    const stateY = stateChars[0].y;
+    const unit = log.find((c) => c.kind === "text" && c.y > num.y && c.y < want.y && /^[A-Z]$/.test(c.text));
+    assert.ok(unit, "unit label drawn between the number and the question");
+    const order = [photo.y + 327, name.y, place.y, dates.y, stateY, num.y, unit.y, want.y, visit.y];
+    for (let i = 1; i < order.length; i++) assert.ok(order[i] > order[i - 1], `element ${i} is below element ${i - 1}: ${order.join(", ")}`);
+    assert.ok(unit.y <= L.SAFE_BOTTOM, "countdown stays inside the story-safe area");
+  });
+}

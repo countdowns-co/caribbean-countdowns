@@ -6,7 +6,8 @@
   var SITE = "https://caribbean.countdowns.co/#";
   var LANGS = ["en", "fr", "kr", "es"];
 
-  // ---- Share image layout (layout C, countdown first). Canvas px; y values are text middles unless noted.
+  // ---- Share image layout (layout A, event first: poster, type, name, place, dates, then the countdown, then the question and the address).
+  // Read top to bottom it gives one phrase: name of the event, when it starts or ends, "Want to go?", link. Canvas px; y values are text middles unless noted.
   // Story apps cover the top 14 % and bottom 20 %: everything important stays in SAFE_TOP..SAFE_BOTTOM.
   var W = 1080;
   var H = 1920;
@@ -14,29 +15,29 @@
   var SAFE_BOTTOM = 1536; // 80 % of 1920
   var MARGIN_X = 48; // photo strip and text column start
   var COL_W = W - 2 * MARGIN_X; // 984
-  var STATE_Y = 304; // "starts in" / "ends in", same wording as the card on the website
-  var NUM_BASELINE = 640; // alphabetic baseline of the big number (digit tops near y 395)
-  var NUM_SIZE = 340;
+  var STATE_Y = 1058; // "starts in" / "ends in", same wording as the card on the website
+  var NUM_BASELINE = 1345; // alphabetic baseline of the big number (digit tops near y 1126)
+  var NUM_SIZE = 300;
   var NUM_MAX_W = COL_W; // a 4-digit count is squeezed to fit
-  var GLOW_Y = 525; // centre of the live glow, behind the digits
+  var GLOW_Y = 1250; // centre of the live glow, behind the digits
   var GLOW_R = 460;
   var GLOW_ALPHA = 0.38;
-  var LABEL_Y = 702;
+  var LABEL_Y = 1410;
   var LABEL_SIZE = 44;
   var LABEL_SPACING = 6;
-  var PHOTO_Y = 760; // top of the strip
+  var PHOTO_Y = 290; // top of the strip, just below the story apps' top bar
   var PHOTO_W = 984; // 860:286 ratio, never cropped
   var PHOTO_H = 327;
   var PHOTO_RADIUS = 24;
   var FALLBACK_SIZE = 72; // type label on the teal gradient when there is no image
   var FALLBACK_SPACING = 8;
-  var PILL_Y = 1152;
+  var PILL_Y = 672;
   var PILL_H = 64;
   var PILL_PAD_X = 30;
   var PILL_SIZE = 30;
   var PILL_SPACING = 4;
   var PILL_DOT_R = 9;
-  var NAME_FIRST_BASELINE = 1268;
+  var NAME_FIRST_BASELINE = 790;
   var NAME_SIZE = 68;
   var NAME_LINE_H = 80;
   var NAME_MAX_LINES = 2;
@@ -51,7 +52,7 @@
   // out to the edges, so a crop still carries the address. Drawn first, at low opacity.
   var MARK_TEXT = "caribbean.countdowns.co";
   var MARK_ALPHA = 0.05;
-  var MARK_CY = 600; // centre of the rings, on the big number
+  var MARK_CY = 1250; // centre of the rings, on the big number
   var MARK_TEXT_SIZE = 44;
   var MARK_RINGS = [480, 600, 720, 840, 960, 1080, 1200, 1320, 1440, 1560, 1680]; // radii of the address rings
   var MARK_BEZEL_R = 330;
