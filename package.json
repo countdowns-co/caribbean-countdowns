@@ -31,7 +31,7 @@
     "css-what": ">=8.1.0"
   },
   "devDependencies": {
-    "astro": "^7.5.1",
+    "astro": "^7.5.2",
     "@astrojs/check": "^0.9.12",
     "@astrojs/renderer-preact": "^0.5.0",
     "eslint": "^10.17.0",
